@@ -56,6 +56,11 @@ export function slugify(input: string): string {
     .slice(0, 90);
 }
 
+/** The generated share image for a page without a photo. */
+export function ogImage(title: string) {
+  return { url: `/api/og?title=${encodeURIComponent(title)}&kicker=I-80%20THINGS`, width: 1200, height: 675 };
+}
+
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
   return `${site.url}${path.startsWith("/") ? "" : "/"}${path}`;

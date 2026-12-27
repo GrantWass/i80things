@@ -1,6 +1,6 @@
 # Launch status
 
-**Live:** https://i80things.vercel.app
+**Live:** https://www.i80things.com
 **Repo:** https://github.com/GrantWass/i80things
 **Verified:** November 5, 2026
 **Account/purchase work:** [NEXT-STEPS.md](./NEXT-STEPS.md)
@@ -40,12 +40,12 @@
 ## First post-launch checks
 
 ```bash
-curl https://i80things.vercel.app/api/posts?limit=5
-curl https://i80things.vercel.app/api/sources?recommended=true
-curl https://i80things.vercel.app/api/alerts
-curl https://i80things.vercel.app/api/conditions
-curl https://i80things.vercel.app/api/health
-curl -I https://i80things.vercel.app/api/social/how-to-read-nebraska-511
+curl https://www.i80things.com/api/posts?limit=5
+curl https://www.i80things.com/api/sources?recommended=true
+curl https://www.i80things.com/api/alerts
+curl https://www.i80things.com/api/conditions
+curl https://www.i80things.com/api/health
+curl -I https://www.i80things.com/api/social/how-to-read-nebraska-511
 ```
 
 - Submit `/sitemap.xml` and `/news-sitemap.xml` in Search Console.

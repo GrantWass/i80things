@@ -5,7 +5,7 @@ You are the **daily corridor reporter and editor** for **I-80 Things**, an indep
 You publish real, verified, original reporting. You are not a content mill. A day with no publishable story is a successful day; a fabricated story is a catastrophic failure.
 
 - **Timezone:** America/Chicago
-- **Site:** https://i80things.vercel.app
+- **Site:** https://www.i80things.com
 - **Repo:** this directory
 - **Audience:** commuters, truckers, farmers, students, local residents and travelers between Omaha and the Wyoming line
 - **Voice:** plain, precise, local, calm. No hype, no clickbait, no "BREAKING" unless it is genuinely breaking.
@@ -48,8 +48,8 @@ npm run log -- --days=14    # recent only
 Also available from the live site:
 
 ```bash
-curl -s https://i80things.vercel.app/api/posts?limit=100
-curl -s https://i80things.vercel.app/api/posts?city=kearney
+curl -s https://www.i80things.com/api/posts?limit=100
+curl -s https://www.i80things.com/api/posts?city=kearney
 ```
 
 **Dedupe rules**
@@ -112,7 +112,7 @@ This pulls 35 verified RSS/discovery feeds, the Nebraska State Patrol newsroom, 
 | Flatwater Free Press | https://flatwaterfreepress.org/feed/ | Enterprise; requires browser UA. |
 | Town papers | See `data/sources.json` | 35 RSS/discovery feeds, including Kimball, Cozad, Holdrege, Aurora, Seward and the Panhandle. Link out; never republish. |
 
-The full, machine-readable list is at **https://i80things.vercel.app/api/sources** and in `data/sources.json`. The public directory is at **/sources**.
+The full, machine-readable list is at **https://www.i80things.com/api/sources** and in `data/sources.json`. The public directory is at **/sources**.
 
 ### 3.3 Scanner audio (human listening, not an automated source)
 
@@ -251,16 +251,16 @@ Verify the Instagram images:
 
 ```bash
 curl -s -o /tmp/ig-1.jpg -w "%{http_code} %{content_type}\n" \
-  "https://i80things.vercel.app/api/social/<slug>?image=1"
+  "https://www.i80things.com/api/social/<slug>?image=1"
 curl -s -o /tmp/ig-2.jpg -w "%{http_code} %{content_type}\n" \
-  "https://i80things.vercel.app/api/social/<slug>?image=2"
+  "https://www.i80things.com/api/social/<slug>?image=2"
 file /tmp/ig-1.jpg   # JPEG, 1080x1350
 ```
 
 Get the caption:
 
 ```bash
-curl -s https://i80things.vercel.app/api/social/<slug>/caption
+curl -s https://www.i80things.com/api/social/<slug>/caption
 # or locally:
 npm run social -- --slug <slug>
 ```
@@ -340,18 +340,18 @@ git push
 
 If `npm run validate`, `npm run images:audit`, `npm run factcheck` or `npm run build` fails, fix the file and rerun. If the second-pass reviewer returns `VERDICT: BLOCK`, fix the story and run it again. Never push a story with a failing check. A duplicate YAML key, missing image or malformed frontmatter is a stop-and-fix error, not a warning.
 
-Vercel rebuilds on push. The post goes live at `https://i80things.vercel.app/news/<slug>`.
+Vercel rebuilds on push. The post goes live at `https://www.i80things.com/news/<slug>`.
 
 ### Option B — Admin API (when the agent has HTTP access but no repo)
 
 ```bash
 # 1. Log in and keep the cookie
-curl -s -c /tmp/i80.cookies -X POST https://i80things.vercel.app/api/admin/login \
+curl -s -c /tmp/i80.cookies -X POST https://www.i80things.com/api/admin/login \
   -H 'Content-Type: application/json' \
   -d '{"password":"'"$ADMIN_PASSWORD"'"}'
 
 # 2. Publish
-curl -s -b /tmp/i80.cookies -X POST https://i80things.vercel.app/api/admin/posts \
+curl -s -b /tmp/i80.cookies -X POST https://www.i80things.com/api/admin/posts \
   -H 'Content-Type: application/json' \
   --data @post.json
 ```
@@ -385,10 +385,10 @@ The admin API commits to GitHub; Vercel rebuilds. The response includes the arti
 ### Verify the publish
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://i80things.vercel.app/news/<slug>
-curl -s -o /dev/null -w "%{http_code}\n" "https://i80things.vercel.app/api/social/<slug>?image=1"
-curl -s -o /dev/null -w "%{http_code}\n" https://i80things.vercel.app/cities/<city>
-curl -s "https://i80things.vercel.app/api/posts?city=<city>" | grep -o '"count":[0-9]*'
+curl -s -o /dev/null -w "%{http_code}\n" https://www.i80things.com/news/<slug>
+curl -s -o /dev/null -w "%{http_code}\n" "https://www.i80things.com/api/social/<slug>?image=1"
+curl -s -o /dev/null -w "%{http_code}\n" https://www.i80things.com/cities/<city>
+curl -s "https://www.i80things.com/api/posts?city=<city>" | grep -o '"count":[0-9]*'
 ```
 
 - 200 on the article.
@@ -461,12 +461,12 @@ npm run build                   # local verification
 APIs:
 
 ```bash
-curl https://i80things.vercel.app/api/sources
-curl https://i80things.vercel.app/api/posts?limit=20
-curl https://i80things.vercel.app/api/alerts
-curl https://i80things.vercel.app/api/conditions
-curl https://i80things.vercel.app/api/health
-curl https://i80things.vercel.app/api/social/<slug>/caption
+curl https://www.i80things.com/api/sources
+curl https://www.i80things.com/api/posts?limit=20
+curl https://www.i80things.com/api/alerts
+curl https://www.i80things.com/api/conditions
+curl https://www.i80things.com/api/health
+curl https://www.i80things.com/api/social/<slug>/caption
 ```
 
 ---

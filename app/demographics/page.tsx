@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DataPage, DataSummary, RowSection, StartHere } from "@/components/data-page";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import demoData from "@/data/town-demographics.json";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Exact 2020 and 2010 Census counts, plus 2025 Census estimates, for the 12 I-80 corridor hubs: population change, counties, mile markers and exits.",
   alternates: { canonical: "/demographics" },
   openGraph: {
+    images: [ogImage("I-80 corridor towns by the numbers")],
     url: `${site.url}/demographics`,
     title: "I-80 corridor town demographics | I-80 Things",
     description:

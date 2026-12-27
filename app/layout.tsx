@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ConsentNotice } from "@/components/ConsentNotice";
 import { CampaignTracking } from "@/components/CampaignTracking";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/utils";
 import { brandColors } from "@/lib/brand.mjs";
 
 const publicSans = Public_Sans({
@@ -27,7 +28,7 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://i80things.com",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.i80things.com",
   ),
   title: {
     default: "I-80 Things — Nebraska I-80 news, crashes, weather & road conditions",
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "I-80 Things",
+    images: [ogImage("Nebraska's I-80 corridor, covered daily")],
   },
   twitter: {
     card: "summary_large_image",
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
   },
   category: "news",
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google: "yNeSv4KLB6b2KAOZROFjZSTYxdH8s8BoT2b0tgrBeeU", // Search Console, see studio/posting
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
       : {}),

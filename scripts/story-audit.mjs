@@ -115,7 +115,7 @@ if (asJson) {
   } else {
     console.log("## Due for review\n");
     for (const story of dueStories) {
-      console.log(`- [${story.title}](https://i80things.vercel.app/news/${story.slug}) — ${story.city} — last reviewed ${story.age}d ago (cadence ${story.cadence}d)`);
+      console.log(`- [${story.title}](https://www.i80things.com/news/${story.slug}) — ${story.city} — last reviewed ${story.age}d ago (cadence ${story.cadence}d)`);
       for (const issue of story.issues) console.log(`  - ${issue}`);
     }
     console.log("");

@@ -4,7 +4,7 @@ import { DataPage, Explainer, RowSection } from "@/components/data-page";
 import { ExitLookup, type ExitLookupRow } from "@/components/ExitLookup";
 import { nearestHub } from "@/lib/corridor-position";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import exitData from "@/data/i80-exits.json";
 
 export const metadata: Metadata = {
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "Every Interstate 80 exit in Nebraska, with mile markers and the nearest corridor town. A quick reference for the drive from Omaha to Kimball.",
   alternates: { canonical: "/exits" },
   openGraph: {
+    images: [ogImage("I-80 Nebraska exit guide")],
     title: "I-80 Nebraska exit guide",
     description:
       "Every Interstate 80 exit in Nebraska, with mile markers and the nearest corridor town.",

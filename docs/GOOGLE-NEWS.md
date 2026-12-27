@@ -16,7 +16,7 @@ actually accepted the publication.
 | 2 | Contact addresses use `i80things.com`, which has no MX records yet | `lib/site.ts` (`site.email` default `hello@i80things.com`), `/contact` | Set `NEXT_PUBLIC_CONTACT_EMAIL` to a mailbox that actually receives mail before submitting for review |
 | 3 | The desk has not published in the last 48 hours, so `/news-sitemap.xml` is empty **right now** | `content/posts/` — newest story is dated 2026-11-07 09:00 CT | Publish a story. The sitemap is generated, not hand-edited |
 
-`npm run news:check -- --url https://i80things.vercel.app/news-sitemap.xml`
+`npm run news:check -- --url https://www.i80things.com/news-sitemap.xml`
 currently returns `PASS WITH WARNINGS (0 errors, 1 warning)` and the warning is
 `empty-sitemap`. That is expected while blocker 3 is open.
 
@@ -75,7 +75,7 @@ closest equivalent rather than skipping the step.
    account that owns the Search Console property. Using a different account is
    the single most common verification failure.
 2. **More options → Add another publication** (on a fresh account this is the
-   **Add publication** button). Enter the live URL: `https://i80things.vercel.app`
+   **Add publication** button). Enter the live URL: `https://www.i80things.com`
    today, `https://i80things.com` after the migration.
 3. Fill in:
    - **Publication name:** `I-80 Things`. This name is internal to Publisher
@@ -107,7 +107,7 @@ updating this field, not just redeploying.
 | Field | Value for this site |
 | --- | --- |
 | Primary language | English (United States) |
-| Website property | `https://i80things.vercel.app` now, `https://i80things.com` after migration |
+| Website property | `https://www.i80things.com` now, `https://i80things.com` after migration |
 | Technical contact | a mailbox that receives mail (`NEXT_PUBLIC_CONTACT_EMAIL`) |
 | Product / news contact | same, or `grant@` once the domain has MX records |
 | Square logo | `/brand/logo.png` is exactly 512×512, the minimum; export a 1024×1024 PNG before submitting |
@@ -200,9 +200,9 @@ Check it with:
 ```bash
 npm run news:check
 # against production
-npm run news:check -- --url https://i80things.vercel.app/news-sitemap.xml
+npm run news:check -- --url https://www.i80things.com/news-sitemap.xml
 # expected origin is read from NEXT_PUBLIC_SITE_URL (.env.local then .env),
-# falling back to https://i80things.vercel.app; override with --site
+# falling back to https://www.i80things.com; override with --site
 ```
 
 `scripts/news-sitemap-check.mjs` is dependency-free and safe for CI. It exits
@@ -227,8 +227,8 @@ Sample output when the desk is current (numbers are illustrative):
 
 ```
 News sitemap check
-  url        https://i80things.vercel.app/news-sitemap.xml
-  expected   https://i80things.vercel.app
+  url        https://www.i80things.com/news-sitemap.xml
+  expected   https://www.i80things.com
   status     200 in 210 ms
   type       application/xml; charset=utf-8
   bytes      1820

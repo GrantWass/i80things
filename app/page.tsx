@@ -97,6 +97,7 @@ export default async function HomePage() {
 
   return (
     <main>
+      <h1 className="sr-only">I-80 Things: Nebraska I-80 news and road conditions</h1>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
 
       <div className="border-b border-line bg-cream">

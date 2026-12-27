@@ -54,7 +54,7 @@ const siteOverride = flag("site");
 const siteUrl = (
   siteOverride ||
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://i80things.vercel.app"
+  "https://www.i80things.com"
 ).replace(/\/$/, "");
 const usingFallbackSite = !siteOverride && !process.env.NEXT_PUBLIC_SITE_URL;
 

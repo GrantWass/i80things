@@ -4,7 +4,7 @@
 
 An independent, ad-supported local news site built for Vercel: verified reporting, a public source directory, a daily agent workflow, Instagram-ready images, and SEO/LLM-SEO built in.
 
-**Live (Vercel):** https://i80things.vercel.app
+**Live (Vercel):** https://www.i80things.com
 **Code (GitHub):** https://github.com/GrantWass/i80things — source control only; GitHub Pages is not used.
 **Launch status & remaining setup:** [docs/LAUNCH-STATUS.md](./docs/LAUNCH-STATUS.md)
 **Publicity status (where distribution stands):** [docs/PUBLICITY.md](./docs/PUBLICITY.md)
@@ -103,11 +103,7 @@ vercel --prod
 
 ### 4. Domain
 
-The current production alias is **https://i80things.vercel.app** and `NEXT_PUBLIC_SITE_URL` is set to it. `i80things.com` does not resolve yet. When you buy/connect the domain:
-
-1. Add `i80things.com` (and `www`) in Vercel → Domains and point DNS at Vercel.
-2. Update `NEXT_PUBLIC_SITE_URL` to `https://i80things.com` in Production and Preview.
-3. Redeploy so canonicals, sitemaps and generated images use the final host.
+The site lives at **https://www.i80things.com**. `i80things.com` and the old `i80things.vercel.app` redirect there. DNS is at Squarespace, and `NEXT_PUBLIC_SITE_URL` in Vercel must stay `https://www.i80things.com`.
 
 ---
 

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { authors } from "@/data/authors";
 import { getAllPosts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import { HorizontalCard } from "@/components/PostCards";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -25,6 +25,7 @@ export async function generateMetadata({
     description: author.bio,
     alternates: { canonical: `/authors/${author.slug}` },
     openGraph: {
+    images: [ogImage(author.name)],
       url: absoluteUrl(`/authors/${author.slug}`),
       title: `${author.name} | I-80 Things`,
       description: author.bio,

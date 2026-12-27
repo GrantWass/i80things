@@ -149,8 +149,8 @@ Then run the desk for today in `America/Chicago`.
 
    **A publish run is not done at `git push`.** After Vercel deploys:
    ```bash
-   curl -s -o /dev/null -w "%{http_code}\n" https://i80things.vercel.app/news/<slug>
-   curl -s -o /dev/null -w "%{http_code}\n" "https://i80things.vercel.app/api/social/<slug>?image=1"
+   curl -s -o /dev/null -w "%{http_code}\n" https://www.i80things.com/news/<slug>
+   curl -s -o /dev/null -w "%{http_code}\n" "https://www.i80things.com/api/social/<slug>?image=1"
    ```
    Confirm the article is 200, the Instagram image is a JPEG, and the city hub
    shows the story. Do not leave `draft: true` in a publish run.

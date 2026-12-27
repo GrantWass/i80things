@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // The address before the domain; one site must have one address in Google.
+        source: "/:path*",
+        has: [{ type: "host", value: "i80things.vercel.app" }],
+        destination: "https://www.i80things.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/data",
         destination: "/exits",
         permanent: true,

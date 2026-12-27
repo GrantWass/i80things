@@ -5,7 +5,7 @@ import { RestAreaMap } from "@/components/RestAreaMap";
 import { getPlace } from "@/data/places";
 import { inventoryTotals } from "@/lib/inventory";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import parkingData from "@/data/truck-parking.json";
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "Public truck parking on Nebraska's I-80: rest-area stalls by mile marker and exit, plus the planned Dawson County project. Private lots excluded.",
   alternates: { canonical: "/truck-parking" },
   openGraph: {
+    images: [ogImage("Truck parking on I-80 in Nebraska")],
     title: "Nebraska I-80 public truck parking",
     description:
       "Public truck parking on Nebraska's I-80: rest-area stalls by mile marker and exit, plus the planned Dawson County project.",

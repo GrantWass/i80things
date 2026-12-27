@@ -40,7 +40,7 @@ function envSite() {
   } catch {
     /* no local env file */
   }
-  return "https://i80things.vercel.app";
+  return "https://www.i80things.com";
 }
 
 const site = envSite().replace(/\/$/, "");

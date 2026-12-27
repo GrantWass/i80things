@@ -6,13 +6,15 @@ import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { Arrow } from "@/components/Icon";
+import { ogImage } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "The source desk — every feed we monitor",
   description:
-    "A public directory of verified sources for Nebraska's I-80 corridor: town newspapers, State Patrol releases, Nebraska 511, NWS alerts, RSS feeds, open data APIs and a human-only scanner directory.",
+    "Every verified source we watch along Nebraska's I-80: town newspapers, State Patrol releases, Nebraska 511, weather alerts, RSS feeds and open data.",
   alternates: { canonical: "/sources" },
   openGraph: {
+    images: [ogImage("The source desk")],
     url: `${site.url}/sources`,
     title: "The source desk | I-80 Things",
     description:

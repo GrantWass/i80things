@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/AdSlot";
 import { site } from "@/lib/site";
 import { Arrow } from "@/components/Icon";
+import { ogImage } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "I-80 corridor towns in Nebraska",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "Every town on Nebraska's I-80 corridor, from Kimball at mile 22 to Omaha at mile 454 — mile markers, exits, counties and local coverage.",
   alternates: { canonical: "/cities" },
   openGraph: {
+    images: [ogImage("I-80 corridor towns in Nebraska")],
     url: `${site.url}/cities`,
     title: "I-80 corridor towns in Nebraska | I-80 Things",
     description: "Mile markers, exits and local coverage for every I-80 town in Nebraska.",

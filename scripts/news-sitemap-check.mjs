@@ -3,7 +3,7 @@
  * Validate /news-sitemap.xml against Google's news sitemap spec.
  *
  *   npm run news:check
- *   node scripts/news-sitemap-check.mjs --url https://i80things.vercel.app/news-sitemap.xml
+ *   node scripts/news-sitemap-check.mjs --url https://www.i80things.com/news-sitemap.xml
  *
  * No dependencies. Exits 1 if any rule is broken, 0 otherwise (warnings are
  * allowed and are printed with the fix). The empty-sitemap case is a warning,
@@ -13,7 +13,7 @@
  * Options:
  *   --url <url>     sitemap to fetch (default http://localhost:3000/news-sitemap.xml)
  *   --site <origin> expected canonical origin (default NEXT_PUBLIC_SITE_URL from
- *                   .env.local/.env, else https://i80things.vercel.app, the live host)
+ *                   .env.local/.env, else https://www.i80things.com, the live host)
  *   --timeout <ms>  fetch timeout (default 20000)
  *   --help
  */
@@ -22,7 +22,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const DEFAULT_URL = "http://localhost:3000/news-sitemap.xml";
-const LIVE_ORIGIN = "https://i80things.vercel.app";
+const LIVE_ORIGIN = "https://www.i80things.com";
 
 /** Google: at most 1,000 <news:news> entries per news sitemap. */
 const MAX_NEWS_URLS = 1000;
@@ -550,7 +550,7 @@ async function main() {
     console.error(
       "\nERROR  The sitemap could not be fetched.\n" +
         "        Is the site running? Start it with `npm run dev`, or check the\n" +
-        "        production URL: --url https://i80things.vercel.app/news-sitemap.xml",
+        "        production URL: --url https://www.i80things.com/news-sitemap.xml",
     );
     process.exit(1);
   }

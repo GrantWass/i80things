@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DataPage, DataSummary, RowSection, StartHere } from "@/components/data-page";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import hubData from "@/data/hub-distances.json";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Estimated I-80 Nebraska hub-to-hub miles and drive times at 65 and 70 mph, from Kimball to Omaha, plus the Hastings spur. Reference only.",
   alternates: { canonical: "/distances" },
   openGraph: {
+    images: [ogImage("I-80 distances and drive times")],
     title: "I-80 Nebraska hub distances & time estimates",
     description:
       "Estimated hub-to-hub miles and drive times at 65 and 70 mph, from Kimball to Omaha. Reference only.",

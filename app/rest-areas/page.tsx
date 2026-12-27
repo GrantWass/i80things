@@ -5,7 +5,7 @@ import { RestAreaMap } from "@/components/RestAreaMap";
 import { places } from "@/data/places";
 import { inventoryTotals } from "@/lib/inventory";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, ogImage } from "@/lib/utils";
 import restAreaData from "@/data/rest-areas.json";
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "Every rest area on Nebraska's I-80, with mileposts, directions, truck and car parking counts, and amenities — plus truck-only lots and 511 closure checks.",
   alternates: { canonical: "/rest-areas" },
   openGraph: {
+    images: [ogImage("I-80 rest areas in Nebraska")],
     title: "I-80 Nebraska rest areas & services",
     description:
       "Every rest area on Nebraska's I-80, with mileposts, truck and car parking counts, and amenities. Check 511 for current closures.",

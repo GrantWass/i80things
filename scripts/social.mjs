@@ -28,7 +28,7 @@ if (!fs.existsSync(file)) {
 }
 
 const { data } = matter(fs.readFileSync(file, "utf8"));
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://i80things.com").replace(/\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.i80things.com").replace(/\/$/, "");
 const cityLabel = data.city && data.city !== "statewide"
   ? data.city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
   : "I-80, Nebraska";

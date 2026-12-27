@@ -6,7 +6,7 @@ export const site = {
   tagline: "Nebraska's I-80 corridor, covered daily",
   description:
     "Daily news from the I-80 corridor in Nebraska: crashes, closures, weather, construction and the towns from Omaha to Kimball.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://i80things.com").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.i80things.com").replace(
     /\/$/,
     "",
   ),

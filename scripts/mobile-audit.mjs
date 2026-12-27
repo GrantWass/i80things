@@ -17,7 +17,7 @@ const arg = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const base = arg("base", "https://i80things.vercel.app").replace(/\/$/, "");
+const base = arg("base", "https://www.i80things.com").replace(/\/$/, "");
 const pages = (arg("pages", "/data,/exits,/rest-areas,/truck-parking,/construction,/demographics,/distances"))
   .split(",")
   .map((p) => p.trim())

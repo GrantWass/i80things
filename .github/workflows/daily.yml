@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 90
     env:
       TZ: America/Chicago
-      NEXT_PUBLIC_SITE_URL: https://i80things.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://www.i80things.com
       # Social posting needs the login on the Mac (studio/posting).
       DAILY_SOCIAL: "0"
     steps:
