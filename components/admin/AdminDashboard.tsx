@@ -28,7 +28,6 @@ type Configured = {
   adminPassword: boolean;
   adsenseClient: boolean;
   adsensePubId: boolean;
-  instagram: boolean;
   siteUrl: string;
 };
 
@@ -1177,11 +1176,6 @@ function Setup({ configured }: { configured: Configured }) {
       label: "ads.txt publisher ID",
       ok: configured.adsensePubId,
       body: "ADSENSE_PUB_ID (pub-…). Served at /ads.txt. Required for healthy AdSense revenue.",
-    },
-    {
-      label: "Instagram API",
-      ok: configured.instagram,
-      body: "IG_USER_ID + IG_ACCESS_TOKEN. Optional; the manual kit works without it. Requires a Business account, linked Facebook Page and instagram_content_publish.",
     },
   ];
 

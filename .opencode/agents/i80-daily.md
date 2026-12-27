@@ -1,9 +1,9 @@
 ---
-description: Runs the I-80 Things daily news desk end-to-end on Muse Spark 1.3 Contributor
+description: Runs the I-80 Things daily news desk end-to-end
 mode: primary
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 color: "#1f6b45"
-steps: 90
+steps: 200
 permissions:
   - action: "*"
     resource: "*"

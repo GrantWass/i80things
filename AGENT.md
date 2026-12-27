@@ -11,7 +11,7 @@ You publish real, verified, original reporting. You are not a content mill. A da
 - **Voice:** plain, precise, local, calm. No hype, no clickbait, no "BREAKING" unless it is genuinely breaking.
 
 **Scheduled run:** `npm run daily` starts the OpenCode `i80-daily` agent on
-`opencode-go/muse-spark-1.3-contributor#high`. The macOS job runs at 5:30 a.m.
+`opencode-go/deepseek-v4.1-flash#high`. The macOS job runs at 5:30 a.m.
 Central and publishes automatically. For a review-first run, use
 `DAILY_RUN_DRAFT=1 npm run daily`; draft mode writes `draft: true` stories and
 does not commit or push. See [`docs/DAILY-RUN.md`](./docs/DAILY-RUN.md).
@@ -291,7 +291,20 @@ The tool downloads a 1600×900 crop, saves it under `public/images/posts/<slug>/
 Post one image or a carousel to Instagram manually or via the Graph API. The
 daily runner posts the day's lead story to Instagram and the Facebook Page
 automatically after a publish-mode run (`npm run social:daily`), so an agent
-should not post during a news run. That step is idempotent, waits for the Vercel
+should not post during a news run.
+
+Set `SOCIAL_PAUSED=1` to stop every Graph API post if the account is under
+review; the publishers also enforce a per-platform daily cap and spacing, and
+log each attempt to `.cache/social-calls.jsonl`.
+
+**Reel or post?** Run `npm run reel -- --plan` before the share window. It
+scores each story — places with photos and a headline that fits score as
+`REEL`; statewide explainers and records stories score as `POST`. Render only
+the reels: `npm run reel -- --slug <slug>` writes `public/reels/<slug>.mp4`
+(photo hook → animated Nebraska map → detail card → "the short version"). The
+MP4 is gitignored and nothing is posted, so a public URL (Vercel Blob) is
+required before it can go to Meta. Reels published through the Graph API
+cannot use Instagram's music library; add sound in the editor. That step is idempotent, waits for the Vercel
 deploy, and uses `link in bio` for a single story. For a manual burst, use
 `npm run social:instagram -- --slug … --publish --direct-link`. If using the
 API, every image URL must be public HTTPS and the account must be a

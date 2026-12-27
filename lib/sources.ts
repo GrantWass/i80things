@@ -111,14 +111,6 @@ export function getRecommendedSources(): Source[] {
   return ordered.filter((s) => s.recommended);
 }
 
-export function getSourcesByCategory(category: SourceCategory): Source[] {
-  return ordered.filter((s) => s.category === category);
-}
-
-export function getSource(id: string): Source | undefined {
-  return ordered.find((s) => s.id === id);
-}
-
 export function getSourcesForPlace(slug: string): Source[] {
   return ordered.filter((s) => s.city === slug);
 }

@@ -1,0 +1,2049 @@
+{
+  "$comment": "Derived per-town practical services for /cities/[slug]. Every value is a deterministic read of the repo datasets named in meta.sources and in each entry's source fields. No external data, no invented businesses, no hours or phone numbers.",
+  "meta": {
+    "generated": "2026-11-12",
+    "method": "For each hub in data/places.ts: exits are the numbers in places.exit, joined to data/i80-exits.json; rest areas and truck-parking sites are the nearest two by absolute milepost distance from the hub reference mile in data/hub-distances.json; previous/next legs come from data/hub-distances.json; population is the 2020 Census count in data/town-demographics.json; fuel/food/lodging statements are quoted from data/places.ts.",
+    "caveat": "Rest-area and truck-parking counts come from NDOT's Oct. 2015 guide and are not live. Check Nebraska 511 for current open/closed status and availability. Distance legs are estimates, not official NDOT drive times.",
+    "sources": [
+      {
+        "file": "data/places.ts",
+        "what": "county, mile-marker range, exit list, known-for tags and the quoted service statements",
+        "sourceDate": null,
+        "lastVerified": null
+      },
+      {
+        "file": "data/i80-exits.json",
+        "what": "exit numbers, decimal mileposts and cross streets",
+        "sourceDate": null,
+        "lastVerified": null
+      },
+      {
+        "file": "data/rest-areas.json",
+        "what": "rest-area mileposts, direction, parking counts and amenities",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06"
+      },
+      {
+        "file": "data/truck-parking.json",
+        "what": "truck-parking sites, truck counts and status",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06"
+      },
+      {
+        "file": "data/hub-distances.json",
+        "what": "hub reference miles and adjacent-leg distances",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06"
+      },
+      {
+        "file": "data/town-demographics.json",
+        "what": "2020 and 2010 decennial Census counts",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      }
+    ]
+  },
+  "towns": [
+    {
+      "slug": "kimball",
+      "name": "Kimball",
+      "county": {
+        "value": "Kimball County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "20–29",
+        "referenceMile": 22,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 2290,
+        "previousCensusYear": 2010,
+        "previousValue": 2496,
+        "pctChange": -8.3,
+        "countyValue": 3434,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Western gateway",
+          "High-plains weather",
+          "I-80 rest areas"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 20,
+            "mile": 20.71,
+            "road": "NE 71 (Kimball West)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 22,
+            "mile": 22.69,
+            "road": "NE Link 53E (Kimball East)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 29,
+            "mile": 29.76,
+            "road": "NE Link 53A (Dix)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": null,
+        "next": {
+          "slug": "sidney",
+          "name": "Sidney",
+          "miles": 37,
+          "minutesAt65": 35,
+          "minutesAt70": 30
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "sidney-eb",
+            "name": "Sidney Rest Area",
+            "direction": "eastbound",
+            "mile": 51.4,
+            "mileApproximate": false,
+            "nearestExit": 48,
+            "distanceMiles": 29.4,
+            "truckSpaces": 28,
+            "carSpaces": 27,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "observation-area"
+            ]
+          },
+          {
+            "id": "sidney-wb",
+            "name": "Sidney Rest Area",
+            "direction": "westbound",
+            "mile": 61.37,
+            "mileApproximate": false,
+            "nearestExit": 59,
+            "distanceMiles": 39.4,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "sidney-eastbound",
+            "name": "Sidney Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 51.4,
+            "mileApproximate": false,
+            "nearestExit": 48,
+            "distanceMiles": 29.4,
+            "truckSpaces": 28,
+            "carSpaces": 27,
+            "status": "open"
+          },
+          {
+            "id": "sidney-westbound",
+            "name": "Sidney Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 61.37,
+            "mileApproximate": false,
+            "nearestExit": 59,
+            "distanceMiles": 39.4,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel",
+          "food"
+        ],
+        "statement": "Fuel and food are available in Kimball, but do not assume every business is open late.",
+        "caution": "Check 511 and the forecast before the final stretch.",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.highlights[2].body"
+        ]
+      }
+    },
+    {
+      "slug": "sidney",
+      "name": "Sidney",
+      "county": {
+        "value": "Cheyenne County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "55–59",
+        "referenceMile": 59,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 6410,
+        "previousCensusYear": 2010,
+        "previousValue": 6757,
+        "pctChange": -5.1,
+        "countyValue": 9468,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Cabela's",
+          "Cheyenne County seat",
+          "Last big stop westbound"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 55,
+            "mile": 55.37,
+            "road": "NE 19/Business Loop I-80 (Sidney West)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 59,
+            "mile": 59.92,
+            "road": "NE Link 17J/Business Loop I-80 (Sidney East)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "kimball",
+          "name": "Kimball",
+          "miles": 37,
+          "minutesAt65": 35,
+          "minutesAt70": 30
+        },
+        "next": {
+          "slug": "ogallala",
+          "name": "Ogallala",
+          "miles": 67,
+          "minutesAt65": 60,
+          "minutesAt70": 55
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "sidney-wb",
+            "name": "Sidney Rest Area",
+            "direction": "westbound",
+            "mile": 61.37,
+            "mileApproximate": false,
+            "nearestExit": 59,
+            "distanceMiles": 2.4,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground"
+            ]
+          },
+          {
+            "id": "sidney-eb",
+            "name": "Sidney Rest Area",
+            "direction": "eastbound",
+            "mile": 51.4,
+            "mileApproximate": false,
+            "nearestExit": 48,
+            "distanceMiles": 7.6,
+            "truckSpaces": 28,
+            "carSpaces": 27,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "observation-area"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "sidney-westbound",
+            "name": "Sidney Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 61.37,
+            "mileApproximate": false,
+            "nearestExit": 59,
+            "distanceMiles": 2.4,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "sidney-eastbound",
+            "name": "Sidney Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 51.4,
+            "mileApproximate": false,
+            "nearestExit": 48,
+            "distanceMiles": 7.6,
+            "truckSpaces": 28,
+            "carSpaces": 27,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel",
+          "food",
+          "lodging"
+        ],
+        "statement": "The fuel, food and lodging cluster here is the last dense one before the Wyoming line.",
+        "caution": null,
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.highlights[0].body"
+        ]
+      }
+    },
+    {
+      "slug": "ogallala",
+      "name": "Ogallala",
+      "county": {
+        "value": "Keith County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "126–133",
+        "referenceMile": 126,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 4878,
+        "previousCensusYear": 2010,
+        "previousValue": 4737,
+        "pctChange": 3,
+        "countyValue": 8335,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Lake McConaughy",
+          "I-76 junction",
+          "Front Street"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 126,
+            "mile": 126.69,
+            "road": "US 26/NE 61 (Ogallala)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 133,
+            "mile": 133.97,
+            "road": "NE Link 51B (Roscoe)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "sidney",
+          "name": "Sidney",
+          "miles": 67,
+          "minutesAt65": 60,
+          "minutesAt70": 55
+        },
+        "next": {
+          "slug": "north-platte",
+          "name": "North Platte",
+          "miles": 51,
+          "minutesAt65": 45,
+          "minutesAt70": 45
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "ogallala-eb",
+            "name": "Ogallala Rest Area",
+            "direction": "eastbound",
+            "mile": 124.66,
+            "mileApproximate": false,
+            "nearestExit": 126,
+            "distanceMiles": 1.3,
+            "truckSpaces": 7,
+            "carSpaces": 35,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          },
+          {
+            "id": "ogallala-wb",
+            "name": "Ogallala Rest Area",
+            "direction": "westbound",
+            "mile": 132.55,
+            "mileApproximate": false,
+            "nearestExit": 133,
+            "distanceMiles": 6.6,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "ogallala-eastbound",
+            "name": "Ogallala Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 124.66,
+            "mileApproximate": false,
+            "nearestExit": 126,
+            "distanceMiles": 1.3,
+            "truckSpaces": 7,
+            "carSpaces": 35,
+            "status": "open"
+          },
+          {
+            "id": "ogallala-westbound",
+            "name": "Ogallala Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 132.55,
+            "mileApproximate": false,
+            "nearestExit": 133,
+            "distanceMiles": 6.6,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": null
+    },
+    {
+      "slug": "north-platte",
+      "name": "North Platte",
+      "county": {
+        "value": "Lincoln County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "177–190",
+        "referenceMile": 177,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 23390,
+        "previousCensusYear": 2010,
+        "previousValue": 24733,
+        "pctChange": -5.4,
+        "countyValue": 34676,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Bailey Yard",
+          "Golden Spike Tower",
+          "Buffalo Bill history"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 177,
+            "mile": 177.16,
+            "road": "US 83 (North Platte West)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 179,
+            "mile": 179.19,
+            "road": "NE Link 56G (North Platte East)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 190,
+            "mile": 190.42,
+            "road": "NE Link 56A (Maxwell)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "ogallala",
+          "name": "Ogallala",
+          "miles": 51,
+          "minutesAt65": 45,
+          "minutesAt70": 45
+        },
+        "next": {
+          "slug": "lexington",
+          "name": "Lexington",
+          "miles": 60,
+          "minutesAt65": 55,
+          "minutesAt70": 50
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "brady-wb",
+            "name": "Brady Rest Area",
+            "direction": "westbound",
+            "mile": 193.75,
+            "mileApproximate": false,
+            "nearestExit": 190,
+            "distanceMiles": 16.8,
+            "truckSpaces": 22,
+            "carSpaces": 44,
+            "pullThru": true,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "playground",
+              "tourist-info",
+              "fishing"
+            ]
+          },
+          {
+            "id": "sutherland-wb",
+            "name": "Sutherland Rest Area",
+            "direction": "westbound",
+            "mile": 159.94,
+            "mileApproximate": false,
+            "nearestExit": 158,
+            "distanceMiles": 17.1,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "brady-westbound",
+            "name": "Brady Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 193.75,
+            "mileApproximate": false,
+            "nearestExit": 190,
+            "distanceMiles": 16.8,
+            "truckSpaces": 22,
+            "carSpaces": 44,
+            "status": "open"
+          },
+          {
+            "id": "sutherland-westbound",
+            "name": "Sutherland Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 159.94,
+            "mileApproximate": false,
+            "nearestExit": 158,
+            "distanceMiles": 17.1,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel",
+          "lodging"
+        ],
+        "statement": "The truck stops and motels cluster near I-80; downtown is a short drive north.",
+        "caution": "Do not pass a full tank here if you are heading west late.",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.highlights[2].body",
+          "localGuide.highlights[1].body"
+        ]
+      }
+    },
+    {
+      "slug": "lexington",
+      "name": "Lexington",
+      "county": {
+        "value": "Dawson County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "237–247",
+        "referenceMile": 237,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 10348,
+        "previousCensusYear": 2010,
+        "previousValue": 10230,
+        "pctChange": 1.2,
+        "countyValue": 24111,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Platte River valley",
+          "Agriculture",
+          "Dawson County"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 237,
+            "mile": 237.19,
+            "road": "US 283 (Lexington)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 248,
+            "mile": 248.53,
+            "road": "NE Link 24B (Overton)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "north-platte",
+          "name": "North Platte",
+          "miles": 60,
+          "minutesAt65": 55,
+          "minutesAt70": 50
+        },
+        "next": {
+          "slug": "kearney",
+          "name": "Kearney",
+          "miles": 35,
+          "minutesAt65": 30,
+          "minutesAt70": 30
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "cozad-wb",
+            "name": "Cozad Rest Area",
+            "direction": "westbound",
+            "mile": 227.46,
+            "mileApproximate": false,
+            "nearestExit": 231,
+            "distanceMiles": 9.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          },
+          {
+            "id": "cozad-eb",
+            "name": "Cozad Rest Area",
+            "direction": "eastbound",
+            "mile": 226.73,
+            "mileApproximate": false,
+            "nearestExit": 222,
+            "distanceMiles": 10.3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "cozad-westbound",
+            "name": "Cozad Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 227.46,
+            "mileApproximate": false,
+            "nearestExit": 231,
+            "distanceMiles": 9.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "cozad-eastbound",
+            "name": "Cozad Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 226.73,
+            "mileApproximate": false,
+            "nearestExit": 222,
+            "distanceMiles": 10.3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel",
+          "food"
+        ],
+        "statement": "It anchors the stretch between Kearney and North Platte and is a common fuel-and-food stop on that run.",
+        "caution": "Choices are decent here but thin out quickly to the west.",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.intro",
+          "localGuide.highlights[1].body"
+        ]
+      }
+    },
+    {
+      "slug": "kearney",
+      "name": "Kearney",
+      "county": {
+        "value": "Buffalo County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "272–281",
+        "referenceMile": 272,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 33790,
+        "previousCensusYear": 2010,
+        "previousValue": 30787,
+        "pctChange": 9.8,
+        "countyValue": 50084,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "University of Nebraska at Kearney",
+          "The Archway",
+          "Platte River"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 272,
+            "mile": 272.6,
+            "road": "NE 44 (Kearney)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 275,
+            "mile": 275.59,
+            "road": "NE 10 / Archway Monument — Kearney",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 279,
+            "mile": 279.89,
+            "road": "NE 10 (Minden/Kearney East on westbound lanes)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "lexington",
+          "name": "Lexington",
+          "miles": 35,
+          "minutesAt65": 30,
+          "minutesAt70": 30
+        },
+        "next": {
+          "slug": "grand-island",
+          "name": "Grand Island",
+          "miles": 40,
+          "minutesAt65": 35,
+          "minutesAt70": 35
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "kearney-wb",
+            "name": "Kearney Rest Area",
+            "direction": "westbound",
+            "mile": 270.94,
+            "mileApproximate": false,
+            "nearestExit": 272,
+            "distanceMiles": 1.1,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info",
+              "fishing"
+            ]
+          },
+          {
+            "id": "kearney-eb",
+            "name": "Kearney Rest Area",
+            "direction": "eastbound",
+            "mile": 269.04,
+            "mileApproximate": false,
+            "nearestExit": 272,
+            "distanceMiles": 3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info",
+              "fishing"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "kearney-westbound",
+            "name": "Kearney Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 270.94,
+            "mileApproximate": false,
+            "nearestExit": 272,
+            "distanceMiles": 1.1,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "kearney-eastbound",
+            "name": "Kearney Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 269.04,
+            "mileApproximate": false,
+            "nearestExit": 272,
+            "distanceMiles": 3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "lodging"
+        ],
+        "statement": "It is the state’s central regional hub for health care, retail and the university, and the most likely overnight stop between Lincoln and North Platte.",
+        "caution": null,
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.intro"
+        ]
+      }
+    },
+    {
+      "slug": "hastings",
+      "name": "Hastings",
+      "county": {
+        "value": "Adams County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "Spur via Exit 312",
+        "referenceMile": 312,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 25152,
+        "previousCensusYear": 2010,
+        "previousValue": 24907,
+        "pctChange": 1,
+        "countyValue": 31205,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Adams County seat",
+          "Kool-Aid birthplace",
+          "Ag manufacturing"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 312,
+            "mile": 312.07,
+            "road": "US 34/US 281 (Grand Island West/Hastings)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": "Hastings is not on I-80. Reach it via US-281 south from Exit 312 (data/places.ts; data/hub-distances.json spur)."
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": null,
+        "next": null,
+        "spur": {
+          "fromExit": 312,
+          "route": "US-281 south from Exit 312",
+          "roadMiles": 16,
+          "minutesAt65": 15,
+          "minutesAt70": 15,
+          "note": "Not on I-80 and not part of the hub chain. Spur only.",
+          "source": "Hastings College directions (via data/hub-distances.json)",
+          "sourceUrl": "https://www.hastings.edu/admissions/visit-hastings/maps-and-directions/"
+        }
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "grand-island-eb",
+            "name": "Grand Island Rest Area",
+            "direction": "eastbound",
+            "mile": 314.93,
+            "mileApproximate": false,
+            "nearestExit": 314,
+            "distanceMiles": 2.9,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info",
+              "fishing"
+            ]
+          },
+          {
+            "id": "grand-island-wb",
+            "name": "Grand Island Rest Area",
+            "direction": "westbound",
+            "mile": 316.52,
+            "mileApproximate": false,
+            "nearestExit": 318,
+            "distanceMiles": 4.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "grand-island-eastbound",
+            "name": "Grand Island Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 314.93,
+            "mileApproximate": false,
+            "nearestExit": 314,
+            "distanceMiles": 2.9,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "grand-island-westbound",
+            "name": "Grand Island Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 316.52,
+            "mileApproximate": false,
+            "nearestExit": 318,
+            "distanceMiles": 4.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": null
+    },
+    {
+      "slug": "grand-island",
+      "name": "Grand Island",
+      "county": {
+        "value": "Hall County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "305–318",
+        "referenceMile": 312,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 53131,
+        "previousCensusYear": 2010,
+        "previousValue": 48520,
+        "pctChange": 9.5,
+        "countyValue": 62895,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Nebraska State Fair",
+          "Hall County seat",
+          "Rail and manufacturing"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 305,
+            "mile": 305.66,
+            "road": "NE Link 40C (Alda)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 312,
+            "mile": 312.07,
+            "road": "US 34/US 281 (Grand Island West/Hastings)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 314,
+            "mile": 314.11,
+            "road": "Locust Street — Grand Island",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 318,
+            "mile": 318.14,
+            "road": "NE 2 (Grand Island East/Phillips on eastbound lanes)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "kearney",
+          "name": "Kearney",
+          "miles": 40,
+          "minutesAt65": 35,
+          "minutesAt70": 35
+        },
+        "next": {
+          "slug": "york",
+          "name": "York",
+          "miles": 41,
+          "minutesAt65": 40,
+          "minutesAt70": 35
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "grand-island-eb",
+            "name": "Grand Island Rest Area",
+            "direction": "eastbound",
+            "mile": 314.93,
+            "mileApproximate": false,
+            "nearestExit": 314,
+            "distanceMiles": 2.9,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info",
+              "fishing"
+            ]
+          },
+          {
+            "id": "grand-island-wb",
+            "name": "Grand Island Rest Area",
+            "direction": "westbound",
+            "mile": 316.52,
+            "mileApproximate": false,
+            "nearestExit": 318,
+            "distanceMiles": 4.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "grand-island-eastbound",
+            "name": "Grand Island Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 314.93,
+            "mileApproximate": false,
+            "nearestExit": 314,
+            "distanceMiles": 2.9,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "grand-island-westbound",
+            "name": "Grand Island Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 316.52,
+            "mileApproximate": false,
+            "nearestExit": 318,
+            "distanceMiles": 4.5,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": null
+    },
+    {
+      "slug": "york",
+      "name": "York",
+      "county": {
+        "value": "York County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "348–353",
+        "referenceMile": 353,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 8066,
+        "previousCensusYear": 2010,
+        "previousValue": 7766,
+        "pctChange": 3.9,
+        "countyValue": 14125,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "US-81 junction",
+          "York County seat",
+          "Ag services"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 348,
+            "mile": 348.09,
+            "road": "NE Link 93E (rural York County/Bradshaw on westbound lanes)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 353,
+            "mile": 353.09,
+            "road": "US 81 (York)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "grand-island",
+          "name": "Grand Island",
+          "miles": 41,
+          "minutesAt65": 40,
+          "minutesAt70": 35
+        },
+        "next": {
+          "slug": "seward",
+          "name": "Seward",
+          "miles": 26,
+          "minutesAt65": 25,
+          "minutesAt70": 20
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "york-eb",
+            "name": "York Rest Area",
+            "direction": "eastbound",
+            "mile": 350.8,
+            "mileApproximate": false,
+            "nearestExit": 353,
+            "distanceMiles": 2.2,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          },
+          {
+            "id": "york-wb",
+            "name": "York Rest Area",
+            "direction": "westbound",
+            "mile": 355.23,
+            "mileApproximate": false,
+            "nearestExit": 353,
+            "distanceMiles": 2.2,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "york-eastbound",
+            "name": "York Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 350.8,
+            "mileApproximate": false,
+            "nearestExit": 353,
+            "distanceMiles": 2.2,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "york-westbound",
+            "name": "York Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 355.23,
+            "mileApproximate": false,
+            "nearestExit": 353,
+            "distanceMiles": 2.2,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel",
+          "food"
+        ],
+        "statement": "York is a county seat and ag-services town at the US-81 junction, and a common fuel-and-food stop between Lincoln and Grand Island.",
+        "caution": null,
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.intro"
+        ]
+      }
+    },
+    {
+      "slug": "seward",
+      "name": "Seward",
+      "county": {
+        "value": "Seward County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "373–388",
+        "referenceMile": 379,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 7643,
+        "previousCensusYear": 2010,
+        "previousValue": 6964,
+        "pctChange": 9.8,
+        "countyValue": 17609,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Concordia University",
+          "Fourth of July celebration",
+          "Ag country"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 373,
+            "mile": 373.09,
+            "road": "NE Link 80G (Goehner)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 379,
+            "mile": 379.08,
+            "road": "NE 15 (Seward)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 382,
+            "mile": 382.08,
+            "road": "NE Link 80H (Milford/US 6)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 388,
+            "mile": 388.11,
+            "road": "NE 103 (Pleasant Dale)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "york",
+          "name": "York",
+          "miles": 26,
+          "minutesAt65": 25,
+          "minutesAt70": 20
+        },
+        "next": {
+          "slug": "lincoln",
+          "name": "Lincoln",
+          "miles": 22,
+          "minutesAt65": 20,
+          "minutesAt70": 20
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "blue-river-eb",
+            "name": "Blue River Rest Area",
+            "direction": "eastbound",
+            "mile": 381.29,
+            "mileApproximate": false,
+            "nearestExit": 382,
+            "distanceMiles": 2.3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "playground"
+            ]
+          },
+          {
+            "id": "york-wb",
+            "name": "York Rest Area",
+            "direction": "westbound",
+            "mile": 355.23,
+            "mileApproximate": false,
+            "nearestExit": 353,
+            "distanceMiles": 23.8,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "blue-river-eastbound",
+            "name": "Blue River Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 381.29,
+            "mileApproximate": false,
+            "nearestExit": 382,
+            "distanceMiles": 2.3,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "goehner-westbound-truck-only",
+            "name": "Goehner Westbound Truck Parking",
+            "direction": "westbound",
+            "mile": 375.5,
+            "mileApproximate": false,
+            "nearestExit": 373,
+            "distanceMiles": 3.5,
+            "truckSpaces": null,
+            "carSpaces": null,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": {
+        "categories": [
+          "fuel"
+        ],
+        "statement": "Services are spread across the county’s exits, so plan fuel before you leave the interstate. Do not assume every small exit has a full-service stop.",
+        "caution": "Do not assume every small exit has a full-service stop.",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "sourcePaths": [
+          "localGuide.highlights[2].body"
+        ]
+      }
+    },
+    {
+      "slug": "lincoln",
+      "name": "Lincoln",
+      "county": {
+        "value": "Lancaster County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "395–401",
+        "referenceMile": 401,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 291082,
+        "previousCensusYear": 2010,
+        "previousValue": 258379,
+        "pctChange": 12.7,
+        "countyValue": 322608,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "State Capitol",
+          "University of Nebraska–Lincoln",
+          "Haymarket"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 395,
+            "mile": 395.59,
+            "road": "NE Link 55K (Lincoln/US 6)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 397,
+            "mile": 397.27,
+            "road": "US 77 south — Lincoln / Beatrice / Nebraska City",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 399,
+            "mile": 399.01,
+            "road": "NW 12th St/W Cornhusker Hwy (Lincoln)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 401,
+            "mile": 401.04,
+            "road": "I-180 southbound/US 34 (Lincoln)",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "seward",
+          "name": "Seward",
+          "miles": 22,
+          "minutesAt65": 20,
+          "minutesAt70": 20
+        },
+        "next": {
+          "slug": "omaha",
+          "name": "Omaha",
+          "miles": 53,
+          "minutesAt65": 50,
+          "minutesAt70": 45
+        },
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "blue-river-eb",
+            "name": "Blue River Rest Area",
+            "direction": "eastbound",
+            "mile": 381.29,
+            "mileApproximate": false,
+            "nearestExit": 382,
+            "distanceMiles": 19.7,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "pullThru": false,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "playground"
+            ]
+          },
+          {
+            "id": "platte-river-eb",
+            "name": "Platte River Rest Area",
+            "direction": "eastbound",
+            "mile": 425.08,
+            "mileApproximate": false,
+            "nearestExit": 426,
+            "distanceMiles": 24.1,
+            "truckSpaces": 10,
+            "carSpaces": 44,
+            "pullThru": true,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "blue-river-eastbound",
+            "name": "Blue River Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 381.29,
+            "mileApproximate": false,
+            "nearestExit": 382,
+            "distanceMiles": 19.7,
+            "truckSpaces": 7,
+            "carSpaces": 26,
+            "status": "open"
+          },
+          {
+            "id": "platte-river-eastbound",
+            "name": "Platte River Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 425.08,
+            "mileApproximate": false,
+            "nearestExit": 426,
+            "distanceMiles": 24.1,
+            "truckSpaces": 10,
+            "carSpaces": 44,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": null
+    },
+    {
+      "slug": "omaha",
+      "name": "Omaha",
+      "county": {
+        "value": "Douglas County",
+        "source": "data/places.ts",
+        "sourceDate": null,
+        "crossCheck": "data/town-demographics.json"
+      },
+      "mileMarker": {
+        "value": "439–454",
+        "referenceMile": 454,
+        "source": "data/places.ts (range); data/hub-distances.json (reference mile)",
+        "sourceDate": null
+      },
+      "population": {
+        "censusYear": 2020,
+        "value": 486051,
+        "previousCensusYear": 2010,
+        "previousValue": 408958,
+        "pctChange": 18.9,
+        "countyValue": 584526,
+        "source": "data/town-demographics.json (U.S. Census Bureau)",
+        "sourceDate": "2020-04-01",
+        "lastVerified": "2026-11-06"
+      },
+      "knownFor": {
+        "values": [
+          "Missouri River crossing",
+          "Old Market",
+          "CHI Health Center"
+        ],
+        "source": "data/places.ts",
+        "sourceDate": null
+      },
+      "exits": {
+        "values": [
+          {
+            "exit": 439,
+            "mile": 439.19,
+            "road": "NE 370 — Bellevue / Papillion / Gretna",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 445,
+            "mile": 446.63,
+            "road": "US 275/NE 92/I-L-Q Sts - access from collector/distributor lanes only (Omaha)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 449,
+            "mile": 449.3,
+            "road": "72nd St (Omaha)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 452,
+            "mile": 452.85,
+            "road": "I-480/US 75 (Omaha/Bellevue)",
+            "source": "data/i80-exits.json"
+          },
+          {
+            "exit": 454,
+            "mile": 454.14,
+            "road": "13th Street — Lauritzen Gardens / Henry Doorly Zoo",
+            "source": "data/i80-exits.json"
+          }
+        ],
+        "source": "data/places.ts (exit list) cross-checked against data/i80-exits.json",
+        "sourceDate": null,
+        "note": null
+      },
+      "connections": {
+        "source": "data/hub-distances.json",
+        "sourceDate": "2026-11-06",
+        "lastVerified": "2026-11-06",
+        "estimateNote": "ESTIMATES ONLY — not a live-traffic or official NDOT drive-time product.",
+        "previous": {
+          "slug": "lincoln",
+          "name": "Lincoln",
+          "miles": 53,
+          "minutesAt65": 50,
+          "minutesAt70": 45
+        },
+        "next": null,
+        "spur": null
+      },
+      "restAreas": {
+        "values": [
+          {
+            "id": "melia-hill-wb",
+            "name": "Melia Hill Rest Area",
+            "direction": "westbound",
+            "mile": 431.6,
+            "mileApproximate": false,
+            "nearestExit": 432,
+            "distanceMiles": 22.4,
+            "truckSpaces": 24,
+            "carSpaces": 42,
+            "pullThru": true,
+            "amenities": [
+              "restrooms",
+              "family-restroom",
+              "picnic-shelters",
+              "tourist-info"
+            ]
+          },
+          {
+            "id": "platte-river-eb",
+            "name": "Platte River Rest Area",
+            "direction": "eastbound",
+            "mile": 425.08,
+            "mileApproximate": false,
+            "nearestExit": 426,
+            "distanceMiles": 28.9,
+            "truckSpaces": 10,
+            "carSpaces": 44,
+            "pullThru": true,
+            "amenities": [
+              "restrooms",
+              "picnic-shelters",
+              "picnic-tables",
+              "playground",
+              "tourist-info"
+            ]
+          }
+        ],
+        "source": "data/rest-areas.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Nearest by milepost distance from the town reference mile; not a road distance. The guide is dated Oct. 2015 and is not a live inventory."
+      },
+      "truckParking": {
+        "values": [
+          {
+            "id": "melia-hill-westbound",
+            "name": "Melia Hill Rest Area Westbound",
+            "direction": "westbound",
+            "mile": 431.6,
+            "mileApproximate": false,
+            "nearestExit": 432,
+            "distanceMiles": 22.4,
+            "truckSpaces": 24,
+            "carSpaces": 42,
+            "status": "open"
+          },
+          {
+            "id": "platte-river-eastbound",
+            "name": "Platte River Rest Area Eastbound",
+            "direction": "eastbound",
+            "mile": 425.08,
+            "mileApproximate": false,
+            "nearestExit": 426,
+            "distanceMiles": 28.9,
+            "truckSpaces": 10,
+            "carSpaces": 44,
+            "status": "open"
+          }
+        ],
+        "source": "data/truck-parking.json",
+        "sourceDate": "2015-10",
+        "lastVerified": "2026-11-06",
+        "note": "Open sites only. Truck-space counts come from the Oct. 2015 NDOT guide; availability must be checked on 511."
+      },
+      "fuelFoodLodging": null
+    }
+  ]
+}

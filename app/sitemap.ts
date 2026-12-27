@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/content";
 import { places } from "@/data/places";
 import { topics } from "@/data/topics";
 import { authors } from "@/data/authors";
+import { exitPagesLastModified, exits } from "@/lib/exits";
 import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -35,6 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...exits.map((row) => ({
+      url: `${site.url}/exits/${row.exit}`,
+      lastModified: exitPagesLastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...posts.map((post) => ({
       url: `${site.url}/news/${post.slug}`,
       lastModified: post.updated ?? post.date,

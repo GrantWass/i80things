@@ -39,7 +39,7 @@ echo "Log: $LOG"
 set +e
 opencode run \
   --agent i80-fact-check \
-  --model "opencode-go/muse-spark-1.3-contributor#high" \
+  --model "opencode-go/deepseek-v4.1-flash#high" \
   --auto \
   --title "Fact-check $SLUG" \
   "Review $STORY as the second-pass fact-checker. Read the story and its sources, verify the claims, and end with exactly one line: VERDICT: PASS or VERDICT: BLOCK." \

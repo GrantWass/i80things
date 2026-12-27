@@ -18,7 +18,7 @@ An independent, ad-supported local news site built for Vercel: verified reportin
 
 - **News site** — Next.js 16 App Router, Tailwind 4, MDX content, static/ISR pages.
 - **81 verified sources** — town newspapers, State Patrol, NDOT, 511, NWS, 35 RSS/discovery feeds, open data APIs and one human-only scanner directory link.
-- **Daily agent system prompt** — [`AGENT.md`](./AGENT.md), plus the `i80-daily` OpenCode agent on Muse Spark 1.3 Contributor, a GitHub Actions schedule and a Vercel Cron fallback. `npm run daily` runs the desk; `npm run daily:install` installs the optional local 5:30 a.m. Central job.
+- **Daily agent system prompt** — [`AGENT.md`](./AGENT.md), plus the `i80-daily` OpenCode agent on DeepSeek V4.1 Flash, a GitHub Actions schedule and a Vercel Cron fallback. `npm run daily` runs the desk; `npm run daily:install` installs the optional local 5:30 a.m. Central job.
 - **Live corridor conditions** — `/conditions` combines Nebraska 511 closures/construction with point-based NWS alerts for every corridor town, cached for five minutes, plus a pure-CSS corridor map and auto-refresh.
 - **Source health** — `npm run sources` writes `data/source-health.json`; `/sources` shows OK/stale/error/manual status for every feed.
 - **Search** — `/search` searches published stories and the source directory; linked from the header and footer.
@@ -99,9 +99,6 @@ vercel --prod
 | `NEXT_PUBLIC_ADSENSE_SLOT_LEADERBOARD` | Optional | Ad unit slot ID. |
 | `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE` | Optional | Ad unit slot ID. |
 | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` | Optional | Ad unit slot ID. |
-| `IG_USER_ID` | Optional | Instagram Business account ID for API posting. |
-| `IG_ACCESS_TOKEN` | Optional | Long-lived Meta Graph token with `instagram_content_publish`. |
-| `IG_GRAPH_VERSION` | Optional | Defaults to `v21.0`. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Defaults to `hello@i80things.com`. |
 
 ### 4. Domain
@@ -319,12 +316,10 @@ Prefer CC0/public-domain images. If you use CC BY/BY-SA, keep the credit and lic
 
 API posting:
 
-1. Convert the Instagram account to **Business** or **Creator**.
-2. Link it to a Facebook Page.
-3. Create a Meta app, add `instagram_content_publish`, complete App Review, and generate a long-lived token.
-4. Set `IG_USER_ID`, `IG_ACCESS_TOKEN`, `NEXT_PUBLIC_SITE_URL` (public HTTPS).
-5. Dry run: `npm run social:instagram -- --slug <slug>`
-6. Publish: `npm run social:instagram -- --slug <slug> --publish`
+1. Connect the accounts once in the shared posting tool: `crosspost connect instagram --to i80things`, then the same for `facebook` (see `studio/posting/README.md`).
+2. Set `NEXT_PUBLIC_SITE_URL` (public HTTPS) in `.env.local`.
+3. Dry run: `npm run social:instagram -- --slug <slug>`
+4. Publish: `npm run social:instagram -- --slug <slug> --publish`
 
 Constraints: public HTTPS image URL, JPEG only, 4:5 to 1.91:1, ≤8 MB, caption ≤2,200 characters, ≤30 hashtags, 100 API-published posts per 24 hours. Keep 3–5 precise hashtags; keywords in the caption matter more than tag volume.
 
@@ -373,7 +368,7 @@ AGENT.md                       daily agent system prompt
 | `npm run build` | Production build. |
 | `npm run validate` | Validate all MDX frontmatter and content. |
 | `npm run log` | List published stories and source URLs (dedupe). |
-| `npm run daily` | Run the `i80-daily` OpenCode agent (Muse Spark 1.3 Contributor) now. |
+| `npm run daily` | Run the `i80-daily` OpenCode agent (DeepSeek V4.1 Flash) now. |
 | `npm run sources:audit` | Summarize feed health and check scanner-directory links. |
 | `npm run daily:status` | Show the latest local daily-run log and schedule status. |
 | `npm run daily:install` | Install the macOS launchd job for 5:30 a.m. Central. |
@@ -385,6 +380,7 @@ AGENT.md                       daily agent system prompt
 | `npm run share -- --slug …` | Build the per-platform share kit: X, Threads, Bluesky, Facebook Page, Facebook group and Reddit copy with UTM links. Posts nothing. See [`docs/DISTRIBUTION.md`](./docs/DISTRIBUTION.md). |
 | `npm run groups` | List the Facebook groups worth sharing into (`data/groups.json`), by town or filtered to the ones ready to post. `--area kearney`, `--ready`, `--open`, `add`. |
 | `npm run stock -- --query …` | Find, download and credit a real stock/CC photo. |
+| `npm run reel -- --slug …` | Render an 11.6s 1080×1920 Reel: photo hook, animated Nebraska map, second photo, "the short version" card. Writes `public/reels/<slug>.mp4` (gitignored). `--plan` prints post-or-reel for every story; `--at 6.2` renders a single design frame. |
 | `npm run images:audit` | Check every story image for missing files, alt, credit, license, dimensions, aspect and duplicates. |
 | `npm run cities:coverage` | Show which corridor city hubs have local stories and which are empty. |
 | `npm run factcheck` | Deterministic second pass: frontmatter, sources, dates, stale phrasing, image license and internal links. Add `-- --publish` to fail on drafts. |

@@ -3,6 +3,10 @@ import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnchorCard, DataPage, Explainer, RowSection, StartHere } from "./index";
 
+// These tests render components to a string and assert on the raw markup, so a
+// literal <a> is the thing under test — not app navigation.
+/* eslint-disable @next/next/no-html-link-for-pages */
+
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 
 test("DataPage renders the hero, the body and the cross-links", () => {

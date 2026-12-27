@@ -1,9 +1,9 @@
 ---
-description: Runs the I-80 Things daily desk in review-only draft mode on Muse Spark 1.3 Contributor
+description: Runs the I-80 Things daily desk in review-only draft mode
 mode: primary
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 color: "#7c5500"
-steps: 90
+steps: 200
 permissions:
   - action: "*"
     resource: "*"

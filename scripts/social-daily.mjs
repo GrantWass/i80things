@@ -2,9 +2,9 @@
 /**
  * Post the day's lead story to Instagram and the Facebook Page.
  *
- * Runs after the daily desk publishes, and is safe to rerun: it skips a
- * platform when the story title already appears in recent posts, and it waits
- * for the Vercel deploy so the social image URL resolves.
+ * Runs after the daily desk publishes, and is safe to rerun: publish-social.mjs
+ * skips a story that is already up. Waits for the Vercel deploy so the social
+ * image URL resolves.
  *
  *   npm run social:daily                        # dry run
  *   npm run social:daily -- --publish
@@ -12,8 +12,7 @@
  *   npm run social:daily -- --date 2026-11-08 --publish
  *   npm run social:daily -- --all --publish     # every story dated that day
  *
- * Missing credentials skip that platform instead of failing the run. A real
- * posting failure exits non-zero so the daily run reports it.
+ * A posting failure exits non-zero so the daily run reports it.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -43,12 +42,6 @@ try {
 }
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-const igUserId = process.env.IG_USER_ID;
-const igToken = process.env.IG_ACCESS_TOKEN;
-const pageId = process.env.FB_PAGE_ID;
-const fbToken = process.env.FB_PAGE_ACCESS_TOKEN || process.env.IG_ACCESS_TOKEN;
-const version = process.env.IG_GRAPH_VERSION || "v27.0";
-const graph = `https://graph.facebook.com/${version}`;
 
 if (!siteUrl || !siteUrl.startsWith("https://")) {
   console.error("Set NEXT_PUBLIC_SITE_URL to the public HTTPS deployment.");
@@ -103,48 +96,6 @@ if (!candidates.length) {
 const selected = postAll ? [...candidates].reverse() : candidates.slice(0, 1);
 const count = selected.length;
 
-const normalize = (text) =>
-  String(text || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-async function alreadyOnInstagram(title) {
-  if (!igUserId || !igToken) return null;
-  const res = await fetch(
-    `${graph}/${igUserId}/media?fields=caption&limit=25&access_token=${encodeURIComponent(igToken)}`,
-  );
-  const json = await res.json();
-  if (json.error) throw new Error(json.error.message);
-  const needle = normalize(title);
-  return (json.data || []).some((media) =>
-    normalize(media.caption).includes(needle),
-  );
-}
-
-async function pageToken() {
-  if (!pageId || !fbToken) return null;
-  const res = await fetch(
-    `${graph}/${pageId}?fields=access_token&access_token=${encodeURIComponent(fbToken)}`,
-  );
-  const json = await res.json();
-  return json.error ? fbToken : json.access_token || fbToken;
-}
-
-async function alreadyOnFacebook(title) {
-  if (!pageId || !fbToken) return null;
-  const token = await pageToken();
-  const res = await fetch(
-    `${graph}/${pageId}/feed?fields=message&limit=25&access_token=${encodeURIComponent(token)}`,
-  );
-  const json = await res.json();
-  if (json.error) throw new Error(json.error.message);
-  const needle = normalize(title);
-  return (json.data || []).some((post) =>
-    normalize(post.message).includes(needle),
-  );
-}
-
 const reachable = async (url) => {
   try {
     const res = await fetch(url, {
@@ -175,57 +126,29 @@ async function waitForDeploy(slug) {
   return false;
 }
 
-function publish(script, slug, extra = []) {
-  const res = spawnSync(
-    process.execPath,
-    [path.join("scripts", script), "--slug", slug, ...extra],
-    { stdio: "inherit", env: process.env },
-  );
+function post(platform, slug, extra) {
+  const script = path.join("scripts", "publish-social.mjs");
+  const res = spawnSync(process.execPath, [script, "--platform", platform, "--slug", slug, ...extra], {
+    stdio: "inherit",
+  });
   return res.status === 0;
 }
 
 let failures = 0;
 
-for (const post of selected) {
-  console.log(`\n=== ${post.title}`);
-  console.log(`    ${siteUrl}/news/${post.slug}`);
+for (const story of selected) {
+  console.log(`\n=== ${story.title}`);
+  console.log(`    ${siteUrl}/news/${story.slug}`);
 
-  if (shouldPublish && !(await waitForDeploy(post.slug))) {
+  if (shouldPublish && !(await waitForDeploy(story.slug))) {
     console.error(`    Not live after ${waitSeconds}s; skipped to avoid a broken image URL.`);
     failures += 1;
     continue;
   }
 
-  const extra = count > 1 ? ["--direct-link"] : [];
-
+  const extra = [...(count > 1 ? ["--direct-link"] : []), ...(shouldPublish ? ["--publish"] : [])];
   for (const platform of ["instagram", "facebook"]) {
-    const check =
-      platform === "instagram" ? alreadyOnInstagram : alreadyOnFacebook;
-    let posted;
-    try {
-      posted = await check(post.title);
-    } catch (error) {
-      console.error(
-        `    ${platform}: could not check recent posts (${error.message}); skipping to avoid a duplicate.`,
-      );
-      failures += 1;
-      continue;
-    }
-    if (posted === null) {
-      console.log(`    ${platform}: no credentials, skipped.`);
-      continue;
-    }
-    if (posted) {
-      console.log(`    ${platform}: already posted, skipped.`);
-      continue;
-    }
-    if (!shouldPublish) {
-      console.log(`    ${platform}: would post (dry run).`);
-      continue;
-    }
-    console.log(`    ${platform}: posting…`);
-    const ok = publish(`publish-${platform}.mjs`, post.slug, extra);
-    if (!ok) failures += 1;
+    if (!post(platform, story.slug, extra)) failures += 1;
   }
 }
 

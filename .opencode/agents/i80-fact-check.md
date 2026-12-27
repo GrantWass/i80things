@@ -1,9 +1,9 @@
 ---
 description: Read-only second-pass fact-checker for an I-80 Things draft
 mode: primary
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 color: "#8a4b1f"
-steps: 30
+steps: 60
 permissions:
   - action: "*"
     resource: "*"

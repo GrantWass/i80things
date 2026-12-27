@@ -21,6 +21,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { StoryLocator } from "@/components/StoryLocator";
+import { CorridorLinks } from "@/components/CorridorLinks";
 import { Arrow, Icon } from "@/components/Icon";
 
 export const revalidate = 300;
@@ -428,6 +429,12 @@ export default async function ArticlePage({
                 </div>
               </section>
             ) : null}
+
+            <CorridorLinks
+              city={post.city}
+              mileMarker={post.mileMarker}
+              className="mt-10"
+            />
 
             <nav className="mt-10 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
               {previous ? (

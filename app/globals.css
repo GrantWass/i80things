@@ -159,16 +159,26 @@
   color: var(--color-ink);
 }
 
+/* In-text links stay quiet: the underline is the cue, not a competing colour.
+   Colour alone would fail WCAG 1.4.1, so a 1px rule stays under every link and
+   strengthens on hover/focus. Card and nav links keep their own louder styles. */
 .article-prose a {
-  color: var(--color-highway);
+  color: var(--color-ink);
+  font-weight: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--color-amber);
-  text-decoration-thickness: 2px;
-  font-weight: 500;
+  text-decoration-color: color-mix(in srgb, var(--color-slate) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition:
+    color 120ms ease,
+    text-decoration-color 120ms ease,
+    text-decoration-thickness 120ms ease;
 }
 
 .article-prose a:hover {
-  background: color-mix(in srgb, var(--color-amber) 22%, transparent);
+  color: var(--color-highway);
+  text-decoration-color: var(--color-amber);
+  text-decoration-thickness: 2px;
 }
 
 .article-prose strong {

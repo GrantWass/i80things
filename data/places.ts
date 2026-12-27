@@ -62,7 +62,7 @@ export const places: Place[] = [
         {
           title: 'Last full-service stop',
           body:
-            'Exits 55, 59 and 65 serve Sidney. The fuel, food and lodging cluster here is the last dense one before the Wyoming line.',
+            'Exits 55 and 59 serve Sidney. The fuel, food and lodging cluster here is the last dense one before the Wyoming line.',
         },
         {
           title: 'County seat',
@@ -142,7 +142,7 @@ export const places: Place[] = [
             'Do not pass a full tank here if you are heading west late. Services thin out quickly toward Ogallala and Sidney.',
         },
         {
-          title: 'Five exits',
+          title: 'Three exits',
           body:
             'Exits 177, 179 and 190 serve the city. The truck stops and motels cluster near I-80; downtown is a short drive north.',
         },
@@ -278,7 +278,7 @@ export const places: Place[] = [
         {
           title: 'Four exits',
           body:
-            'Exits 306, 309, 312 and 314 serve Grand Island, the largest city between Lincoln and Kearney.',
+            'Exits 305, 312, 314 and 318 serve Grand Island, the largest city between Lincoln and Kearney.',
         },
         {
           title: 'State Fair',
@@ -439,8 +439,6 @@ export const places: Place[] = [
     featured: true,
   },
 ];
-
-export const featuredPlaces = places.filter((p) => p.featured);
 
 export function getPlace(slug: string): Place | undefined {
   return places.find((p) => p.slug === slug);

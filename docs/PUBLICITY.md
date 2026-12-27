@@ -60,7 +60,7 @@ All of this exists in the working tree. It goes live when committed and pushed.
 | Group list | 14 groups with size, access, priority and notes | `data/groups.json`, `npm run groups` |
 | Campaign tracking | Fires `campaign_visit` (source/medium/campaign) on UTM landings | `components/CampaignTracking.tsx` |
 | Instagram kit | 1080×1350 JPEG per gallery image, caption, bio link | `/api/social/<slug>`, `/admin` |
-| Instagram poster | Graph API dry-run / publish | `scripts/publish-instagram.mjs` |
+| Instagram poster | Graph API dry-run / publish | `scripts/publish-social.mjs` |
 | Distribution playbook | Routine, routing matrix, group and Reddit rules, measurement | `docs/DISTRIBUTION.md` |
 | Full RSS + news sitemap | Feeds schedulers, aggregators, Google News | `/feed.xml`, `/news-sitemap.xml` |
 

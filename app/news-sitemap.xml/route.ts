@@ -3,6 +3,13 @@ import { absoluteUrl, postImagePath } from "@/lib/utils";
 
 export const revalidate = 300;
 
+/**
+ * Google allows at most 1,000 <news:news> entries per news sitemap. Beyond
+ * that the file has to be split into several sitemaps. `getAllPosts()` is
+ * sorted newest first, so the cap keeps the most recent stories.
+ */
+const MAX_NEWS_URLS = 1000;
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -16,7 +23,9 @@ export async function GET() {
   const { getAllPosts } = await import("@/lib/content");
   const posts = getAllPosts();
   const cutoff = Date.now() - 48 * 60 * 60 * 1000;
-  const recent = posts.filter((post) => new Date(post.date).getTime() >= cutoff);
+  const recent = posts
+    .filter((post) => new Date(post.date).getTime() >= cutoff)
+    .slice(0, MAX_NEWS_URLS);
 
   const urls = recent
     .map(

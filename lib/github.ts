@@ -104,32 +104,3 @@ export async function writeRepoFile(
   );
 }
 
-export async function deleteRepoFile(
-  filePath: string,
-  message: string,
-): Promise<void> {
-  if (!githubConfigured()) {
-    if (process.env.VERCEL === "1") {
-      throw new Error("Publishing is not configured.");
-    }
-    await fs.unlink(path.join(/*turbopackIgnore: true*/ process.cwd(), filePath)).catch(() => {});
-    return;
-  }
-
-  const res = await fetch(
-    `${apiBase}/repos/${repo}/contents/${encodeURIComponent(filePath)}?ref=${encodeURIComponent(branch)}`,
-    { headers: headers(), cache: "no-store" },
-  );
-  if (!res.ok) return;
-  const data = (await res.json()) as { sha?: string };
-  if (!data.sha) return;
-
-  await githubFetch(
-    `${apiBase}/repos/${repo}/contents/${encodeURIComponent(filePath)}`,
-    {
-      method: "DELETE",
-      body: JSON.stringify({ message, sha: data.sha, branch }),
-      headers: { "Content-Type": "application/json" },
-    },
-  );
-}

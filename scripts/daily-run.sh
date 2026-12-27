@@ -6,7 +6,7 @@
 #   DAILY_RUN_DRY=1 npm run daily # print the command without invoking the model
 #
 # This script is intentionally boring: preflight the sources, then hand the
-# editorial run to the i80-daily OpenCode agent (Muse Spark 1.3 Contributor).
+# editorial run to the i80-daily OpenCode agent.
 # The agent does the verification, writing and publishing. Logs live in
 # .cache/daily-desk/ and are gitignored.
 
@@ -26,11 +26,17 @@ RUN_DIR="$REPO/.cache/daily-desk"
 LOG="$RUN_DIR/$STAMP.log"
 LOCK="$REPO/.cache/daily-desk.lock"
 
+# A marker file lets `launchctl kickstart` prove the job can read this repo
+# without publishing anything (see README → Run the desk on this Mac).
+if [ -f "$REPO/.cache/daily-desk/dry-run" ]; then
+  DAILY_RUN_DRY=1
+fi
+
 if [ "${DAILY_RUN_DRY:-0}" = "1" ]; then
   AGENT="i80-daily"
   [ "${DAILY_RUN_DRAFT:-0}" = "1" ] && AGENT="i80-daily-draft"
   echo "DRY RUN: would execute:"
-  printf '  opencode run --agent %s --model opencode-go/muse-spark-1.3-contributor#high --auto --title %q %q\n' "$AGENT" "I-80 daily desk $STAMP" "Run the I-80 Things daily desk for $STAMP. Follow .opencode/agents/$AGENT.md."
+  printf '  opencode run --agent %s --model opencode-go/deepseek-v4.1-flash#high --auto --title %q %q\n' "$AGENT" "I-80 daily desk $STAMP" "Run the I-80 Things daily desk for $STAMP. Follow .opencode/agents/$AGENT.md."
   exit 0
 fi
 
@@ -63,6 +69,17 @@ fi
 echo "Repo: $REPO"
 echo "OpenCode: $(command -v opencode) ($(opencode --version 2>/dev/null || echo 'version unknown'))"
 echo "Node: $(node --version)"
+
+# Content-based idempotency: a late or repeated trigger is harmless. A clock
+# guard is what left the desk idle for a week, so check the output instead.
+DUE=0
+node "$REPO/scripts/desk-due.mjs" || DUE=$?
+if [ "$DUE" -eq 3 ]; then
+  exit 0
+fi
+if [ "$DUE" -ne 0 ]; then
+  echo "WARN: desk-due check failed (status $DUE); continuing."
+fi
 
 # Keep the local checkout current when possible. A dirty tree or missing
 # credentials is not fatal; the agent can still work with what is here.
@@ -128,7 +145,7 @@ echo "--- opencode run --agent $AGENT ---"
 set +e
 opencode run \
   --agent "$AGENT" \
-  --model "opencode-go/muse-spark-1.3-contributor#high" \
+  --model "opencode-go/deepseek-v4.1-flash#high" \
   --auto \
   --title "I-80 daily desk $STAMP" \
   "$PROMPT"

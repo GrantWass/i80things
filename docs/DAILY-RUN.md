@@ -7,8 +7,8 @@ agent runs the reporting workflow in `AGENT.md`.
 | Piece | Value |
 | --- | --- |
 | Agent | `i80-daily` (`.opencode/agents/i80-daily.md`) |
-| Model | `opencode-go/muse-spark-1.3-contributor#high` |
-| Schedule | GitHub Actions at **5:17 a.m. America/Chicago**, with a Vercel Cron fallback |
+| Model | `opencode-go/deepseek-v4.1-flash#high` (`opencode run` ignores the agent file's model, so the scripts pass `--model`) |
+| Schedule | **launchd on this Mac at 5:30 a.m. America/Chicago** (GitHub Actions is a manual fallback) |
 | Runner | `scripts/daily-run.sh` |
 | macOS job | `~/Library/LaunchAgents/com.i80things.daily.plist` |
 | Logs | `.cache/daily-desk/YYYY-MM-DD.log` and `launchd.log` |
@@ -33,6 +33,41 @@ npm run daily:install
 ```
 
 This creates the plist and bootstraps it. It does **not** run immediately.
+
+Then do the two one-time steps that make a background job actually work on
+macOS:
+
+```bash
+# Wake the Mac ten minutes before the run.
+sudo pmset repeat wakeorpoweron MTWRFSU 05:20:00
+```
+
+And grant **Full Disk Access** to `/bin/bash`
+(System Settings → Privacy & Security → Full Disk Access → + → ⌘⇧G). Without
+it, launchd cannot read a repo under `~/Documents` and the run dies with
+`Operation not permitted` — the job looks installed but produces nothing.
+Moving the checkout out of `~/Documents` also avoids this.
+
+The Mac is configured not to sleep, so the job does not wrap itself in
+`caffeinate`. If that changes, add `/usr/bin/caffeinate -i` to
+`ProgramArguments` (and grant it Full Disk Access too).
+
+Verify the job can reach the repo without publishing anything:
+
+```bash
+touch .cache/daily-desk/dry-run
+launchctl kickstart -k gui/$(id -u)/com.i80things.daily
+sleep 5
+tail -5 .cache/daily-desk/launchd.log     # expect "DRY RUN: would execute"
+rm .cache/daily-desk/dry-run
+```
+
+The `dry-run` marker only affects the next kickstart; the 5:30 run is normal.
+
+Why local: the desk is idempotent by content (`scripts/desk-due.mjs` skips a run
+when a non-draft story dated today already exists), so a late or repeated
+trigger is harmless. GitHub's `schedule` trigger drifted by hours, and the old
+clock guard then skipped every run for a week.
 
 ## Run manually
 
@@ -73,7 +108,7 @@ Or directly:
 
 ```bash
 opencode run --agent i80-daily \
-  --model opencode-go/muse-spark-1.3-contributor#high \
+  --model opencode-go/deepseek-v4.1-flash#high \
   --auto \
   "Run the I-80 Things daily desk for today."
 ```
@@ -129,11 +164,9 @@ npm run social:daily -- --date 2026-11-06 --publish
 npm run social:daily -- --date 2026-11-06 --all --publish  # every story that day
 ```
 
-The daily runner needs `IG_USER_ID`, `IG_ACCESS_TOKEN`, `IG_GRAPH_VERSION` and
-`FB_PAGE_ID` (plus `NEXT_PUBLIC_SITE_URL`). Locally they come from `.env.local`.
-For GitHub Actions, add `IG_USER_ID`, `IG_ACCESS_TOKEN` and `FB_PAGE_ID` as
-repository secrets; the workflow passes them to `scripts/daily-run.sh`. If they
-are absent, the news run still succeeds and the social step logs a skip.
+Posting goes through the shared `crosspost` command, which holds the Meta login
+on this Mac (`studio/posting/README.md`). It needs `NEXT_PUBLIC_SITE_URL` in
+`.env.local`. The GitHub Actions run has no login, so it skips the social step.
 
 ## Weekly story review
 
@@ -196,11 +229,13 @@ the Mac to Central or change the hour in the plist.
 npm run daily:uninstall
 ```
 
-## Cloud option: GitHub Actions
+## Fallback: GitHub Actions (manual only)
 
-The workflow is `.github/workflows/daily.yml`. It is **free on standard Linux
-runners because this repository is public**. On a private repository, GitHub
-Free includes 2,000 Linux minutes per month; macOS counts 10× and Windows 2×.
+The workflow is `.github/workflows/daily.yml`, triggered by `workflow_dispatch`
+only. Use it when the Mac is off or travelling.
+
+It is **free on standard Linux runners because this repository is public**. On a
+private repository, GitHub Free includes 2,000 Linux minutes per month.
 
 The workflow:
 
@@ -208,11 +243,14 @@ The workflow:
 2. Installs Node 22 and `npm ci`.
 3. Runs the source sweep and 511 preflight into `.cache/daily-desk/`.
 4. Uses `anomalyco/opencode/github@latest` with the `i80-daily` agent.
-5. Runs at **10:17 and 11:17 UTC**, then skips the duplicate by checking that
-   the local hour in `America/Chicago` is `05`. The off-minute schedule avoids
-   GitHub's highest-load `:00`/`:30` slots.
-6. Uses `concurrency` so two runs cannot overlap.
-7. Opens a GitHub issue if the run fails.
+5. Uses `concurrency` so two runs cannot overlap.
+6. Opens a GitHub issue if the run fails.
+
+Its `schedule` trigger was removed on 2026-11-13: GitHub delivered the runs
+seven to eight hours late, so the `hour == 05` guard skipped them while
+reporting success. The desk did not publish for a week. If the workflow is ever
+put back on a schedule, the guard must be replaced with a content check (the
+launchd job already uses `scripts/desk-due.mjs`).
 8. A Vercel Cron at **11:47 UTC** calls `/api/cron/daily`; it dispatches the
    workflow only if no successful or active daily-desk run exists that day.
    This is the fallback for GitHub's best-effort scheduler.

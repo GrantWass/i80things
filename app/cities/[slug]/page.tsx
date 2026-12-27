@@ -10,7 +10,9 @@ import { getRoadConditions } from "@/lib/road-conditions";
 import { site } from "@/lib/site";
 import { absoluteUrl, formatDateTime } from "@/lib/utils";
 import { SectionHeading, StandardCard } from "@/components/PostCards";
+import { TownServices } from "@/components/TownServices";
 import { JsonLd } from "@/components/JsonLd";
+import { getTownServices } from "@/lib/town-services";
 import { AdSlot } from "@/components/AdSlot";
 import { Arrow, Icon } from "@/components/Icon";
 import { topicLabel } from "@/data/topics";
@@ -64,6 +66,7 @@ export default async function CityPage({
   const statewide = getAllPosts().filter((p) => p.city === "statewide");
   const posts = localPosts.length > 0 ? localPosts : statewide.slice(0, 4);
   const sources = getSourcesForPlace(place.slug);
+  const services = getTownServices(place.slug);
   const [roads, forecast] = await Promise.all([
     getRoadConditions(),
     getPointForecast(place.lat, place.lon),
@@ -219,6 +222,8 @@ export default async function CityPage({
               </p>
             </section>
 
+            {services ? <TownServices town={services} /> : null}
+
             <SectionHeading
               title={localPosts.length ? `Latest from ${place.name}` : "Statewide reporting that affects the corridor"}
               href="/news"
@@ -302,8 +307,8 @@ export default async function CityPage({
               <h2 className="font-serif text-2xl font-semibold">Getting there & getting around</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate">
                 {place.name} is served by {place.exit}. Before you drive, check
-                live closures and conditions on Nebraska 511. The nearest
-                full-service stops are listed below; the{" "}
+                live closures and conditions on Nebraska 511. The services block
+                above lists the nearest rest areas and truck parking; the{" "}
                 <Link href="/exits" className="font-semibold text-highway underline decoration-amber underline-offset-2">
                   full exit guide
                 </Link>{" "}

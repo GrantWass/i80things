@@ -37,11 +37,6 @@ export function formatDateTime(input: string | Date): string {
   }).format(date);
 }
 
-export function isoDate(input: string | Date): string {
-  const date = typeof input === "string" ? new Date(input) : input;
-  return date.toISOString();
-}
-
 export function readingTime(body: string): number {
   const words = body
     .replace(/[#>*_`\[\]()!-]/g, " ")
@@ -59,11 +54,6 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 90);
-}
-
-export function truncate(input: string, length = 160): string {
-  if (input.length <= length) return input;
-  return `${input.slice(0, length).replace(/\s+\S*$/, "")}…`;
 }
 
 export function absoluteUrl(path: string): string {

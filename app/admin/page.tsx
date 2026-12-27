@@ -42,7 +42,6 @@ export default async function AdminPage() {
     adminPassword: Boolean(process.env.ADMIN_PASSWORD),
     adsenseClient: Boolean(site.adsenseClient),
     adsensePubId: Boolean(site.adsensePubId),
-    instagram: Boolean(process.env.IG_USER_ID && process.env.IG_ACCESS_TOKEN),
     siteUrl: site.url,
   };
 

@@ -6,7 +6,7 @@ import { placeName } from "@/data/places";
 import { topicLabel } from "@/data/topics";
 import { Arrow } from "@/components/Icon";
 
-export function PostImage({
+function PostImage({
   post,
   className = "",
   priority = false,

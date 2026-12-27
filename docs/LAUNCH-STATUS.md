@@ -17,7 +17,7 @@
 - Generated 1200×675 OG images and 1080×1350 Instagram JPEGs per selected gallery image. Real photos are used full-bleed, with a corner brand watermark; captions use a "link in bio" CTA, no QR codes.
 - Story galleries: click-to-expand lightbox, thumbnails, captions/credits, photo-count badges and an `npm run images:audit` check.
 - AdSense-ready slots, privacy notice, editorial standards, corrections policy.
-- Daily agent: the `i80-daily` OpenCode agent on Muse Spark 1.3 Contributor, a 5:30 a.m. Central macOS scheduler, and `npm run daily`.
+- Daily agent: the `i80-daily` OpenCode agent on DeepSeek V4.1 Flash, a 5:30 a.m. Central macOS scheduler, and `npm run daily`.
 - Cookieless Vercel Analytics + Speed Insights, custom events for search and outbound actions; responsive `next/image` delivery for story photos.
 - Full-content RSS, site search, corridor map and NWS point forecasts on town hubs.
 - Daily agent tooling: `npm run log`, `npm run sources`, `npm run new`, `npm run validate`, `npm run social`.

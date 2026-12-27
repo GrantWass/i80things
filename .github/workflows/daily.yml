@@ -1,9 +1,11 @@
 name: daily-desk
 
-# Free on standard GitHub-hosted runners for public repositories.
-# Add OPENCODE_AUTH_JSON (the output of `opencode auth export`) as an Actions
-# secret, then set the repository variable DAILY_ENABLED=true. Until then
-# scheduled runs are skipped; manual runs work once the secret is present.
+# Manual fallback only. The desk runs on Grant's Mac at 05:30 Central via
+# launchd (`npm run daily:install`), because GitHub's schedule trigger drifts
+# by hours and the timezone guard then skipped every run.
+#
+# Requires OPENCODE_AUTH_JSON (the output of `opencode auth export`) as an
+# Actions secret. Run it by hand from the Actions tab with workflow_dispatch.
 on:
   workflow_dispatch:
     inputs:
@@ -12,11 +14,6 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    # 05:17 America/Chicago in daylight and standard time. Avoid :00/:30,
-    # which are GitHub's highest-load scheduler slots.
-    - cron: "17 10 * * *"
-    - cron: "17 11 * * *"
 
 concurrency:
   group: i80-daily-desk
@@ -35,10 +32,8 @@ jobs:
     env:
       TZ: America/Chicago
       NEXT_PUBLIC_SITE_URL: https://i80things.vercel.app
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_GRAPH_VERSION: v27.0
-      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      # Social posting needs the login on the Mac (studio/posting).
+      DAILY_SOCIAL: "0"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -102,7 +97,7 @@ jobs:
         shell: bash
         run: |
           opencode run \
-            --model "opencode-go/muse-spark-1.3-contributor#high" \
+            --model "opencode-go/deepseek-v4.1-flash#high" \
             --auto \
             "Reply with exactly: OK. Do not read, edit, create or commit any file. Do not publish anything."
 

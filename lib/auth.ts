@@ -30,7 +30,7 @@ export function createSessionToken(): string {
   return `${expires}.${signature}`;
 }
 
-export function verifySessionToken(token: string | undefined): boolean {
+function verifySessionToken(token: string | undefined): boolean {
   if (!token) return false;
   const [expires, signature] = token.split(".");
   if (!expires || !signature) return false;

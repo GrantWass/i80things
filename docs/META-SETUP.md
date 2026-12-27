@@ -260,6 +260,10 @@ This is also where the API identity comes from: the **system user** you create i
 
 ## 5. The developer app, for automation only (20 min)
 
+> **Posting now goes through `studio/posting`.** Its README has the current app
+> and login steps. The `IG_*` and `FB_*` variables below are no longer read, and
+> the Meta app they came from has been deleted.
+
 Meta now recommends **Instagram API with Unified Login** for new integrations.
 It does not need a Facebook Page, uses the same host as the old setup
 (`graph.facebook.com`), and issues a **Business Integration System User Access

@@ -39,3 +39,6 @@ public/uploads/tmp/
 # feed sweep cache
 .cache/
 .env*
+
+# rendered reels (public/reels is served, but not committed — see scripts/make-reel.mjs)
+public/reels/

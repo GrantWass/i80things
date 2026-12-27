@@ -120,11 +120,3 @@ export function getAdjacentPosts(post: Post): {
   };
 }
 
-export function getMostRecentUpdate(): string {
-  const posts = getAllPosts();
-  return posts[0]?.date ?? new Date().toISOString();
-}
-
-export function isRecent(post: Post, hours = 48): boolean {
-  return Date.now() - new Date(post.date).getTime() < hours * 60 * 60 * 1000;
-}

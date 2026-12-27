@@ -1,0 +1,77 @@
+{
+  "$comment": "Hand-written context for the exits that carry the most traffic and search demand: state-line endpoints, town interchanges and major junctions. Every statement is derived from the named source files — no invented businesses, hours, phone numbers or distances. Distances are the same milepost arithmetic used by lib/exits.ts. Exits not listed here render the standard page.",
+  "notes": {
+    "1": {
+      "role": "The first Nebraska exit eastbound and the last one westbound, at the Wyoming line. NE Link 53B / Business Loop I-80 connects to Pine Bluffs and US 30; Kimball is about 20 miles east.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "22": {
+      "role": "Kimball East, the second of Kimball's two in-town interchanges. Kimball is the western gateway to Nebraska, where I-80 climbs out of the high plains toward the Wyoming line.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "59": {
+      "role": "Sidney East and the main service exit for the town. Sidney is the biggest service cluster on the western approach to the Wyoming border — fuel, food and lodging — and the home of Cabela's original store.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "95": {
+      "role": "A rural Deuel County interchange on NE 27 with no town at the ramp. Ogallala is about 31 miles east and Sidney about 36 miles west, so there is no quick detour for services.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "126": {
+      "role": "Ogallala's main interchange at US 26 / NE 61. Ogallala is Lake McConaughy's hometown and the corridor's Front Street stop, with summer lake traffic sharing the exits with cattle country.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "177": {
+      "role": "North Platte West at US 83. Union Pacific's Bailey Yard and the Golden Spike Tower are here, and this is the last dense cluster of services for roughly 100 miles in either direction.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "190": {
+      "role": "Maxwell, the eastern edge of the North Platte service cluster. Lexington is the next corridor town, about 47 miles east.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "237": {
+      "role": "Lexington at US 283 — a meatpacking and farming hub on the Platte, and the anchor for the stretch between Kearney and North Platte.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "248": {
+      "role": "Overton, the second Lexington-area interchange. Kearney is about 24 miles east.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "275": {
+      "role": "The Archway exit at NE 10. Kearney is central Nebraska's biggest city and a regional hospital, retail and university hub — where a lot of I-80 travelers stop for the night.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "312": {
+      "role": "Grand Island West and the Hastings spur: US-281 runs about 16 miles south into Hastings. Grand Island is the corridor's midpoint metro, with the state fairgrounds and four interchanges.",
+      "sources": [
+        "data/i80-exits.json",
+        "data/places.ts",
+        "data/hub-distances.json"
+      ]
+    },
+    "314": {
+      "role": "Locust Street, the middle of Grand Island's four interchanges.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "348": {
+      "role": "The west side of York at NE Link 93E. York is the US-81 junction and a common fuel-and-food stop between Lincoln and Grand Island.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "379": {
+      "role": "Seward at NE 15. Concordia University, a classic courthouse square and some of the busiest ag land in the state sit off this interchange.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "401": {
+      "role": "I-180 south into downtown Lincoln — the spur to the State Capitol, the Haymarket and the university.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    },
+    "445": {
+      "role": "US 275 / NE 92 on Omaha's west side. Access is from the collector-distributor lanes only, so a missed exit means rerouting.",
+      "sources": ["data/i80-exits.json"]
+    },
+    "454": {
+      "role": "13th Street at the Missouri River crossing — Lauritzen Gardens and Henry Doorly Zoo. I-80 continues into Council Bluffs, Iowa.",
+      "sources": ["data/i80-exits.json", "data/places.ts"]
+    }
+  }
+}

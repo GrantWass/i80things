@@ -82,7 +82,7 @@ export default function ExitsPage() {
           "@type": "ListItem",
           position: index + 1,
           name: `Exit ${row.exit} — mile ${row.mile.toFixed(1)}`,
-          url: `${absoluteUrl("/exits")}#exit-${row.exit}`,
+          url: absoluteUrl(`/exits/${row.exit}`),
         })),
       },
       {
@@ -193,7 +193,14 @@ export default function ExitsPage() {
               const place = nearestHub(row.mile);
               return (
                 <>
-                  <td className="px-3 py-3 font-semibold">Exit {row.exit}</td>
+                  <td className="px-3 py-3 font-semibold">
+                    <Link
+                      href={`/exits/${row.exit}`}
+                      className="font-semibold text-highway underline decoration-amber underline-offset-2 hover:text-amber-dark"
+                    >
+                      Exit {row.exit}
+                    </Link>
+                  </td>
                   <td className="px-3 py-3 tabular-nums text-ink-soft">
                     {row.mile.toFixed(1)}
                   </td>
