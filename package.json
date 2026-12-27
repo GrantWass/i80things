@@ -14,6 +14,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "bash scripts/test.sh",
+    "test:unit": "tsx --test lib/*.test.ts components/data-page/*.test.tsx",
+    "prepare": "git config core.hooksPath .githooks || true",
     "new": "node scripts/new-post.mjs",
     "news:check": "node scripts/news-sitemap-check.mjs",
     "log": "node scripts/post-log.mjs",
@@ -66,6 +69,7 @@
     "eslint-config-next": "^16.4.5",
     "puppeteer-core": "^25.16.0",
     "tailwindcss": "^4.3.4",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   },
   "engines": {

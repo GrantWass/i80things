@@ -200,7 +200,7 @@ npm run news:check -- --url https://www.i80things.com/news-sitemap.xml
 # falling back to https://www.i80things.com; override with --site
 ```
 
-`scripts/news-sitemap-check.mjs` is dependency-free and safe for CI. It exits
+`scripts/news-sitemap-check.mjs` is dependency-free and safe to script. It exits
 `1` on errors and `0` otherwise (warnings allowed). What it verifies:
 
 | Rule | Severity |

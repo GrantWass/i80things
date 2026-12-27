@@ -115,7 +115,7 @@ targets under 44px, and the first useful section above the fold.
   one city hub and `/conditions`.
 - Watch Core Web Vitals in Vercel Speed Insights after ads are enabled.
 - Keep ad slots height-reserved to protect CLS.
-- Add a link checker to CI; the fact-check script already checks source formats,
+- Add a link checker to `npm test`; the fact-check script already checks source formats,
   but not every outbound URL.
 - Add uptime monitoring for `/`, `/conditions`, `/api/health`, `/feed.xml` and
   `/sitemap.xml`.

@@ -10,7 +10,7 @@ re-typesets it by hand.
 | `lib/brand.mjs` | Palette, name/descriptor, mark geometry. Imported by app code and every script. |
 | `components/BrandMark.tsx` | The mark as inline SVG for the site (header, footer, staff desk). |
 | `scripts/generate-brand.mjs` | Writes every raster/vector asset from that geometry. |
-| `scripts/brand-check.mjs` | Fails CI when a surface drifts or clips. |
+| `scripts/brand-check.mjs` | Fails `npm test` when a surface drifts or clips. |
 
 `app/globals.css` `@theme` tokens must match `brandColors`; the brand check
 enforces it.
