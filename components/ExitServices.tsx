@@ -72,7 +72,7 @@ export function ExitServices({ row }: { row: ExitRecord }) {
         </div>
       ) : (
         <p className="mt-4 border border-line bg-paper p-4 text-sm leading-relaxed text-ink-soft">
-          The map shows no gas, food or hotels close to this exit.
+          We could not confirm any gas, food or hotels close to this exit.
         </p>
       )}
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">
@@ -93,8 +93,12 @@ export function ExitServices({ row }: { row: ExitRecord }) {
         <a href="https://www.openstreetmap.org/copyright" className={link}>
           © OpenStreetMap contributors
         </a>
-        . It can miss a business or list one that has closed; call ahead if you
-        are counting on it.
+        , checked against open businesses in{" "}
+        <a href="https://docs.overturemaps.org/attribution/" className={link}>
+          Overture Maps
+        </a>
+        . Places can still open, close or change names; call ahead if you are
+        counting on one.
       </p>
     </section>
   );

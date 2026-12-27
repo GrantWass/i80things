@@ -89,8 +89,17 @@ export function RoadEvents({ events }: { events: RoadConditionEvent[] }) {
   );
 }
 
-/** Active National Weather Service alerts. */
-export function AlertList({ alerts }: { alerts: CorridorAlert[] }) {
+/** Active National Weather Service alerts, or a plain word that there are none, or that we could not ask. */
+export function AlertList({ alerts }: { alerts: CorridorAlert[] | null }) {
+  if (!alerts?.length) {
+    return (
+      <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+        {alerts
+          ? "No active National Weather Service alerts here right now. Conditions can change quickly, especially in winter."
+          : "We can't reach the National Weather Service right now. Check weather.gov before you drive."}
+      </p>
+    );
+  }
   return (
     <ul className="mt-4 space-y-3">
       {alerts.map((alert) => (

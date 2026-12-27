@@ -10,7 +10,7 @@
       "sources": ["data/i80-exits.json", "data/places.ts"]
     },
     "59": {
-      "role": "Sidney East and the main service exit for the town. Sidney is the biggest service cluster on the western approach to the Wyoming border — fuel, food and lodging — and the home of Cabela's original store.",
+      "role": "Sidney East and the main service exit for the town. Sidney is the biggest service cluster on the western approach to the Wyoming border — fuel, food and lodging — and the longtime home of Cabela's.",
       "sources": ["data/i80-exits.json", "data/places.ts"]
     },
     "95": {

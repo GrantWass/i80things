@@ -2,6 +2,7 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 import { TrackedLink } from "@/components/TrackedLink";
+import { CloseMenus } from "@/components/CloseMenus";
 import { BrandMark } from "@/components/BrandMark";
 
 export function Brand({ light = false }: { light?: boolean }) {
@@ -46,10 +47,11 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-md">
         <div className="container-page flex h-[68px] items-center justify-between gap-6">
           <Brand />
+          <CloseMenus />
           <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
             {nav.map((item) =>
               "children" in item ? (
-                <details key={item.href} className="relative">
+                <details key={item.href} name="menu" className="relative">
                   <summary className="flex cursor-pointer list-none items-center gap-1 text-[13px] font-semibold tracking-wide whitespace-nowrap text-ink-soft transition hover:text-amber-dark [&::-webkit-details-marker]:hidden">
                     {item.label}
                     <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

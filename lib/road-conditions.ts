@@ -69,6 +69,8 @@ export async function getRoadConditions(): Promise<RoadConditions> {
 export const getLiveRoads = fresh(async (): Promise<RoadConditions> => {
   try {
     const live = await fetchCorridorEvents({ timeoutMs: 8000, fetchInit: { cache: "no-store" } });
+    // The state always has something listed. Nothing at all means the reader broke, not that every road is clear.
+    if (!live.totalStatewideEvents) throw new Error("Nebraska 511 returned no events");
     return { ...live, events: live.events as RoadConditionEvent[], error: false };
   } catch {
     return { events: [], fetchedAt: null, totalStatewideEvents: 0, error: true };

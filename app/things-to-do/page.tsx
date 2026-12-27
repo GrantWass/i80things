@@ -14,12 +14,12 @@ type Stop = { exit: number; town: string; name: string; body: string; url: strin
 
 /** Facts checked against each place's own site or the state's; no prices, and hours only as a pointer. */
 const stops: Stop[] = [
-  { exit: 59, town: "Sidney", name: "Cabela's", url: "/cities/sidney", body: "The outdoor retailer started in Sidney, and its original store is just off the interstate." },
+  { exit: 59, town: "Sidney", name: "Cabela's", url: "https://stores.cabelas.com/us/ne/sidney/115-cabela-drive.html", body: "A big outdoor store just off the interstate, in the town that was the company's home for decades. Cabela's began down the road in Chappell in 1961." },
   { exit: 126, town: "Ogallala", name: "Lake McConaughy", url: "https://visitnebraska.com/ogallala/lake-mcconaughy", body: "Nebraska's largest reservoir, north of Ogallala, with beaches, boating and camping." },
-  { exit: 177, town: "North Platte", name: "Golden Spike Tower", url: "https://goldenspiketower.com/", body: "An eight-story lookout over Union Pacific's Bailey Yard, the largest rail classification yard in the world." },
+  { exit: 177, town: "North Platte", name: "Golden Spike Tower", url: "https://goldenspiketower.com/", body: "A lookout tower over Union Pacific's Bailey Yard, the largest rail classification yard in the world." },
   { exit: 177, town: "North Platte", name: "Fort Cody Trading Post", url: "https://www.fortcody.com/", body: "A family-run gift shop built like a frontier fort, right where US 83 meets I-80. It dates to the opening of the interstate in 1968." },
   { exit: 177, town: "North Platte", name: "Buffalo Bill Ranch", url: "https://visitnebraska.com/north-platte/buffalo-bill-ranch-state-historical-park", body: "Scout's Rest, William F. Cody's home, kept as a state historical park." },
-  { exit: 211, town: "Gothenburg", name: "Pony Express Station", url: "https://www.ponyexpressstation.org/", body: "An original station moved into a city park. You can walk around the outside at any time; the inside is closed for the winter and reopens April 3, 2027." },
+  { exit: 211, town: "Gothenburg", name: "Pony Express Station", url: "https://www.ponyexpressstation.org/", body: "An original station, moved into a city park in 1931. You can walk around the outside at any time; the inside is closed for the winter and reopens April 3, 2027." },
   { exit: 275, town: "Kearney", name: "The Archway", url: "https://archway.org/", body: "The museum you drive under. It spans I-80 and tells the story of the Platte River road, from wagon trails to the interstate. Open all year, though it closes for some holidays and for maintenance in mid-January." },
   { exit: 279, town: "Minden", name: "Pioneer Village", url: "https://pioneervillage.org/", body: "Harold Warp's huge collection of American machines, cars and buildings, 12 miles south of the exit." },
   { exit: 285, town: "Gibbon", name: "Rowe Sanctuary", url: "https://rowe.audubon.org/visit", body: "Audubon's center on the Platte River. In March and early April, book a blind to watch sandhill cranes at dawn or sunset." },
@@ -28,7 +28,7 @@ const stops: Stop[] = [
   { exit: 312, town: "Hastings", name: "Hastings Museum", url: "https://hastingsmuseum.org/", body: "Natural history, a planetarium and the story of Kool-Aid, which was invented in Hastings. It is south of I-80 on US 281." },
   { exit: 401, town: "Lincoln", name: "Nebraska State Capitol", url: "https://capitol.nebraska.gov/", body: "The tower on Lincoln's skyline, close to downtown and the Haymarket. Take I-180 south." },
   { exit: 426, town: "Ashland", name: "Strategic Air Command & Aerospace Museum", url: "https://sacmuseum.org/", body: "Cold War bombers and spy planes in two huge hangars, between Lincoln and Omaha." },
-  { exit: 426, town: "Ashland", name: "Mahoney State Park and the Wildlife Safari", url: "https://visitcasscounty.com/directory/eugene-t-mahoney-state-park/", body: "Cabins, trails and family activities above the Platte, with the zoo's drive-through wildlife park at the same exit." },
+  { exit: 426, town: "Ashland", name: "Mahoney State Park and the Wildlife Safari", url: "https://visitcasscounty.com/directory/eugene-t-mahoney-state-park/", body: "Cabins, trails and family activities above the Platte, with the Omaha zoo's drive-through wildlife park at the same exit. The wildlife park closes for the winter." },
   { exit: 454, town: "Omaha", name: "Henry Doorly Zoo and Aquarium", url: "https://www.omahazoo.com/", body: "Omaha's zoo, a short drive south of the 13th Street exit." },
   { exit: 454, town: "Omaha", name: "Lauritzen Gardens", url: "https://lauritzengardens.org/", body: "Omaha's botanical garden, also at the 13th Street exit." },
 ];
@@ -54,15 +54,9 @@ export default function ThingsToDoPage() {
             <h2 className="mt-1 font-serif text-2xl leading-tight font-semibold">{stop.name}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{stop.body}</p>
             <p className="mt-3 text-sm">
-              {stop.url.startsWith("/") ? (
-                <Link href={stop.url} className={proseLink}>
-                  {stop.town} guide
-                </Link>
-              ) : (
-                <a href={stop.url} className={proseLink}>
-                  Hours and visitor information
-                </a>
-              )}
+              <a href={stop.url} className={proseLink}>
+                Hours and visitor information
+              </a>
             </p>
           </li>
         ))}

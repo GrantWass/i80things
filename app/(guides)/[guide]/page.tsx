@@ -88,7 +88,7 @@ export default async function GuidePage({ params }: Props) {
     const more = totalAt(row, page.keys) - places.length;
     return (
       <>
-        {places.map((place) => `${place.name.replace(/^Fuel station.*/, "Gas station")} (${place.miles} mi)`).join(", ")}
+        {places.map((place) => `${place.name} (${place.miles} mi)`).join(", ")}
         {more > 0 ? ` and ${more} more` : ""}
       </>
     );
@@ -109,8 +109,8 @@ export default async function GuidePage({ params }: Props) {
       current={`/${guide}`}
     >
       {guide === "gas" ? (
-        <Prose title="Longest stretches between exits with gas">
-          <p>Going by the stations on the map, some of them a mile or two off the interstate:</p>
+        <Prose title="Longest stretches without gas we could confirm">
+          <p>Between exits with an open station. Some stations are a mile or two off the interstate, and a small town may have a pump we missed.</p>
           <ul className="space-y-1">
             {gaps.map(({ from, to, miles }) => (
               <li key={from.exit}>
@@ -164,7 +164,11 @@ export default async function GuidePage({ params }: Props) {
         <a href="https://www.openstreetmap.org/copyright" className={proseLink}>
           © OpenStreetMap contributors
         </a>
-        . It can miss a business or list one that has closed; call ahead if you are counting on it.
+        , checked against open businesses in{" "}
+        <a href="https://docs.overturemaps.org/attribution/" className={proseLink}>
+          Overture Maps
+        </a>
+        . Places can still open, close or change names; call ahead if you are counting on one.
       </p>
     </DataPage>
   );

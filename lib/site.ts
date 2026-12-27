@@ -29,7 +29,12 @@ export const nav = [
     label: "Conditions",
     children: [
       { href: "/is-i-80-closed", label: "Is I-80 closed?" },
-      { href: "/conditions", label: "Road conditions" },
+      { href: "/conditions", label: "Statewide conditions" },
+      { href: "/conditions/omaha", label: "Omaha conditions" },
+      { href: "/conditions/lincoln", label: "Lincoln conditions" },
+      { href: "/conditions/kearney", label: "Kearney conditions" },
+      { href: "/conditions/north-platte", label: "North Platte conditions" },
+      { href: "/conditions#towns", label: "All towns" },
       { href: "/cameras", label: "Live cameras" },
       { href: "/construction", label: "Construction tracker" },
     ],
@@ -44,6 +49,7 @@ export const nav = [
       { href: "/truck-stops", label: "Truck stops" },
       { href: "/hotels", label: "Hotels" },
       { href: "/restaurants", label: "Restaurants" },
+      { href: "/rest-areas", label: "Rest areas" },
     ],
   },
   {
@@ -51,7 +57,6 @@ export const nav = [
     label: "Exits & data",
     children: [
       { href: "/exits", label: "Exit guide" },
-      { href: "/rest-areas", label: "Rest areas" },
       { href: "/truck-parking", label: "Truck parking" },
       { href: "/demographics", label: "Town demographics" },
       { href: "/distances", label: "Distances & times" },

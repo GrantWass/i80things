@@ -65,14 +65,12 @@ export default async function ClosedPage() {
         )}
       />
 
-      {alerts.length ? (
-        <section className="mt-10">
-          <h2 className="border-b border-ink pb-2 font-serif text-2xl font-semibold">
-            Weather alerts on the corridor
-          </h2>
-          <AlertList alerts={alerts} />
-        </section>
-      ) : null}
+      <section className="mt-10">
+        <h2 className="border-b border-ink pb-2 font-serif text-2xl font-semibold">
+          Weather alerts on the corridor
+        </h2>
+        <AlertList alerts={alerts} />
+      </section>
 
       {status.events.length ? (
         <section className="mt-10">

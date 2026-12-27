@@ -60,8 +60,9 @@ Priorities:
 - **I-80 exit guide**: `/exits` lists every current interstate exit with mile
   marker, connecting road and nearest corridor town. The exit registry also
   powers the fact-checker's unknown-exit guard. Each exit page lists nearby gas,
-  truck stops, food and lodging from OpenStreetMap; refresh them with
-  `npm run exits:services`, then `npm run exits:check`.
+  truck stops, food and lodging listed only when OpenStreetMap and Overture
+  Maps agree the place is open; refresh them with `npm run exits:services` (needs
+  `brew install duckdb`), then `npm run exits:check`.
 - **Search pages**: `/is-i-80-closed`, `/conditions/[town]`, `/cameras`, `/gas`,
   `/truck-stops`, `/hotels`, `/restaurants`, `/things-to-do` and
   `/driving-across-nebraska` each answer something people type into Google. The

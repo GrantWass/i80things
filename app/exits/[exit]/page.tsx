@@ -49,7 +49,7 @@ export async function generateMetadata({
   const near = servicesFor(row.exit);
   const words = serviceWords(row);
   const title = `I-80 Exit ${row.exit}, ${town}: ${listWords(words.includes("gas") ? words : [...words, "nearest gas", ...(words.length ? [] : ["mile marker"])])}`;
-  const stations = [...near.truckStops.places, ...near.fuel.places].slice(0, 2).map((place) => (place.name.startsWith("Fuel station") ? "a gas station" : place.name));
+  const stations = [...near.truckStops.places, ...near.fuel.places].slice(0, 2).map((place) => place.name);
   const description = words.length
     ? `What's at I-80 Exit ${row.exit} in Nebraska (${town}): ${listWords([
         ...stations,

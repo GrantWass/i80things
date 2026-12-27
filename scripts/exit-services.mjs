@@ -3,20 +3,27 @@
  * Rebuild data/exit-services.json (fuel, truck stops, food and lodging near each I-80 exit)
  * and data/exit-locations.json (where each interchange is).
  *
- *   npm run exits:services                    # ask OpenStreetMap, then write the file
- *   npm run exits:services -- --from osm.json # reuse a saved Overpass reply
+ *   npm run exits:services                    # ask both sources, then write the files
+ *   npm run exits:services -- --from osm.json --places places.json   # reuse saved replies
  *
- * Source: OpenStreetMap (ODbL). Pages that show this data must credit
- * "© OpenStreetMap contributors". Nothing is invented: a place needs a name on
- * the map, except a fuel station that is the only one mapped near an exit.
+ * A place is listed only when two independent sources agree: OpenStreetMap
+ * (ODbL) has it mapped, and Overture Maps (business listings from Meta,
+ * Microsoft and others, with an open/closed status) has an open business of the
+ * same kind there. If the names differ, Overture's is used: it is refreshed
+ * monthly, while a map entry can be years old. Pages that show this data must
+ * credit "© OpenStreetMap contributors" and Overture Maps Foundation.
+ * Overture is read with the duckdb command (brew install duckdb).
  * Distances are straight lines from the middle of the interchange.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
-const from = process.argv.includes("--from") ? process.argv[process.argv.indexOf("--from") + 1] : null;
+const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
+const from = option("--from");
 const NEAR = 1; // miles: listed whatever other exits are close
 const FAR = 2.5; // miles: listed only at the exit nearest to it
 const LISTED = 8; // nearest places kept per group; the file also has the full count
@@ -40,6 +47,21 @@ async function overpass() {
   });
   if (!response.ok) throw new Error(`Overpass answered ${response.status}; try again in a few minutes`);
   return response.json();
+}
+
+async function overture() {
+  const list = await (await fetch("https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/")).text();
+  const release = [...list.matchAll(/<Prefix>release\/([^/<]+)\/<\/Prefix>/g)].map((m) => m[1]).sort().at(-1);
+  // Through a file: duckdb mixes its warnings into what it prints.
+  const file = join(mkdtempSync(join(tmpdir(), "overture-")), "places.json");
+  const sql = `INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';
+    COPY (SELECT names."primary" AS name, taxonomy."primary" AS cat, operating_status AS status, confidence,
+      addresses[1].region AS region, (bbox.xmin + bbox.xmax) / 2 AS lon, (bbox.ymin + bbox.ymax) / 2 AS lat
+    FROM read_parquet('s3://overturemaps-us-west-2/release/${release}/theme=places/type=place/*')
+    WHERE bbox.xmin BETWEEN -104.15 AND -95.85 AND bbox.ymin BETWEEN 40.6 AND 41.35)
+    TO '${file}' (FORMAT json, ARRAY true)`;
+  execFileSync("duckdb", ["-c", sql], { stdio: "ignore" });
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
 const reply = from ? JSON.parse(readFileSync(from, "utf8")) : await overpass();
@@ -79,8 +101,8 @@ exits.forEach(({ exit }, i) => {
 
 /* ------------------------------------------------------------- places -- */
 
-const TRUCK_STOP = /\b(pilot|flying j|love'?s|petro stopping|travel ?centers? of america|^ta$|sapp bro|bosselman travel|one9|truck ?stop|travel (center|stop|plaza))\b/i;
-const NOT_FOR_TRAVELERS = /private|aviation|propane|\bcng\b|truck fuel|alternative energy|repair|\btires?\b|hope lodge/i;
+const TRUCK_STOP = /\b(shoemaker'?s|truck plaza|pilot|flying j|love'?s|petro stopping|travel ?centers? of america|^ta$|sapp bro(s|thers)|bosselman travel|one9|truck ?stop|travel (center|centers|stop|plaza))\b/i;
+const NOT_FOR_TRAVELERS = /^nowhere$|apartments|licensee$|petroleum|diesel$|dealer$|truck (service|wash|repair)|\b(llc|inc|l\.l\.c)\b|- closed|cat scale|aviation|private|aviation|propane|\bcng\b|truck fuel|alternative energy|repair|\btires?\b|hope lodge/i;
 const isFuel = (t) => t.tags.amenity === "fuel";
 const nameOf = (t) => [t.tags.name, t.tags.brand, t.tags.operator].find((name) => name?.trim().length > 1)?.replace(/’/g, "'").trim() ?? "";
 const open = (t) => !["private", "no"].includes(t.tags.access) && !NOT_FOR_TRAVELERS.test(nameOf(t));
@@ -100,26 +122,128 @@ for (const t of things) {
   }
 }
 
+/* ------------------------------------------------- is it really open? -- */
+
+const listed = option("--places") ? JSON.parse(readFileSync(option("--places"), "utf8")) : await overture();
+const KIND = {
+  fuel: /gas_station|truck_stop|fuel|convenience|rest_stop/,
+  lodging: /hotel|motel|lodg|^inn$|resort|bed_and_breakfast/,
+  food: /restaurant|food|cafe|coffee|diner|deli|sandwich|pizza|bakery|bar_and_grill|ice_cream|donut|bagel|smoothie|steakhouse|buffet|brewery|pub$/,
+};
+/** Listings that share a business's name without being the place itself. */
+const SIDELINE = /charging|transfer|bank|atm|manufactur|b2b|repair|parking|car_wash|rental/;
+const kindOf = (group) => (group === "truckStops" ? "fuel" : group);
+const TILE = 0.01;
+const tiles = new Map();
+const tile = (lat, lon) => `${Math.round(lat / TILE)}:${Math.round(lon / TILE)}`;
+for (const p of listed) {
+  if (!p.name) continue;
+  const key = tile(p.lat, p.lon);
+  if (!tiles.has(key)) tiles.set(key, []);
+  tiles.get(key).push(p);
+}
+const around = (at) =>
+  [-1, 0, 1].flatMap((i) => [-1, 0, 1].flatMap((j) => tiles.get(tile(at.lat + i * TILE, at.lon + j * TILE)) ?? []))
+    .map((p) => ({ ...p, away: miles(at, p) }));
+const GENERIC = new Set("the and inn suites suite hotel motel by wyndham hilton marriott restaurant cafe grill bar of a nebraska ne omaha lincoln kearney sidney north platte grand island york ogallala lexington travel center stop store gas station south west east express i80 kimball".split(" "));
+const tokens = (name) => {
+  const all = name.toLowerCase().replace(/&/g, " and ").replace(/-/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\bbros\b/g, "brothers").replace(/\bshoemakers\b/g, "shoemaker").split(/ +/).filter(Boolean);
+  const telling = all.filter((word) => !GENERIC.has(word));
+  return new Set(telling.length ? telling : all);
+};
+const sameName = (a, b) => {
+  const [x, y] = [tokens(a), tokens(b)];
+  return [...x].filter((word) => y.has(word)).length / Math.min(x.size, y.size) >= 0.6;
+};
+/** Is one name just a shorter form of the other? "Kwik Shop" and "Kwik Stop" are not. */
+const within = (a, b) => {
+  const [x, y] = [a, b].map((name) => name.toLowerCase().replace(/&/g, "and").replace(/\bbros\b/g, "brothers").replace(/[^a-z0-9 ]/g, "").split(/ +/));
+  return x.every((word) => y.includes(word)) || y.every((word) => x.includes(word)) || x.slice(0, 2).join() === y.slice(0, 2).join();
+};
+const best = (rows) => rows.sort((a, b) => b.confidence - a.confidence || a.away - b.away)[0];
+
+/** The place under its current name, or nothing when the second source does not back it up. */
+function confirmed(place) {
+  const kind = kindOf(place.group);
+  const all = around(place).filter((p) => !NOT_FOR_TRAVELERS.test(p.name) && !SIDELINE.test(p.cat ?? ""));
+  const near = all.filter((p) => KIND[kind].test(p.cat ?? ""));
+  // The same name also counts under another traveler category: Casey's is filed as a "pizza restaurant".
+  const travel = all.filter((p) => !p.cat || p.cat === "travel_service" || Object.values(KIND).some((is) => is.test(p.cat)));
+  const named = place.name ? travel.filter((p) => p.away <= 0.3 && sameName(place.name, p.name)) : [];
+  const alive = named.filter((p) => !p.status?.includes("closed") && p.confidence >= 0.6);
+  if (alive.length) {
+    const alike = alive.filter((p) => near.includes(p));
+    const match = best(alike.length ? alike : alive);
+    return { ...place, match, name: !alike.length || within(place.name, match.name) ? place.name : match.name };
+  }
+  if (named.some((p) => p.status?.includes("closed"))) return null; // the second source knows it, and says it is gone
+  const instead = best(near.filter((p) => p.away <= (kind === "food" ? 0.03 : 0.06) && p.status === "open" && p.confidence >= 0.9));
+  if (!instead) return null;
+  return { ...place, name: instead.name, match: instead, group: kind === "fuel" ? (TRUCK_STOP.test(instead.name) ? "truckStops" : "fuel") : place.group };
+}
+
+const inIowa = (place) => /IA$/.test(place.match.region ?? "") || (!place.match.region && place.lon > -95.915);
+const checked = [];
+const dropped = [];
+for (const place of places) {
+  const now = confirmed(place);
+  if (!now || inIowa(now)) dropped.push(place);
+  else if (!checked.some((other) => other.match.name === now.match.name && miles(other.match, now.match) < 0.05)) checked.push(now);
+}
+if (process.argv.includes("--dropped")) {
+  for (const p of dropped.filter((p) => p.name)) console.log(`not confirmed: ${p.group} ${p.name} ${p.lat.toFixed(4)},${p.lon.toFixed(4)}`);
+}
+
 // One real place is often mapped several times: the site, its canopy and its truck lanes.
 const words = (name) => name.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ")[0];
 const unique = [];
-for (const place of places.sort((a, b) => b.name.length - a.name.length)) {
+for (const place of checked.sort((a, b) => b.name.length - a.name.length)) {
   const pump = ["fuel", "truckStops"].includes(place.group);
   const same = unique.find((other) => {
     const apart = miles(place, other);
     if (pump !== ["fuel", "truckStops"].includes(other.group)) return false;
-    return (words(place.name) === words(other.name) && apart < 0.2) || (pump && !place.name && apart < 0.2);
+    return ((words(place.name) === words(other.name) || (pump && sameName(place.name, other.name))) && apart < 0.2) || (pump && !place.name && apart < 0.2);
   });
   if (!same) unique.push(place);
   else if (place.group === "truckStops") same.group = "truckStops";
 }
+
+/* ---------------------------------------------------- looked up by hand -- */
+
+/**
+ * Stops checked by hand in December 2026 against a third source (Trucker Path;
+ * iExit and GasBuddy for Gibbon). These names win over both databases. When one
+ * closes or changes brand, edit it here.
+ */
+const CHECKED = [
+  [59, "Love's Travel Stop"], [59, "Sapp Bros. Travel Center"], [107, "Flying J Travel Center"],
+  [126, "TA Travel Center"], [126, "Sapp Bros. Travel Center"], [179, "Love's Travel Stop"],
+  [179, "Flying J Travel Center"], [257, "ONE9 Travel Center"], [263, "Sapp Bros. Travel Center"],
+  [285, "Sinclair (Foote Oasis)", "fuel"], [300, "Pilot Travel Center"], [305, "TA Travel Center"],
+  [312, "Bosselman Travel Center (Pilot)"], [332, "Love's Travel Stop"], [353, "Petro Travel Center"],
+  [353, "Sapp Bros. Travel Center"], [395, "Shoemaker's Travel Center"], [405, "Sapp Bros. Travel Center"],
+  [432, "Flying J Travel Center"], [440, "Love's Travel Stop"], [440, "Sapp Bros. Travel Center"],
+];
+const pumps = (place) => ["fuel", "truckStops"].includes(place.group);
+const found = CHECKED.map(([exit, name, group = "truckStops"]) => {
+  const here = located.get(exit);
+  const [first] = tokens(name);
+  const at = [...listed, ...things.map((t) => ({ name: nameOf(t), lat: t.lat, lon: t.lon }))]
+    .filter((p) => p.name && tokens(p.name).has(first) && !/petroleum|scale|transfer/i.test(p.name) && miles(here, p) < FAR)
+    .sort((a, b) => miles(here, a) - miles(here, b))[0];
+  if (!at) throw new Error(`${name} at Exit ${exit} is in neither source any more; look it up and edit CHECKED`);
+  return { name, group, lat: at.lat, lon: at.lon, tags: {} };
+});
+const shares = (a, b) => [...tokens(a)].some((word) => tokens(b).has(word));
+const already = (place) => found.some((stop) => miles(stop, place) < (shares(stop.name, place.name) ? 0.5 : 0.1));
+const everything = [...unique.filter((place) => !pumps(place) || !already(place)), ...found];
 
 /* ------------------------------------------------------------- output -- */
 
 const result = {};
 for (const { exit } of exits) {
   const here = located.get(exit);
-  const near = unique
+  const near = everything
     .map((place) => ({ ...place, miles: miles(here, place) }))
     .filter((place) => place.miles <= NEAR || (place.miles <= FAR && [...located.values()].every((other) => miles(other, place) >= place.miles)))
     .sort((a, b) => a.miles - b.miles);
@@ -132,7 +256,7 @@ for (const { exit } of exits) {
     return {
       total: found.length,
       places: found.slice(0, LISTED).map((place) => ({
-        name: place.name || "Fuel station (no name on the map)",
+        name: place.name,
         miles: Math.max(0.1, Number(place.miles.toFixed(1))),
         ...(place.tags.opening_hours === "24/7" ? { allDay: true } : {}),
       })),
@@ -142,8 +266,8 @@ for (const { exit } of exits) {
 }
 
 const file = {
-  source: "OpenStreetMap contributors",
-  license: "ODbL 1.0, https://www.openstreetmap.org/copyright",
+  source: "OpenStreetMap contributors, checked against Overture Maps Foundation places",
+  license: "ODbL 1.0, https://www.openstreetmap.org/copyright; Overture: https://docs.overturemaps.org/attribution/",
   asOf: reply.osm3s.timestamp_osm_base.slice(0, 10),
   method: `Straight-line miles from the middle of the interchange. Within ${NEAR} mile, or within ${FAR} miles when no other exit is closer. Up to ${LISTED} nearest per group.`,
   exits: result,

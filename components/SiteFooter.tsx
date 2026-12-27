@@ -51,6 +51,10 @@ export function SiteFooter() {
                 ["/cameras", "Live cameras"],
                 ["/driving-across-nebraska", "Driving across Nebraska"],
                 ["/things-to-do", "Things to do"],
+                ["/gas", "Gas stations"],
+                ["/truck-stops", "Truck stops"],
+                ["/hotels", "Hotels"],
+                ["/restaurants", "Restaurants"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="hover:text-paper">

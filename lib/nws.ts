@@ -83,11 +83,18 @@ export async function getCorridorAlerts(
         ...(live ? { cache: "no-store" as const } : { next: { revalidate: 300 } }),
         signal: AbortSignal.timeout(12000),
       });
-      if (!res.ok) return [] as NwsFeature[];
+      if (!res.ok) {
+        if (live) throw new Error(`National Weather Service answered ${res.status}`);
+        return [] as NwsFeature[];
+      }
       const data = (await res.json()) as { features?: NwsFeature[] };
       return data.features ?? [];
     }),
   );
+
+  if (live && results.some((result) => result.status === "rejected")) {
+    throw new Error("The National Weather Service did not answer for every town");
+  }
 
   const byId = new Map<string, CorridorAlert>();
 
@@ -138,9 +145,11 @@ export async function getCorridorAlerts(
     .slice(0, 8);
 }
 
-/** Alerts for pages that answer "right now": all towns, or one. At most a minute old. */
-export const getLiveAlerts = fresh((slug?: string) =>
-  getCorridorAlerts({ live: true, towns: slug ? places.filter((place) => place.slug === slug) : places }),
+/** Alerts for pages that answer "right now": all towns, or one. At most a minute old; null when unknown. */
+export const getLiveAlerts = fresh((slug?: string): Promise<CorridorAlert[] | null> =>
+  getCorridorAlerts({ live: true, towns: slug ? places.filter((place) => place.slug === slug) : places }).catch(
+    () => null,
+  ),
 );
 
 /**

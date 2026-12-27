@@ -15,6 +15,13 @@ export interface Correction {
  */
 export const corrections: Correction[] = [
   {
+    date: "2026-12-27",
+    story: "Sidney to Kimball: the high, windy stretch before Wyoming",
+    slug: "sidney-kimball-last-60-miles",
+    summary:
+      "An earlier version said Cabela's started in Sidney. The company began in Chappell, Nebraska, in 1961 and moved to Sidney later that decade. The Sidney town page and exit guide carried the same mistake and have also been corrected.",
+  },
+  {
     date: "2026-11-06",
     story: "I-80 mile markers and Amtrak guides: Hastings spur distance",
     slug: "i-80-mile-markers-nebraska-explained",

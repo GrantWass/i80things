@@ -52,7 +52,7 @@ export const places: Place[] = [
     lon: -102.9777,
     population: 6400,
     blurb:
-      "Home of the Cheyenne County seat and Cabela's original store, Sidney is the biggest service cluster on the western approach to Kimball and the Wyoming border.",
+      "The Cheyenne County seat and the longtime home of Cabela's, Sidney is the biggest service cluster on the western approach to Kimball and the Wyoming border.",
     knownFor: ["Cabela's", "Cheyenne County seat", "Last big stop westbound"],
     nearby: ["Kimball", "Lodgepole", "Ogallala"],
     localGuide: {
@@ -72,7 +72,7 @@ export const places: Place[] = [
         {
           title: 'Cabela’s roots',
           body:
-            'Cabela’s was founded in Sidney, and the company’s former headquarters shaped the town. The outdoor-retail history is still part of the local identity.',
+            'Cabela’s began in nearby Chappell in 1961 and moved to Sidney in the 1960s, and its former headquarters shaped the town. The outdoor-retail history is still part of the local identity.',
         },
       ],
     },

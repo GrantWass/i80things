@@ -1,6 +1,6 @@
 {
- "source": "OpenStreetMap contributors",
- "license": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+ "source": "OpenStreetMap contributors, checked against Overture Maps Foundation places",
+ "license": "ODbL 1.0, https://www.openstreetmap.org/copyright; Overture: https://docs.overturemaps.org/attribution/",
  "asOf": "2026-12-27",
  "method": "Straight-line miles from the middle of the interchange. Within 1 mile, or within 2.5 miles when no other exit is closer. Up to 8 nearest per group.",
  "exits": {
@@ -23,18 +23,10 @@
     ]
    },
    "food": {
-    "total": 6,
+    "total": 4,
     "places": [
      {
-      "name": "Sadie's Cafe",
-      "miles": 1.6
-     },
-     {
       "name": "Estela's",
-      "miles": 1.6
-     },
-     {
-      "name": "Hot Stuff",
       "miles": 1.6
      },
      {
@@ -96,7 +88,7 @@
       "miles": 1.3
      },
      {
-      "name": "Kwik Shop",
+      "name": "Kwik Stop",
       "miles": 1.4
      }
     ]
@@ -113,16 +105,16 @@
       "miles": 1.4
      },
      {
-      "name": "Java Blend",
+      "name": "Kimball Bakery",
       "miles": 1.5
      }
     ]
    },
    "lodging": {
-    "total": 4,
+    "total": 3,
     "places": [
      {
-      "name": "First Interstate Inn",
+      "name": "1st Interstate Inn",
       "miles": 0.2
      },
      {
@@ -132,10 +124,6 @@
      {
       "name": "Days Inn by Wyndham Kimball",
       "miles": 1.4
-     },
-     {
-      "name": "Western Motel",
-      "miles": 1.6
      }
     ]
    }
@@ -241,10 +229,10 @@
     "places": [
      {
       "name": "Love's Travel Stop",
-      "miles": 0.3
+      "miles": 0.2
      },
      {
-      "name": "Sapp Brothers Travel Center",
+      "name": "Sapp Bros. Travel Center",
       "miles": 0.4
      }
     ]
@@ -253,7 +241,7 @@
     "total": 4,
     "places": [
      {
-      "name": "Conoco",
+      "name": "Fat Dogs Sidney",
       "miles": 0.2
      },
      {
@@ -261,7 +249,7 @@
       "miles": 0.2
      },
      {
-      "name": "The Post",
+      "name": "Cenex",
       "miles": 1.2
      },
      {
@@ -271,15 +259,11 @@
     ]
    },
    "food": {
-    "total": 17,
+    "total": 16,
     "places": [
      {
-      "name": "Aster's Foods",
+      "name": "Aster Foods & Smokehouse",
       "miles": 0.1
-     },
-     {
-      "name": "Taste of India Food Truck",
-      "miles": 0.2
      },
      {
       "name": "Three Margaritas",
@@ -303,6 +287,10 @@
      },
      {
       "name": "McDonald's",
+      "miles": 0.3
+     },
+     {
+      "name": "Subway",
       "miles": 0.3
      }
     ]
@@ -335,7 +323,7 @@
       "miles": 0.2
      },
      {
-      "name": "Fairfield Inn & Suites Sidney",
+      "name": "Fairfield Inn & Suites",
       "miles": 0.4
      },
      {
@@ -403,7 +391,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Rusty Bucket",
+      "name": "Buffalo Creek Coffee",
       "miles": 0.8
      }
     ]
@@ -473,7 +461,7 @@
     "places": [
      {
       "name": "Flying J Travel Center",
-      "miles": 0.3
+      "miles": 0.2
      }
     ]
    },
@@ -510,7 +498,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Conoco",
       "miles": 0.2
      }
     ]
@@ -526,27 +514,27 @@
   },
   "126": {
    "truckStops": {
-    "total": 1,
+    "total": 2,
     "places": [
      {
-      "name": "TA",
+      "name": "TA Travel Center",
+      "miles": 0.2
+     },
+     {
+      "name": "Sapp Bros. Travel Center",
       "miles": 0.2
      }
     ]
    },
    "fuel": {
-    "total": 4,
+    "total": 3,
     "places": [
      {
-      "name": "Shell",
-      "miles": 0.2
+      "name": "C-D's Petro Mart",
+      "miles": 0.1
      },
      {
-      "name": "Cenex",
-      "miles": 0.2
-     },
-     {
-      "name": "Conoco",
+      "name": "Fat Dogs",
       "miles": 0.2
      },
      {
@@ -556,18 +544,14 @@
     ]
    },
    "food": {
-    "total": 13,
+    "total": 11,
     "places": [
      {
       "name": "Wendy's",
       "miles": 0.2
      },
      {
-      "name": "Urban Farmer",
-      "miles": 0.2
-     },
-     {
-      "name": "Runza",
+      "name": "The Golden Spur Steakhouse",
       "miles": 0.2
      },
      {
@@ -575,7 +559,7 @@
       "miles": 0.2
      },
      {
-      "name": "MiRanchito",
+      "name": "Mi Ranchito Restaurant - Mexican Cantina & Southwestern",
       "miles": 0.3
      },
      {
@@ -589,6 +573,10 @@
      {
       "name": "Runza Restaurant",
       "miles": 0.3
+     },
+     {
+      "name": "Arby's",
+      "miles": 0.4
      }
     ]
    },
@@ -624,7 +612,7 @@
       "miles": 0.4
      },
      {
-      "name": "Lazy J Motel",
+      "name": "Lazy K Motel",
       "miles": 1.1
      }
     ]
@@ -657,7 +645,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Shell",
       "miles": 0.2
      }
     ]
@@ -694,7 +682,7 @@
       "miles": 0.1
      },
      {
-      "name": "Hi-Line COOP",
+      "name": "Phillips 66",
       "miles": 1.3
      }
     ]
@@ -703,7 +691,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Sno-a-White",
+      "name": "Sno White",
       "miles": 1.3
      }
     ]
@@ -727,7 +715,7 @@
     "total": 2,
     "places": [
      {
-      "name": "Western Convenience",
+      "name": "Fast Stop",
       "miles": 0.2,
       "allDay": true
      },
@@ -739,12 +727,8 @@
     ]
    },
    "food": {
-    "total": 2,
+    "total": 1,
     "places": [
-     {
-      "name": "Western Convenience",
-      "miles": 0.3
-     },
      {
       "name": "Smokin' Double D's at Butch's",
       "miles": 1.5
@@ -762,11 +746,35 @@
     "places": []
    },
    "fuel": {
-    "total": 2,
+    "total": 13,
     "places": [
+     {
+      "name": "Fat Dogs North Platte (south)",
+      "miles": 0.2
+     },
+     {
+      "name": "Cenex",
+      "miles": 0.3
+     },
      {
       "name": "Sinclair",
       "miles": 0.3
+     },
+     {
+      "name": "Phillips 66",
+      "miles": 0.4
+     },
+     {
+      "name": "Sinclair Gas Station",
+      "miles": 0.7
+     },
+     {
+      "name": "Fat Dogs North Platte (North)",
+      "miles": 0.7
+     },
+     {
+      "name": "Phillips 66",
+      "miles": 0.8
      },
      {
       "name": "Mentzer Oil",
@@ -775,7 +783,7 @@
     ]
    },
    "food": {
-    "total": 39,
+    "total": 38,
     "places": [
      {
       "name": "Ruby Tuesday",
@@ -787,7 +795,7 @@
       "allDay": true
      },
      {
-      "name": "Canteen Bar & Grille",
+      "name": "Locora Grill",
       "miles": 0.2
      },
      {
@@ -813,7 +821,7 @@
     ]
    },
    "lodging": {
-    "total": 17,
+    "total": 16,
     "places": [
      {
       "name": "Holiday Inn Express North Platte",
@@ -868,7 +876,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Sinclair",
+      "name": "Pump & Pantry",
       "miles": 0.2
      }
     ]
@@ -905,19 +913,14 @@
     "total": 1,
     "places": [
      {
-      "name": "Sinclair",
+      "name": "Ranchland",
       "miles": 0.2
      }
     ]
    },
    "food": {
-    "total": 1,
-    "places": [
-     {
-      "name": "Sweet Shop",
-      "miles": 2.1
-     }
-    ]
+    "total": 0,
+    "places": []
    },
    "lodging": {
     "total": 0,
@@ -933,7 +936,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Brady Get-N-Go",
       "miles": 1.4
      }
     ]
@@ -953,18 +956,14 @@
     "places": []
    },
    "fuel": {
-    "total": 5,
+    "total": 4,
     "places": [
      {
-      "name": "Sinclair",
+      "name": "Cubby's Express",
       "miles": 0.2
      },
      {
-      "name": "Shell",
-      "miles": 0.2
-     },
-     {
-      "name": "Sinclair",
+      "name": "Blue Heron",
       "miles": 0.3
      },
      {
@@ -978,12 +977,8 @@
     ]
    },
    "food": {
-    "total": 17,
+    "total": 13,
     "places": [
-     {
-      "name": "Cafe-Restaurant",
-      "miles": 0.2
-     },
      {
       "name": "Pizza Hut",
       "miles": 0.2
@@ -1001,7 +996,7 @@
       "miles": 0.4
      },
      {
-      "name": "Mi Ranchito Restaurant",
+      "name": "Mí Ranchito | Mexican",
       "miles": 0.5
      },
      {
@@ -1009,13 +1004,17 @@
       "miles": 0.5
      },
      {
-      "name": "Godfather's Pizza Express",
+      "name": "McDonald's",
       "miles": 0.6
+     },
+     {
+      "name": "China Cafe",
+      "miles": 0.7
      }
     ]
    },
    "lodging": {
-    "total": 4,
+    "total": 3,
     "places": [
      {
       "name": "Travel Inn",
@@ -1028,10 +1027,6 @@
      {
       "name": "Comfort Suites",
       "miles": 0.3
-     },
-     {
-      "name": "Historic Hotel Platte",
-      "miles": 0.9
      }
     ]
    }
@@ -1067,7 +1062,7 @@
       "miles": 0.5
      },
      {
-      "name": "DQ Grill & Chill",
+      "name": "Dairy Queen Grill & Chill",
       "miles": 0.5
      },
      {
@@ -1085,12 +1080,8 @@
     ]
    },
    "lodging": {
-    "total": 3,
+    "total": 2,
     "places": [
-     {
-      "name": "Rodeway Inn",
-      "miles": 0.2
-     },
      {
       "name": "Cobblestone Hotel & Suites",
       "miles": 0.3
@@ -1170,7 +1161,7 @@
       "miles": 0.4
      },
      {
-      "name": "Lexington Greyhound Station",
+      "name": "Taco Bell",
       "miles": 0.5
      },
      {
@@ -1178,7 +1169,7 @@
       "miles": 0.6
      },
      {
-      "name": "DQ Grill & Chill",
+      "name": "Dairy Queen Grill & Chill",
       "miles": 1.9
      }
     ]
@@ -1203,17 +1194,17 @@
   },
   "248": {
    "truckStops": {
-    "total": 0,
-    "places": []
-   },
-   "fuel": {
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Jay Bros Truck stop",
       "miles": 0.3
      }
     ]
+   },
+   "fuel": {
+    "total": 0,
+    "places": []
    },
    "food": {
     "total": 0,
@@ -1230,12 +1221,12 @@
     "places": [
      {
       "name": "ONE9 Travel Center",
-      "miles": 0.2
+      "miles": 0.1
      }
     ]
    },
    "fuel": {
-    "total": 3,
+    "total": 2,
     "places": [
      {
       "name": "Casey's",
@@ -1244,10 +1235,6 @@
      {
       "name": "Pump & Pantry",
       "miles": 1.9
-     },
-     {
-      "name": "Cenex",
-      "miles": 2
      }
     ]
    },
@@ -1270,7 +1257,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Sapp Brothers Travel Center",
+      "name": "Sapp Bros. Travel Center",
       "miles": 0.2
      }
     ]
@@ -1294,7 +1281,7 @@
     "places": []
    },
    "fuel": {
-    "total": 7,
+    "total": 10,
     "places": [
      {
       "name": "Casey's General Store",
@@ -1313,7 +1300,11 @@
       "miles": 0.6
      },
      {
-      "name": "Sinclair",
+      "name": "Casey's General Store",
+      "miles": 0.8
+     },
+     {
+      "name": "Pump & Pantry",
       "miles": 1.5
      },
      {
@@ -1321,32 +1312,20 @@
       "miles": 2.1
      },
      {
-      "name": "Cenex",
-      "miles": 2.4
+      "name": "Sinclair",
+      "miles": 2.1
      }
     ]
    },
    "food": {
-    "total": 34,
+    "total": 29,
     "places": [
-     {
-      "name": "Sozo American Cuisine",
-      "miles": 0.2
-     },
      {
       "name": "Subway",
       "miles": 0.3
      },
      {
       "name": "Nebraska Ale Works",
-      "miles": 0.3
-     },
-     {
-      "name": "Cunnigham's Journal On The Lake",
-      "miles": 0.3
-     },
-     {
-      "name": "Carlos O'Kelly's",
       "miles": 0.3
      },
      {
@@ -1358,13 +1337,25 @@
       "miles": 0.4
      },
      {
-      "name": "Skeeter Barns",
+      "name": "Skeeter Barnes",
       "miles": 0.4
+     },
+     {
+      "name": "Kyoto",
+      "miles": 0.6
+     },
+     {
+      "name": "Perkins",
+      "miles": 0.7
+     },
+     {
+      "name": "McDonald's",
+      "miles": 0.8
      }
     ]
    },
    "lodging": {
-    "total": 23,
+    "total": 22,
     "places": [
      {
       "name": "Holiday Inn",
@@ -1428,7 +1419,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Ft Kearney Trading Post",
       "miles": 0.2
      }
     ]
@@ -1448,8 +1439,13 @@
     "places": []
    },
    "fuel": {
-    "total": 0,
-    "places": []
+    "total": 1,
+    "places": [
+     {
+      "name": "Sinclair (Foote Oasis)",
+      "miles": 0.2
+     }
+    ]
    },
    "food": {
     "total": 0,
@@ -1506,14 +1502,19 @@
     "total": 1,
     "places": [
      {
-      "name": "TA",
+      "name": "TA Travel Center",
       "miles": 0.2
      }
     ]
    },
    "fuel": {
-    "total": 0,
-    "places": []
+    "total": 1,
+    "places": [
+     {
+      "name": "Git'n Split",
+      "miles": 0.2
+     }
+    ]
    },
    "food": {
     "total": 0,
@@ -1529,8 +1530,8 @@
     "total": 1,
     "places": [
      {
-      "name": "Pilot Travel Center",
-      "miles": 0.7
+      "name": "Bosselman Travel Center (Pilot)",
+      "miles": 0.5
      }
     ]
    },
@@ -1542,7 +1543,7 @@
       "miles": 0.2
      },
      {
-      "name": "Sinclair",
+      "name": "Phillips 66",
       "miles": 0.4
      }
     ]
@@ -1682,7 +1683,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Fuel station (no name on the map)",
+      "name": "Fuel Mart",
       "miles": 0.2
      }
     ]
@@ -1724,11 +1725,11 @@
     "total": 2,
     "places": [
      {
-      "name": "Petro Stopping Centers",
+      "name": "Petro Travel Center",
       "miles": 0.2
      },
      {
-      "name": "Sapp Brothers Travel Center",
+      "name": "Sapp Bros. Travel Center",
       "miles": 0.6
      }
     ]
@@ -1737,19 +1738,19 @@
     "total": 4,
     "places": [
      {
-      "name": "Phillips 66",
+      "name": "I 80 STORE",
       "miles": 0.2
      },
      {
-      "name": "BP",
-      "miles": 0.2
+      "name": "Pump & Pantry",
+      "miles": 0.3
      },
      {
       "name": "Shell",
       "miles": 0.4
      },
      {
-      "name": "Shell Diesel",
+      "name": "Shell",
       "miles": 0.5
      }
     ]
@@ -1786,7 +1787,7 @@
       "miles": 0.2
      },
      {
-      "name": "KFC/Taco Bell",
+      "name": "KFC",
       "miles": 0.3
      }
     ]
@@ -1977,18 +1978,19 @@
   },
   "395": {
    "truckStops": {
-    "total": 0,
-    "places": []
+    "total": 1,
+    "places": [
+     {
+      "name": "Shoemaker's Travel Center",
+      "miles": 0.2
+     }
+    ]
    },
    "fuel": {
-    "total": 3,
+    "total": 2,
     "places": [
      {
       "name": "Shell",
-      "miles": 0.3
-     },
-     {
-      "name": "Shoemakers Truck Station",
       "miles": 0.3
      },
      {
@@ -1998,7 +2000,7 @@
     ]
    },
    "food": {
-    "total": 6,
+    "total": 5,
     "places": [
      {
       "name": "Shoemaker's Restaurant",
@@ -2013,11 +2015,7 @@
       "miles": 0.8
      },
      {
-      "name": "Kings Classic",
-      "miles": 1.6
-     },
-     {
-      "name": "Amigos",
+      "name": "Amigos/Kings Classic",
       "miles": 1.6
      },
      {
@@ -2033,19 +2031,20 @@
   },
   "396": {
    "truckStops": {
-    "total": 0,
-    "places": []
+    "total": 1,
+    "places": [
+     {
+      "name": "Shoemaker's Travel Center",
+      "miles": 1
+     }
+    ]
    },
    "fuel": {
-    "total": 2,
+    "total": 1,
     "places": [
      {
       "name": "Shell",
       "miles": 0.9
-     },
-     {
-      "name": "Shoemakers Truck Station",
-      "miles": 1
      }
     ]
    },
@@ -2082,7 +2081,7 @@
     "places": []
    },
    "fuel": {
-    "total": 8,
+    "total": 7,
     "places": [
      {
       "name": "Casey's General Store",
@@ -2102,11 +2101,7 @@
       "miles": 1.3
      },
      {
-      "name": "Russ's Fuel Express",
-      "miles": 1.6
-     },
-     {
-      "name": "Sinclair",
+      "name": "Pump & Pantry",
       "miles": 1.8
      },
      {
@@ -2120,7 +2115,7 @@
     ]
    },
    "food": {
-    "total": 15,
+    "total": 14,
     "places": [
      {
       "name": "D'Leon's Mexican Food",
@@ -2136,11 +2131,7 @@
       "miles": 1
      },
      {
-      "name": "Big Red Restaurant & Sports Bar",
-      "miles": 1.2
-     },
-     {
-      "name": "DQ Grill & Chill",
+      "name": "Dairy Queen Grill and Chill",
       "miles": 1.4
      },
      {
@@ -2152,7 +2143,11 @@
       "miles": 1.5
      },
      {
-      "name": "Amigos",
+      "name": "Amigos/Kings Classic",
+      "miles": 1.5
+     },
+     {
+      "name": "Subway",
       "miles": 1.5
      }
     ]
@@ -2214,7 +2209,7 @@
     ]
    },
    "food": {
-    "total": 39,
+    "total": 36,
     "places": [
      {
       "name": "McDonald's",
@@ -2251,7 +2246,7 @@
     ]
    },
    "lodging": {
-    "total": 20,
+    "total": 19,
     "places": [
      {
       "name": "Hampton Inn & Suites",
@@ -2278,7 +2273,7 @@
       "miles": 0.2
      },
      {
-      "name": "Horizan Inn Motel",
+      "name": "Horizon Inn Motel",
       "miles": 0.2
      },
      {
@@ -2294,15 +2289,11 @@
     "places": []
    },
    "fuel": {
-    "total": 8,
+    "total": 6,
     "places": [
      {
       "name": "Phillips 66",
       "miles": 0.7
-     },
-     {
-      "name": "Super Saver Gas",
-      "miles": 1.4
      },
      {
       "name": "Kwik Shop",
@@ -2317,10 +2308,6 @@
       "miles": 1.7
      },
      {
-      "name": "Sam's Club Gas",
-      "miles": 1.8
-     },
-     {
       "name": "Kwik Shop",
       "miles": 2
      },
@@ -2331,14 +2318,10 @@
     ]
    },
    "food": {
-    "total": 42,
+    "total": 37,
     "places": [
      {
       "name": "D'Leon's",
-      "miles": 0.5
-     },
-     {
-      "name": "Rebel Bean Coffee Roasters",
       "miles": 0.5
      },
      {
@@ -2354,16 +2337,20 @@
       "miles": 0.5
      },
      {
-      "name": "Amigos Kings Classic",
-      "miles": 0.6
-     },
-     {
       "name": "Highlands Great Wall",
       "miles": 0.6
      },
      {
-      "name": "DQ Grill & Chill",
+      "name": "Dairy Queen Grill & Chill",
       "miles": 1.4
+     },
+     {
+      "name": "Scooter's Coffee",
+      "miles": 1.4
+     },
+     {
+      "name": "Abelardo's",
+      "miles": 1.7
      }
     ]
    },
@@ -2424,7 +2411,7 @@
     ]
    },
    "food": {
-    "total": 22,
+    "total": 17,
     "places": [
      {
       "name": "Perkins",
@@ -2447,15 +2434,15 @@
       "miles": 0.5
      },
      {
-      "name": "DQ Grill & Chill",
+      "name": "Dairy Queen Grill & Chill",
       "miles": 0.5
      },
      {
-      "name": "Amigos",
+      "name": "Amigos/Kings Classic",
       "miles": 0.8
      },
      {
-      "name": "Kopeli Coffee",
+      "name": "A Taste of Louisiana",
       "miles": 0.8
      }
     ]
@@ -2484,7 +2471,7 @@
       "miles": 0.5
      },
      {
-      "name": "AmericInn by Wyndham Lincoln North",
+      "name": "American Lodge & Suites",
       "miles": 0.6
      },
      {
@@ -2492,7 +2479,7 @@
       "miles": 0.6
      },
      {
-      "name": "Lincoln Garden Inn",
+      "name": "Garner Hotel Lincoln North",
       "miles": 0.6
      }
     ]
@@ -2503,7 +2490,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Sapp Brothers Travel Center",
+      "name": "Sapp Bros. Travel Center",
       "miles": 2.4
      }
     ]
@@ -2539,7 +2526,7 @@
     "total": 3,
     "places": [
      {
-      "name": "Cenex",
+      "name": "Cubby's",
       "miles": 1.8
      },
      {
@@ -2547,13 +2534,13 @@
       "miles": 2
      },
      {
-      "name": "Cenex",
+      "name": "Phillips 66",
       "miles": 2.3
      }
     ]
    },
    "food": {
-    "total": 7,
+    "total": 6,
     "places": [
      {
       "name": "Subway",
@@ -2562,10 +2549,6 @@
      {
       "name": "Runza",
       "miles": 1.2
-     },
-     {
-      "name": "Honeycreek Restaurant",
-      "miles": 1.7
      },
      {
       "name": "McDonald's",
@@ -2596,8 +2579,12 @@
     "places": []
    },
    "fuel": {
-    "total": 1,
+    "total": 2,
     "places": [
+     {
+      "name": "Cenex",
+      "miles": 0.1
+     },
      {
       "name": "Shell",
       "miles": 0.2
@@ -2628,12 +2615,8 @@
     "places": []
    },
    "food": {
-    "total": 2,
+    "total": 1,
     "places": [
-     {
-      "name": "SAC Lunch Café",
-      "miles": 0.8
-     },
      {
       "name": "Round The Bend Steakhouse",
       "miles": 1.9
@@ -2656,20 +2639,11 @@
     ]
    },
    "fuel": {
-    "total": 2,
-    "places": [
-     {
-      "name": "Sinclair",
-      "miles": 0.2
-     },
-     {
-      "name": "Conoco",
-      "miles": 0.3
-     }
-    ]
+    "total": 0,
+    "places": []
    },
    "food": {
-    "total": 11,
+    "total": 10,
     "places": [
      {
       "name": "McDonald's",
@@ -2681,15 +2655,11 @@
       "allDay": true
      },
      {
-      "name": "Voodoo Taco",
+      "name": "Paradise Bakery and Cafe Gretna",
       "miles": 0.3
      },
      {
       "name": "Scooter's Coffee",
-      "miles": 0.3
-     },
-     {
-      "name": "Paradise Bakery & Café",
       "miles": 0.3
      },
      {
@@ -2702,6 +2672,10 @@
      },
      {
       "name": "Auntie Anne's",
+      "miles": 0.3
+     },
+     {
+      "name": "Dragon Wok Express",
       "miles": 0.3
      }
     ]
@@ -2718,33 +2692,31 @@
   },
   "439": {
    "truckStops": {
-    "total": 1,
-    "places": [
-     {
-      "name": "QuikTrip Travel Center",
-      "miles": 0.2,
-      "allDay": true
-     }
-    ]
+    "total": 0,
+    "places": []
    },
    "fuel": {
-    "total": 1,
+    "total": 3,
     "places": [
      {
       "name": "Kum & Go",
       "miles": 0.2
+     },
+     {
+      "name": "QuikTrip",
+      "miles": 0.2
+     },
+     {
+      "name": "Kum & Go",
+      "miles": 1.4
      }
     ]
    },
    "food": {
-    "total": 8,
+    "total": 7,
     "places": [
      {
-      "name": "Taco John's",
-      "miles": 0.2
-     },
-     {
-      "name": "88 Tactical",
+      "name": "Taco Bell",
       "miles": 0.2
      },
      {
@@ -2792,17 +2764,17 @@
     "total": 2,
     "places": [
      {
-      "name": "Sapp Brothers Travel Center",
+      "name": "Sapp Bros. Travel Center",
       "miles": 0.2
      },
      {
       "name": "Love's Travel Stop",
-      "miles": 0.4
+      "miles": 0.3
      }
     ]
    },
    "fuel": {
-    "total": 3,
+    "total": 4,
     "places": [
      {
       "name": "Phillips 66",
@@ -2815,11 +2787,15 @@
      {
       "name": "BP",
       "miles": 0.3
+     },
+     {
+      "name": "Mega Saver",
+      "miles": 1.5
      }
     ]
    },
    "food": {
-    "total": 9,
+    "total": 8,
     "places": [
      {
       "name": "Azteca",
@@ -2850,7 +2826,7 @@
       "miles": 0.5
      },
      {
-      "name": "Valentino's",
+      "name": "Hot Dog Nation1",
       "miles": 1.8
      }
     ]
@@ -2887,22 +2863,14 @@
     "places": []
    },
    "fuel": {
-    "total": 13,
+    "total": 12,
     "places": [
      {
       "name": "Casey's",
       "miles": 0.4
      },
      {
-      "name": "Fantasy's",
-      "miles": 0.5
-     },
-     {
-      "name": "Brook Valley BP",
-      "miles": 0.8
-     },
-     {
-      "name": "Costco Gasoline",
+      "name": "Shell",
       "miles": 0.8
      },
      {
@@ -2920,18 +2888,26 @@
      {
       "name": "Kum and Go",
       "miles": 1.5
+     },
+     {
+      "name": "Casey's General Store",
+      "miles": 1.7
+     },
+     {
+      "name": "Cenex",
+      "miles": 1.7
      }
     ]
    },
    "food": {
-    "total": 49,
+    "total": 46,
     "places": [
      {
       "name": "Starbucks",
       "miles": 0.5
      },
      {
-      "name": "Pizza West",
+      "name": "PizzaWest",
       "miles": 0.6
      },
      {
@@ -2939,7 +2915,7 @@
       "miles": 0.6
      },
      {
-      "name": "Amigos",
+      "name": "Chipotle Mexican Grill",
       "miles": 0.6
      },
      {
@@ -3015,7 +2991,7 @@
       "miles": 1
      },
      {
-      "name": "Hy-Vee Gas",
+      "name": "Hy-Vee Fast & Fresh",
       "miles": 1.3
      },
      {
@@ -3029,7 +3005,7 @@
     ]
    },
    "food": {
-    "total": 35,
+    "total": 34,
     "places": [
      {
       "name": "Village Inn",
@@ -3066,7 +3042,7 @@
     ]
    },
    "lodging": {
-    "total": 8,
+    "total": 6,
     "places": [
      {
       "name": "Motel 6 Omaha",
@@ -3081,11 +3057,7 @@
       "miles": 0.1
      },
      {
-      "name": "Comfort Inn SW Omaha I-80",
-      "miles": 0.2
-     },
-     {
-      "name": "New Victorian Inn & Suites",
+      "name": "Comfort Inn Sw Omaha I-80",
       "miles": 0.2
      },
      {
@@ -3093,11 +3065,7 @@
       "miles": 0.3
      },
      {
-      "name": "Travel Inn Omaha",
-      "miles": 0.3
-     },
-     {
-      "name": "Savannah Suites Apartments",
+      "name": "Travel Inn By OYO Omaha",
       "miles": 0.3
      }
     ]
@@ -3109,7 +3077,7 @@
     "places": []
    },
    "fuel": {
-    "total": 7,
+    "total": 9,
     "places": [
      {
       "name": "Casey's General Store",
@@ -3121,6 +3089,10 @@
      },
      {
       "name": "Cenex",
+      "miles": 0.9
+     },
+     {
+      "name": "Phillips 66",
       "miles": 0.9
      },
      {
@@ -3142,7 +3114,7 @@
     ]
    },
    "food": {
-    "total": 54,
+    "total": 52,
     "places": [
      {
       "name": "Village Inn",
@@ -3179,18 +3151,14 @@
     ]
    },
    "lodging": {
-    "total": 11,
+    "total": 9,
     "places": [
      {
       "name": "Motel 6 Omaha",
       "miles": 0.5
      },
      {
-      "name": "Comfort Inn SW Omaha I-80",
-      "miles": 0.5
-     },
-     {
-      "name": "New Victorian Inn & Suites",
+      "name": "Comfort Inn Sw Omaha I-80",
       "miles": 0.6
      },
      {
@@ -3206,12 +3174,16 @@
       "miles": 0.7
      },
      {
-      "name": "Travel Inn Omaha",
+      "name": "Travel Inn By OYO Omaha",
       "miles": 0.7
      },
      {
-      "name": "Savannah Suites Apartments",
-      "miles": 0.8
+      "name": "Candlewood Suites Omaha",
+      "miles": 1.8
+     },
+     {
+      "name": "Holiday Inn Express & Suites",
+      "miles": 1.8
      }
     ]
    }
@@ -3222,7 +3194,7 @@
     "places": []
    },
    "fuel": {
-    "total": 6,
+    "total": 5,
     "places": [
      {
       "name": "QuikTrip",
@@ -3237,11 +3209,7 @@
       "miles": 0.5
      },
      {
-      "name": "Hy-Vee Gas",
-      "miles": 0.9
-     },
-     {
-      "name": "Cenex",
+      "name": "Amoco",
       "miles": 1
      },
      {
@@ -3251,7 +3219,7 @@
     ]
    },
    "food": {
-    "total": 34,
+    "total": 33,
     "places": [
      {
       "name": "Denny's",
@@ -3291,7 +3259,7 @@
     "total": 1,
     "places": [
      {
-      "name": "Holiday Inn Southwest",
+      "name": "DoubleTree by Hilton Omaha Southwest",
       "miles": 0.9
      }
     ]
@@ -3311,11 +3279,11 @@
       "allDay": true
      },
      {
-      "name": "Cenex",
+      "name": "Amoco",
       "miles": 0.3
      },
      {
-      "name": "Speede Mart",
+      "name": "Kwik Shop",
       "miles": 1.3
      },
      {
@@ -3334,14 +3302,14 @@
     ]
    },
    "food": {
-    "total": 80,
+    "total": 75,
     "places": [
      {
       "name": "Vida",
       "miles": 0.2
      },
      {
-      "name": "Take 5 Pizza",
+      "name": "Casey's",
       "miles": 0.2
      },
      {
@@ -3349,15 +3317,11 @@
       "miles": 0.2
      },
      {
-      "name": "Anthony's Steakhouse",
+      "name": "Anthonys Restaurant & Lounge",
       "miles": 0.2
      },
      {
       "name": "Wienerschnitzel",
-      "miles": 0.3
-     },
-     {
-      "name": "The Salty Dog Bar & Grill",
       "miles": 0.3
      },
      {
@@ -3367,14 +3331,18 @@
      {
       "name": "Spezia Omaha",
       "miles": 0.4
+     },
+     {
+      "name": "La Casa",
+      "miles": 0.9
      }
     ]
    },
    "lodging": {
-    "total": 13,
+    "total": 10,
     "places": [
      {
-      "name": "Holiday Inn Southwest",
+      "name": "DoubleTree by Hilton Omaha Southwest",
       "miles": 0.1
      },
      {
@@ -3386,12 +3354,8 @@
       "miles": 0.3
      },
      {
-      "name": "Home2 Suites",
+      "name": "Tru by Hilton Omaha I-80 at 72nd Street",
       "miles": 0.3
-     },
-     {
-      "name": "Tru",
-      "miles": 0.4
      },
      {
       "name": "Suburban Extended Stay Hotel",
@@ -3404,6 +3368,10 @@
      {
       "name": "Aksarben Suites",
       "miles": 1.2
+     },
+     {
+      "name": "Holiday Inn Express & Suites",
+      "miles": 1.2
      }
     ]
    }
@@ -3414,7 +3382,7 @@
     "places": []
    },
    "fuel": {
-    "total": 6,
+    "total": 5,
     "places": [
      {
       "name": "Mega Saver",
@@ -3434,17 +3402,13 @@
       "miles": 1.2
      },
      {
-      "name": "Hy-Vee Gas",
-      "miles": 1.4
-     },
-     {
       "name": "Phillips 66",
       "miles": 2.1
      }
     ]
    },
    "food": {
-    "total": 21,
+    "total": 20,
     "places": [
      {
       "name": "Billy's Cafe",
@@ -3481,7 +3445,7 @@
     ]
    },
    "lodging": {
-    "total": 4,
+    "total": 3,
     "places": [
      {
       "name": "Relax Inn Motel & Suites",
@@ -3492,11 +3456,7 @@
       "miles": 0.7
      },
      {
-      "name": "Comfort Inn & Suites Omaha Central",
-      "miles": 1
-     },
-     {
-      "name": "Aloft Omaha Aksarben Village",
+      "name": "Aloft",
       "miles": 1
      }
     ]
@@ -3515,12 +3475,12 @@
       "miles": 0.2
      },
      {
-      "name": "Shell",
+      "name": "Ted's Sinclair",
       "miles": 1.2
      },
      {
-      "name": "Baker's",
-      "miles": 2
+      "name": "Phillips 66",
+      "miles": 1.2
      },
      {
       "name": "QuikTrip",
@@ -3534,7 +3494,7 @@
     ]
    },
    "food": {
-    "total": 39,
+    "total": 38,
     "places": [
      {
       "name": "McDonald's",
@@ -3586,32 +3546,35 @@
     "places": []
    },
    "fuel": {
-    "total": 4,
+    "total": 5,
     "places": [
+     {
+      "name": "Mega Saver",
+      "miles": 0.8
+     },
      {
       "name": "Casey's",
       "miles": 0.9
      },
      {
-      "name": "Midtown Gas & Grocery",
+      "name": "Midtown Gas & Groceries",
       "miles": 1.3
-     },
-     {
-      "name": "NP Mart 23",
-      "miles": 1.8,
-      "allDay": true
      },
      {
       "name": "Kwik Shop",
       "miles": 1.9
+     },
+     {
+      "name": "Phillips 66",
+      "miles": 2.3
      }
     ]
    },
    "food": {
-    "total": 18,
+    "total": 17,
     "places": [
      {
-      "name": "Taco Bell",
+      "name": "Burger King",
       "miles": 0.7
      },
      {
@@ -3668,8 +3631,12 @@
     "places": []
    },
    "fuel": {
-    "total": 3,
+    "total": 4,
     "places": [
+     {
+      "name": "Mega Saver",
+      "miles": 0.8
+     },
      {
       "name": "Casey's",
       "miles": 0.9
@@ -3680,7 +3647,7 @@
       "allDay": true
      },
      {
-      "name": "Mega Saver",
+      "name": "Tikal Market 3",
       "miles": 1.4
      }
     ]
@@ -3689,7 +3656,7 @@
     "total": 4,
     "places": [
      {
-      "name": "Taco Bell",
+      "name": "Burger King",
       "miles": 0.7
      },
      {
@@ -3717,10 +3684,14 @@
     "places": []
    },
    "fuel": {
-    "total": 7,
+    "total": 6,
     "places": [
      {
-      "name": "Select Mart",
+      "name": "Bucky's Convenience Stores",
+      "miles": 0.2
+     },
+     {
+      "name": "Valero",
       "miles": 0.4
      },
      {
@@ -3736,21 +3707,13 @@
       "miles": 1.3
      },
      {
-      "name": "Phillips 66",
-      "miles": 2
-     },
-     {
-      "name": "Mega Saver",
-      "miles": 2.2
-     },
-     {
-      "name": "Amoco",
-      "miles": 2.2
+      "name": "Conoco",
+      "miles": 1.8
      }
     ]
    },
    "food": {
-    "total": 112,
+    "total": 75,
     "places": [
      {
       "name": "King Kong",
@@ -3769,44 +3732,28 @@
       "miles": 0.2
      },
      {
-      "name": "Sweet Shop",
-      "miles": 0.2
-     },
-     {
-      "name": "Adventure Snacks",
-      "miles": 0.2
-     },
-     {
       "name": "McDonald's",
       "miles": 0.3
      },
      {
-      "name": "Oasis Grill",
-      "miles": 0.3
+      "name": "Los Portales",
+      "miles": 0.4
+     },
+     {
+      "name": "Durham TreeTops Restaurant",
+      "miles": 0.4
+     },
+     {
+      "name": "Omaha Steaks Grill",
+      "miles": 0.4
      }
     ]
    },
    "lodging": {
-    "total": 30,
+    "total": 14,
     "places": [
      {
-      "name": "Hampton Inn",
-      "miles": 1.4
-     },
-     {
-      "name": "Holiday Inn Hotel & Suites",
-      "miles": 1.4
-     },
-     {
-      "name": "Ameristar Casino & Hotel",
-      "miles": 1.5
-     },
-     {
       "name": "Hyatt Place",
-      "miles": 1.8
-     },
-     {
-      "name": "Harrah's Council Bluffs Hotel & Casino",
       "miles": 1.8
      },
      {
@@ -3815,12 +3762,28 @@
       "allDay": true
      },
      {
-      "name": "Magnolia Hotel Omaha",
+      "name": "Magnolia",
       "miles": 1.8
      },
      {
-      "name": "Willows Motel",
+      "name": "Hotel Deco Omaha, Tapestry Collection by Hilton",
       "miles": 1.9
+     },
+     {
+      "name": "The Farnam, Autograph Collection",
+      "miles": 1.9
+     },
+     {
+      "name": "The Peregrine Omaha Downtown Curio Collection by Hilton",
+      "miles": 2.1
+     },
+     {
+      "name": "Holiday Inn Express and Suites Omaha Downtown - Old Market",
+      "miles": 2.1
+     },
+     {
+      "name": "Hilton Garden Inn Omaha Downtown / Old Market Area",
+      "miles": 2.1
      }
     ]
    }

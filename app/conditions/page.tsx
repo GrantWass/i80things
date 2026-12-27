@@ -112,7 +112,7 @@ export default async function ConditionsPage() {
                   detail: "closures, work zones and incidents",
                 },
                 {
-                  value: alerts.length,
+                  value: alerts ? alerts.length : "?",
                   label: "NWS alerts",
                   detail: "corridor counties",
                 },
@@ -161,15 +161,7 @@ export default async function ConditionsPage() {
               <h2 className="font-serif text-2xl font-semibold">
                 Weather alerts
               </h2>
-              {alerts.length ? (
-                <AlertList alerts={alerts} />
-              ) : (
-                <p className="mt-3 text-sm leading-relaxed text-slate">
-                  No active National Weather Service alerts for the corridor
-                  towns right now. Conditions can change quickly, especially in
-                  winter.
-                </p>
-              )}
+              <AlertList alerts={alerts} />
             </section>
 
             <div className="mt-8 border border-amber-dark/30 bg-amber/5 p-4">
@@ -280,7 +272,7 @@ export default async function ConditionsPage() {
             </div>
 
             <div className="border border-line bg-cream p-4">
-              <h2 className="kicker text-amber-dark">Conditions by town</h2>
+              <h2 id="towns" className="kicker scroll-mt-24 text-amber-dark">Conditions by town</h2>
               <p className="mt-2 text-[12px] leading-relaxed text-slate">
                 Closures, forecast and cameras for one part of I-80.
               </p>
