@@ -62,6 +62,11 @@ Priorities:
   powers the fact-checker's unknown-exit guard. Each exit page lists nearby gas,
   truck stops, food and lodging from OpenStreetMap; refresh them with
   `npm run exits:services`, then `npm run exits:check`.
+- **Search pages**: `/is-i-80-closed`, `/conditions/[town]`, `/cameras`, `/gas`,
+  `/truck-stops`, `/hotels`, `/restaurants`, `/things-to-do` and
+  `/driving-across-nebraska` each answer something people type into Google. The
+  first two read 511 at request time, never from the page cache. `npm run cameras`
+  refreshes the camera list; check `/things-to-do` for closed stops each season.
 - **More local reporting per hub**: one story per town is a start; three to five
   original local stories per hub is a real footprint. Do not pad with generic
   copy.

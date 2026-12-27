@@ -170,7 +170,7 @@ export function TownServices({ town }: { town: TownServicesData }) {
         </div>
         <div className="flex flex-col gap-2 md:w-56 md:shrink-0">
           <Link
-            href="/conditions"
+            href={town.slug === "hastings" ? "/conditions" : `/conditions/${town.slug}`}
             className="inline-flex min-h-11 items-center justify-between gap-3 bg-ink px-4 py-2.5 text-[10px] font-bold tracking-[0.1em] text-paper uppercase hover:bg-highway"
           >
             Live conditions <Arrow className="h-4 w-4" />

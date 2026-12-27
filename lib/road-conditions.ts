@@ -7,7 +7,8 @@
  * cache/revalidate behaviour, the error surface, the 12-event page cap,
  * and the shape returned to pages.
  */
-import { fetchCorridorEvents } from "./corridor-511.mjs";
+import { fetchCorridorEvents, isRampOnly, isRoadClosed } from "./corridor-511.mjs";
+import { fresh } from "./fresh";
 
 export type RoadConditionCategory =
   | "closure"
@@ -57,4 +58,47 @@ export async function getRoadConditions(): Promise<RoadConditions> {
   } catch {
     return { events: [], fetchedAt: null, totalStatewideEvents: 0, error: true };
   }
+}
+
+/**
+ * The same events for pages that answer "right now". The cached reader hands
+ * the first visitor after a quiet spell whatever the last visitor saw, which
+ * can be hours old; this one is never more than a minute old, and says so
+ * when 511 cannot be reached.
+ */
+export const getLiveRoads = fresh(async (): Promise<RoadConditions> => {
+  try {
+    const live = await fetchCorridorEvents({ timeoutMs: 8000, fetchInit: { cache: "no-store" } });
+    return { ...live, events: live.events as RoadConditionEvent[], error: false };
+  } catch {
+    return { events: [], fetchedAt: null, totalStatewideEvents: 0, error: true };
+  }
+});
+
+export type RoadStatus = {
+  state: "closed" | "open" | "unknown";
+  closures: RoadConditionEvent[];
+  ramps: RoadConditionEvent[];
+  events: RoadConditionEvent[];
+};
+
+/** Does the event touch this stretch? One without a mile marker might, so it counts. */
+export function touches(event: RoadConditionEvent, from: number, to: number): boolean {
+  const miles = [event.location?.primaryLinearReference, event.location?.secondaryLinearReference]
+    .filter((mile) => mile !== null && mile !== undefined && mile !== "")
+    .map(Number)
+    .filter(Number.isFinite);
+  return !miles.length || (Math.min(...miles) <= to && Math.max(...miles) >= from);
+}
+
+/** What 511 lists for all of I-80 in Nebraska, or for the miles given. */
+export function roadStatus(roads: RoadConditions, from = 0, to = 456): RoadStatus {
+  const events = roads.events.filter((event) => touches(event, from, to));
+  const closures = events.filter(isRoadClosed);
+  return {
+    state: roads.error ? "unknown" : closures.length ? "closed" : "open",
+    closures,
+    ramps: events.filter((event) => event.category === "closure" && isRampOnly(event)),
+    events,
+  };
 }

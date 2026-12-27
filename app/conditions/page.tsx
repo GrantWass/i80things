@@ -4,13 +4,15 @@ import Link from "next/link";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { CorridorMap } from "@/components/CorridorMap";
 import { JsonLd } from "@/components/JsonLd";
+import { AlertList, RoadEvents } from "@/components/RoadEvents";
 import { TrackedLink } from "@/components/TrackedLink";
-import { getCorridorAlerts } from "@/lib/nws";
-import { getRoadConditions } from "@/lib/road-conditions";
+import { getLiveAlerts } from "@/lib/nws";
+import { getLiveRoads } from "@/lib/road-conditions";
+import { stretches } from "@/lib/stretches";
 import { site } from "@/lib/site";
 import { formatDateTime } from "@/lib/utils";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "I-80 road conditions & closures in Nebraska",
@@ -32,33 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-const CATEGORY_LABEL: Record<string, string> = {
-  closure: "Closure",
-  incident: "Incident",
-  construction: "Construction",
-  conditions: "Conditions",
-  other: "Notice",
-};
-
-function formatMile(value: string | undefined): string | null {
-  if (!value) return null;
-  const number = Number(value);
-  if (Number.isFinite(number)) return `Mile ${number.toFixed(1)}`;
-  return value;
-}
-
-const CATEGORY_STYLE: Record<string, string> = {
-  closure: "border-alert bg-alert/10 text-alert",
-  incident: "border-amber-dark bg-amber/10 text-amber-dark",
-  construction: "border-amber-dark bg-amber/10 text-amber-dark",
-  conditions: "border-highway bg-highway/10 text-highway",
-  other: "border-line bg-cream text-slate",
-};
-
 export default async function ConditionsPage() {
   const [roads, alerts] = await Promise.all([
-    getRoadConditions(),
-    getCorridorAlerts(),
+    getLiveRoads(),
+    getLiveAlerts(),
   ]);
 
   const checked = roads.fetchedAt
@@ -120,6 +99,11 @@ export default async function ConditionsPage() {
       <div className="container-page py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0">
+            <p className="mb-4 text-sm">
+              <Link href="/is-i-80-closed" className="font-semibold text-highway underline decoration-amber underline-offset-2 hover:text-amber-dark">
+                Is I-80 closed right now? See the short answer
+              </Link>
+            </p>
             <DataSummary
               items={[
                 {
@@ -161,62 +145,7 @@ export default async function ConditionsPage() {
               </div>
 
               {roads.events.length ? (
-                <ul className="mt-4 space-y-3">
-                  {roads.events.map((event) => (
-                    <li
-                      key={event.id}
-                      className="border border-line bg-paper p-4 md:p-5"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`border px-2 py-0.5 text-[9px] font-bold tracking-[0.1em] uppercase ${
-                            CATEGORY_STYLE[event.category] ?? CATEGORY_STYLE.other
-                          }`}
-                        >
-                          {CATEGORY_LABEL[event.category] ?? "Notice"}
-                        </span>
-                        {event.location?.primaryLinearReference ? (
-                          <span className="text-[10px] font-semibold tracking-wide text-slate uppercase">
-                            {formatMile(event.location.primaryLinearReference)}
-                          </span>
-                        ) : null}
-                        {event.agency ? (
-                          <span className="text-[10px] text-slate">
-                            {event.agency}
-                          </span>
-                        ) : null}
-                      </div>
-                      <h3 className="mt-2 font-serif text-xl leading-tight font-semibold text-ink">
-                        {event.title}
-                      </h3>
-                      {event.description ? (
-                        <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
-                          {event.description}
-                        </p>
-                      ) : null}
-                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate">
-                        {event.lastUpdated ? (
-                          <span>Updated {formatDateTime(event.lastUpdated)}</span>
-                        ) : null}
-                        {event.beginTime ? (
-                          <span>Started {formatDateTime(event.beginTime)}</span>
-                        ) : null}
-                        <TrackedLink
-                          href={event.url}
-                          external
-                          event="conditions_event_click"
-                          eventData={{
-                            category: event.category,
-                            mile: event.location?.primaryLinearReference ?? null,
-                          }}
-                          className="inline-flex min-h-11 items-center font-bold tracking-[0.06em] text-highway uppercase hover:text-amber-dark"
-                        >
-                          Open on 511
-                        </TrackedLink>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <RoadEvents events={roads.events} />
               ) : (
                 <div className="mt-4 border border-line bg-paper p-5">
                   <p className="text-sm leading-relaxed text-ink-soft">
@@ -233,27 +162,7 @@ export default async function ConditionsPage() {
                 Weather alerts
               </h2>
               {alerts.length ? (
-                <ul className="mt-4 space-y-3">
-                  {alerts.map((alert) => (
-                    <li
-                      key={alert.id}
-                      className="border-l-4 border-alert bg-paper p-4"
-                    >
-                      <p className="text-[9px] font-bold tracking-[0.1em] text-alert uppercase">
-                        {alert.severity} · {alert.event}
-                      </p>
-                      <p className="mt-1 font-serif text-lg leading-snug font-semibold">
-                        {alert.headline}
-                      </p>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate">
-                        {alert.areaDesc}
-                        {alert.ends
-                          ? ` · until ${formatDateTime(alert.ends)}`
-                          : ""}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                <AlertList alerts={alerts} />
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-slate">
                   No active National Weather Service alerts for the corridor
@@ -371,20 +280,19 @@ export default async function ConditionsPage() {
             </div>
 
             <div className="border border-line bg-cream p-4">
-              <h2 className="kicker text-amber-dark">Corridor towns</h2>
+              <h2 className="kicker text-amber-dark">Conditions by town</h2>
               <p className="mt-2 text-[12px] leading-relaxed text-slate">
-                Looking for exits, services or the local picture? Start with a
-                town hub.
+                Closures, forecast and cameras for one part of I-80.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {["omaha", "lincoln", "kearney", "north-platte", "sidney", "kimball"].map(
-                  (slug) => (
+                {stretches.map(
+                  ({ place: { slug, name } }) => (
                     <Link
                       key={slug}
-                      href={`/cities/${slug}`}
+                      href={`/conditions/${slug}`}
                       className="inline-flex min-h-11 items-center border border-line bg-paper px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-ink-soft uppercase hover:border-ink"
                     >
-                      {slug.replace("-", " ")}
+                      {name}
                     </Link>
                   ),
                 )}
@@ -407,7 +315,7 @@ export default async function ConditionsPage() {
               <h2 className="kicker text-slate">How this page works</h2>
               <p className="mt-2 text-[11px] leading-relaxed text-slate">
                 Events are read from Nebraska 511&apos;s public map and the NWS
-                alerts API, then cached for five minutes. The page is a
+                alerts API when you open the page, at most a minute old. The page is a
                 monitoring aid, not an official road report.
               </p>
               <Link

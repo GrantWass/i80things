@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import type { Post, PostImage } from "@/lib/types";
 import { getPlace, placeName } from "@/data/places";
@@ -155,4 +156,46 @@ export function instagramCaption(post: {
     tags.slice(0, 5).join(" "),
   ];
   return lines.join("\n").slice(0, 2200);
+}
+
+/** Title, description, canonical address and share image for a reference page. */
+export function pageMeta(path: string, title: string, description: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: absoluteUrl(path), images: [ogImage(title)] },
+  };
+}
+
+/** The page and its breadcrumb trail as schema.org data. */
+export function pageJsonLd(path: string, name: string, description: string, parent?: [string, string]) {
+  const trail = [["Home", "/"], ...(parent ? [parent] : []), [name, path]];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${absoluteUrl(path)}#page`,
+        name,
+        description,
+        url: absoluteUrl(path),
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: {
+          "@type": "Place",
+          name: "Interstate 80 in Nebraska",
+          address: { "@type": "PostalAddress", addressRegion: "NE", addressCountry: "US" },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map(([label, href], index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: label,
+          item: absoluteUrl(href),
+        })),
+      },
+    ],
+  };
 }

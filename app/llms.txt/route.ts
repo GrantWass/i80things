@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { getAllPosts } from "@/lib/content";
 import { places } from "@/data/places";
+import { stretches } from "@/lib/stretches";
 import { topics } from "@/data/topics";
 import { getAllSources } from "@/lib/sources";
 import { getRecommendedSources } from "@/lib/sources";
@@ -21,6 +22,12 @@ ${site.name} covers Interstate 80 in Nebraska, from Omaha (mile 454) to Kimball 
 ## Key pages
 - [Latest news](${site.url}/news): every story, newest first
 - [I-80 conditions](${site.url}/conditions): current 511 closures/construction and NWS alerts
+- [Is I-80 closed?](${site.url}/is-i-80-closed): live I-80 closures in Nebraska from 511, by town
+- [Conditions by town](${site.url}/conditions/omaha): live closures, work zones, forecast and cameras near one town; also ${stretches.slice(0, -1).map(({ place }) => place.slug).join(", ")}
+- [Live cameras](${site.url}/cameras): links to every fixed I-80 camera on Nebraska 511, by town and exit
+- [Driving across Nebraska](${site.url}/driving-across-nebraska): miles, hours, time zone line, speed limits, rest area rules
+- [Things to do](${site.url}/things-to-do): attractions along I-80 by exit
+- [Gas](${site.url}/gas), [truck stops](${site.url}/truck-stops), [hotels](${site.url}/hotels), [restaurants](${site.url}/restaurants): by exit
 - [I-80 exit guide](${site.url}/exits): every Nebraska I-80 exit with gas, truck stops, food, hotels, mile marker and nearest town
 - [Rest areas & services](${site.url}/rest-areas): official I-80 rest-area inventory and amenities
 - [Public truck parking](${site.url}/truck-parking): public truck capacity by exit and mile

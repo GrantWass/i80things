@@ -24,21 +24,40 @@ export const site = {
 
 export const nav = [
   { href: "/news", label: "Latest" },
-  { href: "/conditions", label: "Conditions" },
+  {
+    href: "/conditions",
+    label: "Conditions",
+    children: [
+      { href: "/is-i-80-closed", label: "Is I-80 closed?" },
+      { href: "/conditions", label: "Road conditions" },
+      { href: "/cameras", label: "Live cameras" },
+      { href: "/construction", label: "Construction tracker" },
+    ],
+  },
+  {
+    href: "/driving-across-nebraska",
+    label: "Plan a trip",
+    children: [
+      { href: "/driving-across-nebraska", label: "Driving across Nebraska" },
+      { href: "/things-to-do", label: "Things to do" },
+      { href: "/gas", label: "Gas stations" },
+      { href: "/truck-stops", label: "Truck stops" },
+      { href: "/hotels", label: "Hotels" },
+      { href: "/restaurants", label: "Restaurants" },
+    ],
+  },
   {
     href: "/exits",
-    label: "Corridor data",
+    label: "Exits & data",
     children: [
       { href: "/exits", label: "Exit guide" },
       { href: "/rest-areas", label: "Rest areas" },
       { href: "/truck-parking", label: "Truck parking" },
-      { href: "/construction", label: "Construction tracker" },
       { href: "/demographics", label: "Town demographics" },
       { href: "/distances", label: "Distances & times" },
     ],
   },
-  { href: "/cities", label: "Corridor towns" },
+  { href: "/cities", label: "Towns" },
   { href: "/topics", label: "Topics" },
-  { href: "/sources", label: "Sources" },
   { href: "/about", label: "About" },
 ] as const;

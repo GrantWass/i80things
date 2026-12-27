@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { KeepI80 } from "@/components/KeepI80";
 import { JsonLd } from "@/components/JsonLd";
 import { DataPageLinks } from "@/components/DataPageLinks";
 
@@ -41,7 +42,7 @@ export function DataPage({
         <div className="container-page py-10 md:py-14">
           <p className="kicker text-amber-dark">{kicker}</p>
           <h1 className="mt-2 max-w-4xl font-serif text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl">
-            {title}
+            {typeof title === "string" ? <KeepI80 text={title} /> : title}
           </h1>
           <p
             className={`mt-4 ${

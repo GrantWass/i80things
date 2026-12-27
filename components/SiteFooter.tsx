@@ -46,6 +46,18 @@ export function SiteFooter() {
                   Road conditions
                 </Link>
               </li>
+              {[
+                ["/is-i-80-closed", "Is I-80 closed?"],
+                ["/cameras", "Live cameras"],
+                ["/driving-across-nebraska", "Driving across Nebraska"],
+                ["/things-to-do", "Things to do"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="hover:text-paper">
+                    {label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link href="/exits" className="hover:text-paper">
                   Exit guide

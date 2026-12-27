@@ -1,4 +1,5 @@
 import { places } from "@/data/places";
+import { fresh } from "@/lib/fresh";
 import { site } from "@/lib/site";
 
 export type CorridorAlert = {
@@ -68,16 +69,18 @@ function normalizeSeverity(value: string | undefined): string {
  * Kimball. Point queries cover each town directly. They are cached for five
  * minutes and fail closed to an empty list so the homepage still renders.
  */
-export async function getCorridorAlerts(): Promise<CorridorAlert[]> {
+export async function getCorridorAlerts(
+  { towns = places, live = false } = {},
+): Promise<CorridorAlert[]> {
   const results = await Promise.allSettled(
-    places.map(async (place) => {
+    towns.map(async (place) => {
       const url = `https://api.weather.gov/alerts/active?point=${place.lat},${place.lon}`;
       const res = await fetch(url, {
         headers: {
           Accept: "application/geo+json",
           "User-Agent": `I80Things/1.0 (+${site.url}; ${site.email})`,
         },
-        next: { revalidate: 300 },
+        ...(live ? { cache: "no-store" as const } : { next: { revalidate: 300 } }),
         signal: AbortSignal.timeout(12000),
       });
       if (!res.ok) return [] as NwsFeature[];
@@ -134,6 +137,11 @@ export async function getCorridorAlerts(): Promise<CorridorAlert[]> {
     )
     .slice(0, 8);
 }
+
+/** Alerts for pages that answer "right now": all towns, or one. At most a minute old. */
+export const getLiveAlerts = fresh((slug?: string) =>
+  getCorridorAlerts({ live: true, towns: slug ? places.filter((place) => place.slug === slug) : places }),
+);
 
 /**
  * The next few NWS forecast periods for a town. The point lookup is stable

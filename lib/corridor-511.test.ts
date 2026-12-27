@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   classifyEvent,
   fetchCorridorEvents,
+  isRampOnly,
+  isRoadClosed,
   sortEvents,
 } from "./corridor-511.mjs";
 
@@ -195,5 +197,28 @@ describe("max cap", () => {
     });
     assert.equal(totalStatewideEvents, 5);
     assert.equal(events.length, 2);
+  });
+});
+
+describe("isRoadClosed", () => {
+  const closed = (title: string, description: string) => isRoadClosed({ title, description });
+
+  it("counts a closed interstate, in one direction or both", () => {
+    assert.ok(closed("I-80 westbound: Road closed.", "Between Exit 1 and Exit 59: Sidney. The road is closed due to a winter storm."));
+    assert.ok(closed("I-80 in both directions: Winter storm.", "Between Exit 177 and Exit 272. The interstate is closed."));
+    assert.ok(closed("I-80 eastbound: Crash.", "At MM 240. All eastbound lanes are blocked."));
+    assert.ok(closed("I-80 westbound: Road closed.", "Between Exit 59 and Exit 20. Leave by the Exit 59 ramp."));
+  });
+
+  it("does not count a closed ramp, though 511 titles it the same way", () => {
+    const ramp = { title: "I-80 westbound: Road closed.", description: "At Exit 401C ramp to I-180 SB. The road is closed because of construction work." };
+    assert.ok(isRampOnly(ramp));
+    assert.equal(isRoadClosed(ramp), false);
+  });
+
+  it("does not count a closed lane", () => {
+    assert.equal(closed("I-80 westbound: Construction work.", "Right lane closed in the westbound direction of travel."), false);
+    assert.equal(closed("I-80 in both directions: Long term road construction.", "A lane is closed intermittently."), false);
+    assert.equal(closed("I-80 eastbound: Crash.", "The right lane is closed due to a crash."), false);
   });
 });

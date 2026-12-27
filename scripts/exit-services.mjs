@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Rebuild data/exit-services.json: fuel, truck stops, food and lodging near each I-80 exit.
+ * Rebuild data/exit-services.json (fuel, truck stops, food and lodging near each I-80 exit)
+ * and data/exit-locations.json (where each interchange is).
  *
  *   npm run exits:services                    # ask OpenStreetMap, then write the file
  *   npm run exits:services -- --from osm.json # reuse a saved Overpass reply
@@ -148,5 +149,11 @@ const file = {
   exits: result,
 };
 writeFileSync(join(root, "data/exit-services.json"), `${JSON.stringify(file, null, 1)}\n`);
+writeFileSync(join(root, "data/exit-locations.json"), `${JSON.stringify({
+  source: file.source,
+  license: file.license,
+  asOf: file.asOf,
+  exits: Object.fromEntries([...located].map(([exit, at]) => [exit, [Number(at.lat.toFixed(5)), Number(at.lon.toFixed(5))]])),
+})}\n`);
 const count = (key) => Object.values(result).filter((row) => row[key].total).length;
 console.log(`${exits.length} exits as of ${file.asOf}: truck stops at ${count("truckStops")}, fuel at ${count("fuel")}, food at ${count("food")}, lodging at ${count("lodging")}`);

@@ -1,0 +1,596 @@
+{
+ "source": "https://511.nebraska.gov/",
+ "asOf": "2026-12-27",
+ "cameras": [
+  {
+   "id": 579,
+   "name": "WYO Line",
+   "exit": 1
+  },
+  {
+   "id": 693,
+   "name": "Bushnell",
+   "exit": 8
+  },
+  {
+   "id": 518,
+   "name": "West Kimball",
+   "exit": 8
+  },
+  {
+   "id": 580,
+   "name": "West Kimball",
+   "exit": 20
+  },
+  {
+   "id": 699,
+   "name": "Kimball",
+   "exit": 20
+  },
+  {
+   "id": 697,
+   "name": "Kimball East",
+   "exit": 22
+  },
+  {
+   "id": 669,
+   "name": "Dix",
+   "exit": 29
+  },
+  {
+   "id": 581,
+   "name": "Potter Exit",
+   "exit": 38
+  },
+  {
+   "id": 703,
+   "name": "Brownson exit 48",
+   "exit": 48
+  },
+  {
+   "id": 855,
+   "name": "Sidney Rest Area",
+   "exit": 48
+  },
+  {
+   "id": 701,
+   "name": "Sidney West Exit",
+   "exit": 55
+  },
+  {
+   "id": 611,
+   "name": "Sidney Exit",
+   "exit": 59
+  },
+  {
+   "id": 687,
+   "name": "Sunol Exit 69",
+   "exit": 69
+  },
+  {
+   "id": 614,
+   "name": "Lodgepole Exit",
+   "exit": 76
+  },
+  {
+   "id": 684,
+   "name": "Chappell",
+   "exit": 85
+  },
+  {
+   "id": 680,
+   "name": "Oshkosh Exit 95",
+   "exit": 95
+  },
+  {
+   "id": 681,
+   "name": "Barton",
+   "exit": 101
+  },
+  {
+   "id": 678,
+   "name": "East Barton",
+   "exit": 102
+  },
+  {
+   "id": 660,
+   "name": "Big Springs",
+   "exit": 107
+  },
+  {
+   "id": 666,
+   "name": "Brule",
+   "exit": 117
+  },
+  {
+   "id": 679,
+   "name": "Ogallala Exit",
+   "exit": 126
+  },
+  {
+   "id": 735,
+   "name": "Roscoe Interchange",
+   "exit": 133
+  },
+  {
+   "id": 676,
+   "name": "Paxton Exit",
+   "exit": 145
+  },
+  {
+   "id": 521,
+   "name": "Sutherland",
+   "exit": 158
+  },
+  {
+   "id": 677,
+   "name": "Sutherland Exit",
+   "exit": 158
+  },
+  {
+   "id": 731,
+   "name": "Hershey Exit",
+   "exit": 164
+  },
+  {
+   "id": 806,
+   "name": "North Platte Exit 177",
+   "exit": 177
+  },
+  {
+   "id": 807,
+   "name": "Newberry Access",
+   "exit": 179
+  },
+  {
+   "id": 808,
+   "name": "East North Platte",
+   "exit": 179
+  },
+  {
+   "id": 805,
+   "name": "Platte River Bridge",
+   "exit": 190
+  },
+  {
+   "id": 804,
+   "name": "Maxwell Exit",
+   "exit": 190
+  },
+  {
+   "id": 528,
+   "name": "SE Maxwell",
+   "exit": 190
+  },
+  {
+   "id": 613,
+   "name": "Brady exit",
+   "exit": 199
+  },
+  {
+   "id": 682,
+   "name": "Brady at 201",
+   "exit": 199
+  },
+  {
+   "id": 797,
+   "name": "West Gothenburg",
+   "exit": 211
+  },
+  {
+   "id": 664,
+   "name": "Gothenburg",
+   "exit": 211
+  },
+  {
+   "id": 796,
+   "name": "Cozad Exit",
+   "exit": 222
+  },
+  {
+   "id": 550,
+   "name": "Darr",
+   "exit": 231
+  },
+  {
+   "id": 631,
+   "name": "Darr Exit",
+   "exit": 231
+  },
+  {
+   "id": 685,
+   "name": "Lexington Exit",
+   "exit": 237
+  },
+  {
+   "id": 633,
+   "name": "Overton Exit",
+   "exit": 248
+  },
+  {
+   "id": 588,
+   "name": "Holdrege-Elm Creek Exit",
+   "exit": 257
+  },
+  {
+   "id": 732,
+   "name": "Odessa Exit",
+   "exit": 263
+  },
+  {
+   "id": 462,
+   "name": "West Kearney",
+   "exit": 272
+  },
+  {
+   "id": 730,
+   "name": "Kearney Exit 272",
+   "exit": 272
+  },
+  {
+   "id": 490,
+   "name": "Kearney Archway",
+   "exit": 275
+  },
+  {
+   "id": 802,
+   "name": "Kearney exit 274",
+   "exit": 275
+  },
+  {
+   "id": 695,
+   "name": "Kearney WB DMS",
+   "exit": 279
+  },
+  {
+   "id": 506,
+   "name": "Minden Exit",
+   "exit": 279
+  },
+  {
+   "id": 662,
+   "name": "Gibbon Exit",
+   "exit": 285
+  },
+  {
+   "id": 492,
+   "name": "Shelton Exit",
+   "exit": 291
+  },
+  {
+   "id": 673,
+   "name": "Wood River",
+   "exit": 300
+  },
+  {
+   "id": 671,
+   "name": "Alda Exit",
+   "exit": 305
+  },
+  {
+   "id": 691,
+   "name": "Grand Island EB DMS",
+   "exit": 312
+  },
+  {
+   "id": 453,
+   "name": "Grand Island Exit 312",
+   "exit": 312
+  },
+  {
+   "id": 734,
+   "name": "Grand Island Locust St Exit",
+   "exit": 314
+  },
+  {
+   "id": 507,
+   "name": "Grand Island WB Rest Area",
+   "exit": 318
+  },
+  {
+   "id": 710,
+   "name": "Phillips Exit",
+   "exit": 318
+  },
+  {
+   "id": 707,
+   "name": "Giltner Exit",
+   "exit": 324
+  },
+  {
+   "id": 566,
+   "name": "Aurora Anti-Icing",
+   "exit": 332
+  },
+  {
+   "id": 564,
+   "name": "Aurora DMS",
+   "exit": 332
+  },
+  {
+   "id": 569,
+   "name": "Aurora Jct 14",
+   "exit": 332
+  },
+  {
+   "id": 667,
+   "name": "Aurora WB DMS",
+   "exit": 332
+  },
+  {
+   "id": 715,
+   "name": "Hampton Exit",
+   "exit": 338
+  },
+  {
+   "id": 713,
+   "name": "Henderson Exit",
+   "exit": 342
+  },
+  {
+   "id": 720,
+   "name": "Bradshaw Exit",
+   "exit": 348
+  },
+  {
+   "id": 509,
+   "name": "West York",
+   "exit": 353
+  },
+  {
+   "id": 590,
+   "name": "York Overpass",
+   "exit": 353
+  },
+  {
+   "id": 510,
+   "name": "East York WB Restarea",
+   "exit": 353
+  },
+  {
+   "id": 718,
+   "name": "Waco Exit",
+   "exit": 360
+  },
+  {
+   "id": 744,
+   "name": "Utica Interchange",
+   "exit": 366
+  },
+  {
+   "id": 748,
+   "name": "Beaver Crossing",
+   "exit": 369
+  },
+  {
+   "id": 746,
+   "name": "Goehner Interchange",
+   "exit": 373
+  },
+  {
+   "id": 840,
+   "name": "Seward Exit",
+   "exit": 379
+  },
+  {
+   "id": 623,
+   "name": "Milford Exit",
+   "exit": 382
+  },
+  {
+   "id": 838,
+   "name": "Pleasant Dale Exit",
+   "exit": 388
+  },
+  {
+   "id": 629,
+   "name": "NW 24th",
+   "exit": 396
+  },
+  {
+   "id": 858,
+   "name": "US 77 South Exit Lincoln",
+   "exit": 397
+  },
+  {
+   "id": 628,
+   "name": "Lincoln Airport Exit",
+   "exit": 399
+  },
+  {
+   "id": 630,
+   "name": "Lincoln Exit to 27th St.",
+   "exit": 403
+  },
+  {
+   "id": 750,
+   "name": "Mile 404",
+   "exit": 405
+  },
+  {
+   "id": 583,
+   "name": "North 77 Jct Lincoln",
+   "exit": 405
+  },
+  {
+   "id": 770,
+   "name": "84th St",
+   "exit": 405
+  },
+  {
+   "id": 460,
+   "name": "Waverly Exit",
+   "exit": 409
+  },
+  {
+   "id": 779,
+   "name": "Mile 412",
+   "exit": 409
+  },
+  {
+   "id": 776,
+   "name": "Bluff Road",
+   "exit": 409
+  },
+  {
+   "id": 856,
+   "name": "Scale East Lincoln",
+   "exit": 420
+  },
+  {
+   "id": 784,
+   "name": "Mile 418",
+   "exit": 420
+  },
+  {
+   "id": 851,
+   "name": "Greenwood Interchange",
+   "exit": 420
+  },
+  {
+   "id": 782,
+   "name": "Mile 422",
+   "exit": 420
+  },
+  {
+   "id": 824,
+   "name": "Eastbound rest area",
+   "exit": 426
+  },
+  {
+   "id": 787,
+   "name": "Mahoney Interchange",
+   "exit": 426
+  },
+  {
+   "id": 857,
+   "name": "Mahoney Park",
+   "exit": 426
+  },
+  {
+   "id": 621,
+   "name": "Ruff Rd",
+   "exit": 432
+  },
+  {
+   "id": 622,
+   "name": "Fishery Rd",
+   "exit": 426
+  },
+  {
+   "id": 738,
+   "name": "Melia Hill",
+   "exit": 432
+  },
+  {
+   "id": 586,
+   "name": "Gretna Jct",
+   "exit": 432
+  },
+  {
+   "id": 775,
+   "name": "Gretna Exit 432",
+   "exit": 432
+  },
+  {
+   "id": 627,
+   "name": "Capehart Rd",
+   "exit": 432
+  },
+  {
+   "id": 625,
+   "name": "168th St",
+   "exit": 439
+  },
+  {
+   "id": 451,
+   "name": "Exit 439",
+   "exit": 439
+  },
+  {
+   "id": 668,
+   "name": "Exit 440",
+   "exit": 440
+  },
+  {
+   "id": 454,
+   "name": "Giles Road Exit",
+   "exit": 442
+  },
+  {
+   "id": 706,
+   "name": "L St Omaha",
+   "exit": 445
+  },
+  {
+   "id": 798,
+   "name": "Omaha",
+   "exit": 446
+  },
+  {
+   "id": 696,
+   "name": "East Circle Omaha",
+   "exit": 446
+  },
+  {
+   "id": 778,
+   "name": "108th St Omaha",
+   "exit": 446
+  },
+  {
+   "id": 575,
+   "name": "Omaha 96th St",
+   "exit": 446
+  },
+  {
+   "id": 836,
+   "name": "84th St Omaha",
+   "exit": 448
+  },
+  {
+   "id": 821,
+   "name": "72nd St Omaha",
+   "exit": 449
+  },
+  {
+   "id": 719,
+   "name": "60th St Omaha",
+   "exit": 450
+  },
+  {
+   "id": 820,
+   "name": "51st St",
+   "exit": 450
+  },
+  {
+   "id": 728,
+   "name": "42nd St Omaha",
+   "exit": 451
+  },
+  {
+   "id": 822,
+   "name": "Hwy 75 Omaha",
+   "exit": 453
+  },
+  {
+   "id": 694,
+   "name": "Kennedy Freeway",
+   "exit": 453
+  },
+  {
+   "id": 727,
+   "name": "24th St Omaha",
+   "exit": 452
+  },
+  {
+   "id": 872,
+   "name": "13th St",
+   "exit": 454
+  },
+  {
+   "id": 549,
+   "name": "Missouri River",
+   "exit": 454
+  }
+ ]
+}

@@ -23,7 +23,7 @@ test("DataPage renders the hero, the body and the cross-links", () => {
 
   assert.match(out, /<main>/);
   assert.match(out, /class="kicker text-amber-dark">Mileposts</);
-  assert.match(out, /I-80 rest areas/);
+  assert.match(out, /<span class="whitespace-nowrap">I-80<\/span> rest areas/);
   assert.match(out, /max-w-2xl text-base/);
   assert.match(out, /<p>body<\/p>/);
   assert.match(out, /aria-current="page"/);

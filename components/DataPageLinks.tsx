@@ -1,6 +1,15 @@
 import Link from "next/link";
 
 const links = [
+  { href: "/is-i-80-closed", label: "Is I-80 closed?" },
+  { href: "/conditions", label: "Conditions" },
+  { href: "/cameras", label: "Cameras" },
+  { href: "/driving-across-nebraska", label: "Driving across" },
+  { href: "/things-to-do", label: "Things to do" },
+  { href: "/gas", label: "Gas" },
+  { href: "/truck-stops", label: "Truck stops" },
+  { href: "/hotels", label: "Hotels" },
+  { href: "/restaurants", label: "Restaurants" },
   { href: "/exits", label: "Exits" },
   { href: "/rest-areas", label: "Rest areas" },
   { href: "/truck-parking", label: "Truck parking" },
@@ -15,7 +24,7 @@ export function DataPageLinks({ current }: { current: string }) {
       aria-label="I-80 data pages"
       className="mt-8 border-t border-line pt-4"
     >
-      <p className="kicker text-slate">More data pages</p>
+      <p className="kicker text-slate">More I-80 guides</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {links.map((link) => (
           <Link

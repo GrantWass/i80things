@@ -4,6 +4,7 @@ import { places } from "@/data/places";
 import { topics } from "@/data/topics";
 import { authors } from "@/data/authors";
 import { exitPagesLastModified, exits } from "@/lib/exits";
+import { camerasAsOf, stretches } from "@/lib/stretches";
 import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -15,6 +16,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, lastModified: latest, changeFrequency: "hourly", priority: 1 },
     { url: `${site.url}/news`, lastModified: latest, changeFrequency: "hourly", priority: 0.9 },
     { url: `${site.url}/conditions`, lastModified: latest, changeFrequency: "hourly", priority: 0.9 },
+    { url: `${site.url}/is-i-80-closed`, lastModified: latest, changeFrequency: "always", priority: 0.9 },
+    ...stretches.map(({ place }) => ({
+      url: `${site.url}/conditions/${place.slug}`,
+      lastModified: latest,
+      changeFrequency: "always" as const,
+      priority: 0.8,
+    })),
+    { url: `${site.url}/cameras`, lastModified: camerasAsOf, changeFrequency: "monthly", priority: 0.8 },
+    ...["driving-across-nebraska", "things-to-do", "gas", "truck-stops", "hotels", "restaurants"].map((page) => ({
+      url: `${site.url}/${page}`,
+      lastModified: exitPagesLastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${site.url}/exits`, lastModified: exitPagesLastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/rest-areas`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/truck-parking`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },

@@ -50,7 +50,7 @@ export function SiteHeader() {
             {nav.map((item) =>
               "children" in item ? (
                 <details key={item.href} className="relative">
-                  <summary className="flex cursor-pointer list-none items-center gap-1 text-[13px] font-semibold tracking-wide text-ink-soft transition hover:text-amber-dark [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center gap-1 text-[13px] font-semibold tracking-wide whitespace-nowrap text-ink-soft transition hover:text-amber-dark [&::-webkit-details-marker]:hidden">
                     {item.label}
                     <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                       <path d="m2 4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
@@ -72,7 +72,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-[13px] font-semibold tracking-wide text-ink-soft transition hover:text-amber-dark"
+                  className="text-[13px] font-semibold tracking-wide whitespace-nowrap text-ink-soft transition hover:text-amber-dark"
                 >
                   {item.label}
                 </Link>
