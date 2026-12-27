@@ -9,7 +9,7 @@ import { getLiveRoads, roadStatus } from "@/lib/road-conditions";
 import { stretches, type Stretch } from "@/lib/stretches";
 import { pageJsonLd, pageMeta } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const path = "/is-i-80-closed";
 const title = "Is I-80 closed in Nebraska right now?";

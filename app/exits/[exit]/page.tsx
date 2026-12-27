@@ -6,6 +6,7 @@ import { ExitServices } from "@/components/ExitServices";
 import { JsonLd } from "@/components/JsonLd";
 import {
   exitFromParam,
+  exitSearchTitle,
   exitTown,
   exits,
   milesBetween,
@@ -23,7 +24,7 @@ import {
 } from "@/lib/exits";
 import { getTownServices } from "@/lib/town-services";
 import { site } from "@/lib/site";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, clampDescription } from "@/lib/utils";
 
 type ExitPageProps = {
   params: Promise<{ exit: string }>;
@@ -48,15 +49,20 @@ export async function generateMetadata({
   const town = exitTown(row, nearest);
   const near = servicesFor(row.exit);
   const words = serviceWords(row);
-  const title = `I-80 Exit ${row.exit}, ${town}: ${listWords(words.includes("gas") ? words : [...words, "nearest gas", ...(words.length ? [] : ["mile marker"])])}`;
+  const baseTitle = exitSearchTitle(row, town);
+  // Append " | I-80 Things" (14 chars) only when it still fits in 60.
+  const title = baseTitle.length <= 46 ? baseTitle : { absolute: baseTitle };
   const stations = [...near.truckStops.places, ...near.fuel.places].slice(0, 2).map((place) => place.name);
-  const description = words.length
-    ? `What's at I-80 Exit ${row.exit} in Nebraska (${town}): ${listWords([
-        ...stations,
-        ...(near.food.total ? [counted(near.food.total, "place to eat", "places to eat")] : []),
-        ...(near.lodging.total ? [counted(near.lodging.total, "hotel", "hotels")] : []),
-      ])} nearby, plus rest areas and the next exits.`
-    : `I-80 Exit ${row.exit} in Nebraska (${town}), mile ${row.mile.toFixed(1)}: the connecting road, the nearest exits with gas each way, rest areas and truck parking.`;
+  const description = clampDescription(
+    words.length
+      ? `What's at I-80 Exit ${row.exit} in Nebraska (${town}): ${listWords([
+          ...stations,
+          ...(near.food.total ? [counted(near.food.total, "place to eat", "places to eat")] : []),
+          ...(near.lodging.total ? [counted(near.lodging.total, "hotel", "hotels")] : []),
+        ])} nearby, plus rest areas and the next exits.`
+      : `I-80 Exit ${row.exit} in Nebraska (${town}), mile ${row.mile.toFixed(1)}: the connecting road, the nearest exits with gas each way, rest areas and truck parking.`,
+    160,
+  );
   const ogTitle = nearest
     ? nearest.distance > 10
       ? `Exit ${row.exit} — near ${nearest.place.name}`
@@ -171,7 +177,7 @@ export default async function ExitPage({ params }: ExitPageProps) {
             Nebraska I-80 · Mile {row.mile.toFixed(1)}
           </p>
           <h1 className="mt-2 font-serif text-4xl leading-[1.03] font-semibold tracking-tight md:text-6xl">
-            I-80 Exit {row.exit}
+            I-80 Exit {row.exit}{" "}
             <span className="block text-2xl text-slate md:text-3xl">{town}</span>
           </h1>
           <p className="mt-3 font-serif text-xl font-semibold md:text-2xl">

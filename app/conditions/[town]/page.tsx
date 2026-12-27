@@ -10,9 +10,13 @@ import { getLiveRoads, roadStatus } from "@/lib/road-conditions";
 import { cameraUrl, camerasBetween, stretches, stretchFor } from "@/lib/stretches";
 import { pageJsonLd, pageMeta } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Props = { params: Promise<{ town: string }> };
+
+export function generateStaticParams() {
+  return stretches.map(({ place }) => ({ town: place.slug }));
+}
 
 const wording = (name: string) => ({
   title: `I-80 road conditions near ${name}, NE`,

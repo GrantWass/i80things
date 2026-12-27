@@ -61,14 +61,14 @@ export async function getRoadConditions(): Promise<RoadConditions> {
 }
 
 /**
- * The same events for pages that answer "right now". The cached reader hands
- * the first visitor after a quiet spell whatever the last visitor saw, which
- * can be hours old; this one is never more than a minute old, and says so
- * when 511 cannot be reached.
+ * Road conditions for the "right now" pages. Those pages are cached for five
+ * minutes (ISR) and this fetch uses the same five-minute cache, so the page
+ * and its data expire together. A response with no events at all means the
+ * reader broke, not that every road is clear; say so.
  */
 export const getLiveRoads = fresh(async (): Promise<RoadConditions> => {
   try {
-    const live = await fetchCorridorEvents({ timeoutMs: 8000, fetchInit: { cache: "no-store" } });
+    const live = await fetchCorridorEvents({ timeoutMs: 8000, fetchInit: { next: { revalidate: 300 } } });
     // The state always has something listed. Nothing at all means the reader broke, not that every road is clear.
     if (!live.totalStatewideEvents) throw new Error("Nebraska 511 returned no events");
     return { ...live, events: live.events as RoadConditionEvent[], error: false };

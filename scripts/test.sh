@@ -4,6 +4,19 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+logs="$(mktemp -d)"
+trap 'rm -rf "$logs"' EXIT
+
+# Build first: it rewrites .next/types, which typecheck reads. Running the two
+# side by side makes typecheck fail when the generated files are mid-rewrite.
+if npm run --silent build >"$logs/build" 2>&1; then
+  echo "ok    build"
+else
+  echo "FAIL  build"
+  tail -40 "$logs/build"
+  exit 1
+fi
+
 checks=(
   "npm run --silent validate"
   "npm run --silent images:audit"
@@ -14,11 +27,8 @@ checks=(
   "npm run --silent exits:check"
   "npm run --silent town:services -- --check"
   "npm run --silent test:unit"
-  "npm run --silent build"
 )
 
-logs="$(mktemp -d)"
-trap 'rm -rf "$logs"' EXIT
 pids=()
 for i in "${!checks[@]}"; do
   ${checks[$i]} >"$logs/$i" 2>&1 &

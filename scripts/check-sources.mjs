@@ -273,7 +273,7 @@ async function fetchAlerts() {
       `https://api.weather.gov/alerts/active?zone=${corridorZones.join(",")}`,
       {
         headers: {
-          "User-Agent": "I80Things/1.0 (+https://i80things.com; hello@i80things.com)",
+          "User-Agent": "I80Things/1.0 (+https://www.i80things.com; hello@i80things.com)",
           Accept: "application/geo+json",
         },
         signal: AbortSignal.timeout(15000),

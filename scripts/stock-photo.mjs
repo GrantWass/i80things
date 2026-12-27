@@ -52,7 +52,7 @@ if (!query && !directUrl) {
   process.exit(1);
 }
 
-const UA = "I80Things/1.0 (+https://i80things.com; hello@i80things.com)";
+const UA = "I80Things/1.0 (+https://www.i80things.com; hello@i80things.com)";
 
 function clean(value = "") {
   return value.replace(/\s+/g, " ").trim();

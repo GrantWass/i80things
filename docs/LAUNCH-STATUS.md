@@ -1,14 +1,16 @@
 # Launch status
 
-**Live:** https://www.i80things.com
+**Live:** https://www.i80things.com (moved from `i80things.vercel.app` on December 26, 2026; the old address and bare domain redirect here)
 **Repo:** https://github.com/GrantWass/i80things
-**Verified:** November 5, 2026
-**Account/purchase work:** [NEXT-STEPS.md](./NEXT-STEPS.md)
+**Verified:** November 5, 2026 · **Updated:** December 27, 2026
+
+> **December 27 status:** 57 stories and 197 sitemap URLs, including the new search pages and 79 exit pages. Search Console is verified for the `www` property and both sitemaps read with no errors, but that property is new and holds no history yet — share the old property with the service account to see historical queries. URL Inspection on Dec 27: 85 of 197 URLs indexed, 50 discovered-not-indexed, 47 not yet known to Google, 15 still canonicalised to `i80things.vercel.app`. Email still has no MX record; Publisher Center and AdSense are still open.
+
 **Distribution status:** [PUBLICITY.md](./PUBLICITY.md) · [playbook](./DISTRIBUTION.md)
 
 ## Live now
 
-- 22 original corridor stories, including the 511 guide, mile-marker reference, winter-driving guide, service-gap guide, scanner explainer, three city stories from the daily pipeline, and the first unattended pipeline stories (Lincoln pursuit and mile 427 closures).
+- 57 corridor stories, including the 511 guide, mile-marker reference, winter-driving guide, service-gap guide, scanner explainer, city stories and daily pipeline stories.
 - `/conditions` — a five-minute-cached corridor status page combining Nebraska 511 closures/construction with point-based NWS alerts for every town.
 - 81-source directory at `/sources`, with search, category filters, copyable RSS/API URLs, one human-only scanner directory link and live feed-health status from `data/source-health.json`.
 - Public trust pages at `/corrections` and `/image-credits`.

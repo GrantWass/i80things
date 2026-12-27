@@ -8,7 +8,7 @@ import {
   getRelatedPosts,
 } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
-import { absoluteUrl, formatDate, formatDateTime, postImagePath } from "@/lib/utils";
+import { absoluteUrl, clampDescription, formatDate, formatDateTime, postImagePath } from "@/lib/utils";
 import { authorInitials, getAuthor } from "@/data/authors";
 import { getPlace, placeName } from "@/data/places";
 import { getTopic, topicLabel } from "@/data/topics";
@@ -41,7 +41,7 @@ export async function generateMetadata({
   const image = absoluteUrl(postImagePath(post));
   const topic = post.topics[0] ? topicLabel(post.topics[0]) : "News";
   const metaTitle = post.seoTitle ?? post.title;
-  const metaDescription = post.seoDescription ?? post.dek;
+  const metaDescription = clampDescription(post.seoDescription ?? post.dek, 155);
   // Keep the brand suffix for short headlines, but do not force an overlong
   // title past the search-result limit.
   const titleMetadata =

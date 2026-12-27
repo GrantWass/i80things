@@ -8,7 +8,11 @@ const title = "Driving across Nebraska on I-80: miles, hours, time zone";
 const description =
   "I-80 crosses Nebraska in about 455 miles, or 6.5 hours without stops. Where the time zone changes, the speed limit, the halfway point, gas and rest areas.";
 
-export const metadata = pageMeta(path, title, description);
+// The title is already 56 characters; keep it absolute rather than adding a brand suffix past the snippet limit.
+export const metadata = {
+  ...pageMeta(path, title, description),
+  title: { absolute: title },
+};
 
 export default function DrivingAcrossPage() {
   return (

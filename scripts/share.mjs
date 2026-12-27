@@ -293,7 +293,7 @@ console.log(
     `slug: ${slug} · city: ${cityLabel} · published: ${data.date ?? "unknown"}`,
     notes,
     usingFallbackSite
-      ? `Links use ${siteUrl}. Set NEXT_PUBLIC_SITE_URL (or pass --site) once i80things.com resolves.`
+      ? `Links use ${siteUrl}. Set NEXT_PUBLIC_SITE_URL (or pass --site) to change the public origin.`
       : "",
     "",
     "UTM LINKS",

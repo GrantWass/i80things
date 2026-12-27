@@ -4,9 +4,13 @@ Where the I-80 Things launch actually stands. The how-to is in
 [`DISTRIBUTION.md`](./DISTRIBUTION.md); this is the scoreboard, the blockers and
 the next three moves. Update the date and the tables when something changes.
 
-**Updated:** 2026-11-06
-**Live site:** <https://i80things.vercel.app> · 23 stories
-**Canonical domain:** `i80things.com` — does not resolve yet
+**Updated:** 2026-12-27 (status note; the scoreboard below is the 2026-11-06 baseline)
+**Live site:** <https://www.i80things.com> — moved from `i80things.vercel.app` on 2026-12-26
+**Canonical domain:** `www.i80things.com` — live; email/MX records are still not set up
+
+> The domain is live and Search Console is verified for the `www` property. The
+> channel table below is kept as the Nov. 6 baseline; see `docs/LAUNCH-STATUS.md`
+> and `docs/GOOGLE-NEWS.md` for current status.
 
 ---
 

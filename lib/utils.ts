@@ -62,6 +62,19 @@ export function ogImage(title: string) {
   return { url: `/api/og?title=${encodeURIComponent(title)}&kicker=I-80%20THINGS`, width: 1200, height: 675 };
 }
 
+/**
+ * Fit a search/social description into the SERP snippet limit without cutting
+ * a word in half. Shorter descriptions are returned untouched.
+ */
+export function clampDescription(input: string, max = 155): string {
+  const clean = input.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const atSpace = cut.lastIndexOf(" ");
+  const trimmed = (atSpace > 0 ? cut.slice(0, atSpace) : cut).replace(/[\s,;:.\-–—]+$/, "");
+  return `${trimmed}…`;
+}
+
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
   return `${site.url}${path.startsWith("/") ? "" : "/"}${path}`;

@@ -17,7 +17,7 @@ import { absoluteUrl } from "@/lib/utils";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "I-80 Things — Nebraska I-80 news, crashes, weather & road conditions",
+  title: "I-80 Things — Nebraska I-80 news, weather & road conditions",
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {

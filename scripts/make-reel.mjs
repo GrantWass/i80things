@@ -474,7 +474,7 @@ function sceneHook({ frame, story, kicker }) {
           color: "rgba(247,244,236,0.78)",
         },
         children: [
-          Box({ children: "i80things.com" }),
+          Box({ children: "www.i80things.com" }),
           Box({
             style: { color: brandColors.amber, fontWeight: 700 },
             children: "Full story → link in bio",
@@ -1225,7 +1225,7 @@ function sceneSummary({ frame, bullets }) {
           color: brandColors.slate,
         },
         children: [
-          Box({ children: "i80things.com" }),
+          Box({ children: "www.i80things.com" }),
           Box({
             style: { color: brandColors.amberDark, fontWeight: 700 },
             children: "LINK IN BIO →",

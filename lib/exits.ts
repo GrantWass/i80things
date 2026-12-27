@@ -269,6 +269,27 @@ export function nearestFuel(row: ExitRecord): { exit: ExitRecord; direction: "we
 const signTowns: Record<number, string> = { 305: "Alda", 373: "Goehner", 382: "Milford" };
 
 /**
+ * Search-result title for an exit page, kept within the snippet limit. It
+ * names the exit and town, then as many services as fit: gas, food & hotels.
+ * Exits with no confirmed services point readers to the nearest gas instead.
+ */
+export function exitSearchTitle(row: ExitRecord, town: string, max = 60): string {
+  const lead = `I-80 Exit ${row.exit}, ${town}`;
+  const services = serviceWords(row).filter((word) => word !== "truck stop").slice(0, 3);
+  if (!services.length) {
+    const full = `${lead}: nearest gas & exits`;
+    return full.length <= max ? full : `${lead}: nearest gas`;
+  }
+  const join = (words: string[]) =>
+    words.length > 1 ? `${words.slice(0, -1).join(", ")} & ${words.at(-1)}` : words[0];
+  for (let take = services.length; take >= 1; take--) {
+    const candidate = `${lead}: ${join(services.slice(0, take))}`;
+    if (candidate.length <= max) return candidate;
+  }
+  return lead.length <= max ? lead : lead.slice(0, max - 1).trimEnd();
+}
+
+/**
  * The town a driver would look for: the corridor hub when the exit is one of
  * its own, otherwise the town on the sign, e.g. "Paxton, NE" from
  * "NE Link 51C (Paxton)".

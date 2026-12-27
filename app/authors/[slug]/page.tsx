@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { authors } from "@/data/authors";
 import { getAllPosts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { absoluteUrl, ogImage } from "@/lib/utils";
+import { absoluteUrl, clampDescription, ogImage } from "@/lib/utils";
 import { HorizontalCard } from "@/components/PostCards";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -20,15 +20,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const author = authors.find((a) => a.slug === slug);
   if (!author) return {};
+  const description = clampDescription(author.bio, 155);
   return {
     title: `${author.name} — ${author.role}`,
-    description: author.bio,
+    description,
     alternates: { canonical: `/authors/${author.slug}` },
     openGraph: {
     images: [ogImage(author.name)],
       url: absoluteUrl(`/authors/${author.slug}`),
       title: `${author.name} | I-80 Things`,
-      description: author.bio,
+      description,
     },
   };
 }

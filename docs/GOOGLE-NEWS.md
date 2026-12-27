@@ -1,6 +1,6 @@
 # Google News, Publisher Center and Discover
 
-Status as of **2026-11-12**. This page is the runbook for the one part of news
+Status as of **2026-12-27**. This page is the runbook for the one part of news
 distribution that needs a human Google account. Everything on the code side is
 done and checked by `npm run news:check`.
 
@@ -14,11 +14,16 @@ actually accepted the publication.
 | --- | --- | --- | --- |
 | 1 | Done 2026-12-26: Search Console is verified for `https://www.i80things.com/` and both sitemaps are submitted | `app/layout.tsx` | None |
 | 2 | Contact addresses use `i80things.com`, which has no MX records yet | `lib/site.ts` (`site.email` default `hello@i80things.com`), `/contact` | Set `NEXT_PUBLIC_CONTACT_EMAIL` to a mailbox that actually receives mail before submitting for review |
-| 3 | The desk has not published in the last 48 hours, so `/news-sitemap.xml` is empty **right now** | `content/posts/` — newest story is dated 2026-11-07 09:00 CT | Publish a story. The sitemap is generated, not hand-edited |
+| 3 | Done 2026-12-27: recent stories are published; `/news-sitemap.xml` lists 3 URLs | `content/posts/` | None |
 
 `npm run news:check -- --url https://www.i80things.com/news-sitemap.xml`
-currently returns `PASS WITH WARNINGS (0 errors, 1 warning)` and the warning is
-`empty-sitemap`. That is expected while blocker 3 is open.
+now returns `PASS (0 errors, 0 warnings)`.
+
+Search Console note (2026-12-27): the `https://www.i80things.com/` property is
+verified and both sitemaps are submitted, but the property was created during
+the domain move and has no history. Share the older Search Console property
+(the one used while the site lived on `i80things.vercel.app`) with the `sites`
+service account to read historical queries.
 
 ## Prerequisites that already exist in this repo
 

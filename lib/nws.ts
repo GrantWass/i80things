@@ -80,7 +80,9 @@ export async function getCorridorAlerts(
           Accept: "application/geo+json",
           "User-Agent": `I80Things/1.0 (+${site.url}; ${site.email})`,
         },
-        ...(live ? { cache: "no-store" as const } : { next: { revalidate: 300 } }),
+        // Cached for five minutes so the conditions pages can be statically
+        // regenerated (ISR) instead of rendered on every request.
+        next: { revalidate: 300 },
         signal: AbortSignal.timeout(12000),
       });
       if (!res.ok) {
@@ -145,7 +147,7 @@ export async function getCorridorAlerts(
     .slice(0, 8);
 }
 
-/** Alerts for pages that answer "right now": all towns, or one. At most a minute old; null when unknown. */
+/** Alerts for the "right now" pages: all towns, or one. Cached for five minutes with the page; null when unknown. */
 export const getLiveAlerts = fresh((slug?: string): Promise<CorridorAlert[] | null> =>
   getCorridorAlerts({ live: true, towns: slug ? places.filter((place) => place.slug === slug) : places }).catch(
     () => null,

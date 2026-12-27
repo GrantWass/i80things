@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const UA = "I80Things/1.0 (+https://i80things.com; hello@i80things.com)";
+const UA = "I80Things/1.0 (+https://www.i80things.com; hello@i80things.com)";
 const sources = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "data", "sources.json"), "utf8"),
 );
