@@ -167,6 +167,9 @@ if [ "${DAILY_RUN_DRAFT:-0}" = "1" ] || [ "${DAILY_SOCIAL:-1}" = "0" ]; then
   echo "--- social posts skipped (draft mode or DAILY_SOCIAL=0) ---"
 else
   echo ""
+  echo "--- search engines ---"
+  crosspost site ping --to i80things || echo "WARN: could not tell Bing about the new pages."
+  echo ""
   echo "--- social posts ---"
   SOCIAL_STATUS=0
   node "$REPO/scripts/social-daily.mjs" --publish || SOCIAL_STATUS=$?

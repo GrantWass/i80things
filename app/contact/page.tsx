@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { firstMile } from "@/lib/corridor-position";
 import { places } from "@/data/places";
@@ -14,6 +15,15 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact I-80 Things",
+          url: `${site.url}/contact`,
+          mainEntity: { "@id": `${site.url}/#organization` },
+        }}
+      />
       <header className="border-b border-line bg-cream">
         <div className="container-page py-10 md:py-14">
           <p className="kicker text-amber-dark">The desk</p>
