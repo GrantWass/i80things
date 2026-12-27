@@ -391,6 +391,8 @@ function ComposeForm({
           <button onClick={reset} className="bg-ink px-4 py-2 text-[10px] font-bold tracking-[0.1em] text-paper uppercase hover:bg-highway">
             Write another
           </button>
+          {/* A full reload on purpose: this is already /admin, so a Link would leave the result on screen. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/admin" className="border border-line px-4 py-2 text-[10px] font-bold tracking-[0.1em] uppercase hover:border-ink">
             Back to desk
           </a>
