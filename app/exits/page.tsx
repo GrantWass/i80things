@@ -5,12 +5,13 @@ import { ExitLookup, type ExitLookupRow } from "@/components/ExitLookup";
 import { nearestHub } from "@/lib/corridor-position";
 import { site } from "@/lib/site";
 import { absoluteUrl, ogImage } from "@/lib/utils";
+import { serviceWords } from "@/lib/exits";
 import exitData from "@/data/i80-exits.json";
 
 export const metadata: Metadata = {
-  title: "I-80 Nebraska exit guide: Omaha to Kimball",
+  title: "I-80 Nebraska exits: gas, food & hotels by exit",
   description:
-    "Every Interstate 80 exit in Nebraska, with mile markers and the nearest corridor town. A quick reference for the drive from Omaha to Kimball.",
+    "All 79 I-80 exits in Nebraska with gas, truck stops, food and hotels at each one, plus mile markers, nearest towns and the longest gaps between exits.",
   alternates: { canonical: "/exits" },
   openGraph: {
     images: [ogImage("I-80 Nebraska exit guide")],
@@ -34,7 +35,12 @@ const gaps = rows
   .sort((a, b) => b.miles - a.miles);
 const longestGap = gaps[0];
 
-const featuredExits = new Set([22, 59, 126, 177, 237, 272, 312, 353, 379, 401, 454]);
+const featuredExits = new Set([20, 59, 126, 177, 237, 272, 312, 353, 379, 401, 454]);
+
+function servicesLabel(row: ExitRow) {
+  const words = serviceWords({ ...row, road: row.road ?? "" });
+  return words.map((word) => word[0].toUpperCase() + word.slice(1)).join(" · ");
+}
 
 const lookupRows: ExitLookupRow[] = rows.map((row) => {
   const place = nearestHub(row.mile);
@@ -47,6 +53,7 @@ const lookupRows: ExitLookupRow[] = rows.map((row) => {
         ? "Grand Island / Hastings"
         : place?.name ?? null,
     placeSlug: place?.slug ?? null,
+    services: servicesLabel(row),
     featured: featuredExits.has(row.exit),
   };
 });
@@ -181,13 +188,14 @@ export default function ExitsPage() {
             rows={regionRows}
             rowKey={(row) => String(row.exit)}
             rowId={(row) => `exit-${row.exit}`}
-            minWidth="min-w-[48rem]"
+            minWidth="min-w-[56rem]"
             tableLabel={`${region.name} exits table, scroll horizontally to see all columns`}
             mobileHint="Swipe sideways to see every column →"
             columns={[
               { label: "Exit" },
               { label: "Mile" },
               { label: "Nearest corridor town" },
+              { label: "Services nearby" },
               { label: "Connects to" },
             ]}
             renderCells={(row) => {
@@ -216,6 +224,9 @@ export default function ExitsPage() {
                     ) : (
                       <span className="block py-3 text-slate">Open corridor</span>
                     )}
+                  </td>
+                  <td className="px-3 py-3 text-[12px] leading-snug text-ink-soft">
+                    {servicesLabel(row) || "None mapped"}
                   </td>
                   <td className="max-w-[16rem] px-3 py-3 text-[12px] leading-snug text-ink-soft">
                     {row.road ?? "—"}
@@ -268,6 +279,11 @@ export default function ExitsPage() {
       ) : null}
 
       <p className="mt-8 border-t border-line pt-4 text-[12px] leading-relaxed text-slate">
+        Services come from map data,{" "}
+        <a href="https://www.openstreetmap.org/copyright" className="font-semibold text-highway underline decoration-amber underline-offset-2">
+          © OpenStreetMap contributors
+        </a>
+        , and can miss a business or list one that has closed.{" "}
         Exit and mile data is a reference, not a live conditions feed. The
         table is compiled from the NDOT reference log and cross-checked
         against the current exit list; verify with{" "}

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExitFacts, ExitStops } from "@/components/ExitFacts";
+import { ExitServices } from "@/components/ExitServices";
 import { JsonLd } from "@/components/JsonLd";
 import {
   exitFromParam,
+  exitTown,
   exits,
   milesBetween,
   milesLabel,
@@ -12,6 +14,8 @@ import {
   neighborExits,
   noteFor,
   orientationFor,
+  serviceWords,
+  servicesFor,
   stopsCaveat,
   stopRadiusMiles,
   stopsNearExit,
@@ -29,6 +33,10 @@ export function generateStaticParams() {
   return exits.map((row) => ({ exit: String(row.exit) }));
 }
 
+const counted = (total: number, one: string, many: string) => `${total} ${total === 1 ? one : many}`;
+const listWords = (words: string[]) =>
+  words.length > 1 ? `${words.slice(0, -1).join(", ")} & ${words.at(-1)}` : words[0];
+
 export async function generateMetadata({
   params,
 }: ExitPageProps): Promise<Metadata> {
@@ -37,13 +45,18 @@ export async function generateMetadata({
   if (!row) return {};
 
   const nearest = nearestTownFor(row.mile);
-  const placeLabel = nearest
-    ? nearest.distance > 10
-      ? `near ${nearest.place.name}, Nebraska`
-      : `${nearest.place.name}, Nebraska`
-    : "I-80 Nebraska";
-  const title = `Exit ${row.exit} — ${placeLabel}`;
-  const description = `Exit ${row.exit} on I-80 in Nebraska: ${row.road}, mile ${row.mile.toFixed(1)}. Nearest corridor town: ${nearest ? `${nearest.place.name} (${townDistanceLabel(nearest)})` : "none nearby"}.`;
+  const town = exitTown(row, nearest);
+  const near = servicesFor(row.exit);
+  const words = serviceWords(row);
+  const title = `I-80 Exit ${row.exit}, ${town}: ${listWords(words.includes("gas") ? words : [...words, "nearest gas", ...(words.length ? [] : ["mile marker"])])}`;
+  const stations = [...near.truckStops.places, ...near.fuel.places].slice(0, 2).map((place) => (place.name.startsWith("Fuel station") ? "a gas station" : place.name));
+  const description = words.length
+    ? `What's at I-80 Exit ${row.exit} in Nebraska (${town}): ${listWords([
+        ...stations,
+        ...(near.food.total ? [counted(near.food.total, "place to eat", "places to eat")] : []),
+        ...(near.lodging.total ? [counted(near.lodging.total, "hotel", "hotels")] : []),
+      ])} nearby, plus rest areas and the next exits.`
+    : `I-80 Exit ${row.exit} in Nebraska (${town}), mile ${row.mile.toFixed(1)}: the connecting road, the nearest exits with gas each way, rest areas and truck parking.`;
   const ogTitle = nearest
     ? nearest.distance > 10
       ? `Exit ${row.exit} — near ${nearest.place.name}`
@@ -81,9 +94,8 @@ export default async function ExitPage({ params }: ExitPageProps) {
   const services = nearest ? getTownServices(nearest.place.slug)?.fuelFoodLodging : null;
   const knownFor = nearest?.place.knownFor ?? [];
   const url = absoluteUrl(`/exits/${row.exit}`);
-  const pageTitle = nearest
-    ? `Exit ${row.exit} — ${nearest.distance > 10 ? `near ${nearest.place.name}` : nearest.place.name}, Nebraska`
-    : `Exit ${row.exit} — I-80 Nebraska`;
+  const town = exitTown(row, nearest);
+  const pageTitle = `I-80 Exit ${row.exit}, ${town}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -159,12 +171,13 @@ export default async function ExitPage({ params }: ExitPageProps) {
             Nebraska I-80 · Mile {row.mile.toFixed(1)}
           </p>
           <h1 className="mt-2 font-serif text-4xl leading-[1.03] font-semibold tracking-tight md:text-6xl">
-            Exit {row.exit}
+            I-80 Exit {row.exit}
+            <span className="block text-2xl text-slate md:text-3xl">{town}</span>
           </h1>
           <p className="mt-3 font-serif text-xl font-semibold md:text-2xl">
             {nearest ? (
               <>
-                {nearest.distance > 10 ? "Nearest town: " : "Near "}
+                {nearest.distance > 10 ? "Nearest town guide: " : "Near "}
                 <Link
                   href={`/cities/${nearest.place.slug}`}
                   className="text-highway underline decoration-amber underline-offset-4 hover:text-amber-dark"
@@ -221,7 +234,9 @@ export default async function ExitPage({ params }: ExitPageProps) {
               ) : null}
             </section>
           ) : null}
-          <section aria-labelledby="exit-facts">
+          <ExitServices row={row} />
+
+          <section className="mt-10" aria-labelledby="exit-facts">
             <div className="flex flex-wrap items-end justify-between gap-2 border-b border-ink pb-2">
               <h2
                 id="exit-facts"

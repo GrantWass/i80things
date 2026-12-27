@@ -4,6 +4,7 @@ import exitData from "@/data/i80-exits.json";
 import restAreaData from "@/data/rest-areas.json";
 import truckParkingData from "@/data/truck-parking.json";
 import exitNoteData from "@/data/exit-notes.json";
+import serviceData from "@/data/exit-services.json";
 
 /**
  * One I-80 interchange. Exit numbers normally match the mile marker, but the
@@ -21,11 +22,8 @@ export const exits: ExitRecord[] = (exitData.exits as ExitRecord[])
   .sort((a, b) => a.mile - b.mile)
   .map((row) => ({ ...row, road: row.road || "Interchange" }));
 
-/**
- * i80-exits.json carries no source date. The site's reference pages use
- * 2026-11-06 as their checked date, so exit pages and the sitemap do too.
- */
-export const exitPagesLastModified = "2026-11-06";
+/** Exit pages change when their nearby services are refreshed (npm run exits:services). */
+export const exitPagesLastModified = serviceData.asOf;
 
 const exitIndex = new Map(exits.map((row, index) => [row.exit, index]));
 
@@ -227,4 +225,61 @@ const exitNotes = (exitNoteData.notes ?? {}) as Record<string, ExitNote>;
 
 export function noteFor(exit: number): ExitNote | undefined {
   return exitNotes[String(exit)];
+}
+
+export type NearbyPlace = { name: string; miles: number; allDay?: boolean };
+export type ServiceKey = "truckStops" | "fuel" | "food" | "lodging";
+export type ExitServices = Record<ServiceKey, { total: number; places: NearbyPlace[] }>;
+
+/** Truck stops, fuel, food and lodging near each exit, from OpenStreetMap. */
+export const servicesAsOf = serviceData.asOf;
+const services = serviceData.exits as Record<string, ExitServices>;
+
+export function servicesFor(exit: number): ExitServices {
+  return services[String(exit)];
+}
+
+export function hasFuel(row: ExitRecord): boolean {
+  const near = servicesFor(row.exit);
+  return near.fuel.total + near.truckStops.total > 0;
+}
+
+/** What a driver can get at the exit, as search words: ["gas", "food", "hotels"]. */
+export function serviceWords(row: ExitRecord): string[] {
+  const near = servicesFor(row.exit);
+  return [
+    hasFuel(row) ? "gas" : "",
+    near.food.total ? "food" : "",
+    near.lodging.total ? "hotels" : "",
+    near.truckStops.total ? "truck stop" : "",
+  ].filter(Boolean);
+}
+
+/** The closest exits west and east with fuel on the map, by mile. */
+export function nearestFuel(row: ExitRecord): { exit: ExitRecord; direction: "west" | "east" }[] {
+  const west = exits.filter((other) => other.mile < row.mile && hasFuel(other)).at(-1);
+  const east = exits.find((other) => other.mile > row.mile && hasFuel(other));
+  return [
+    ...(west ? [{ exit: west, direction: "west" as const }] : []),
+    ...(east ? [{ exit: east, direction: "east" as const }] : []),
+  ];
+}
+
+/** Exits inside a hub's mile range that really serve a smaller town. */
+const signTowns: Record<number, string> = { 305: "Alda", 373: "Goehner", 382: "Milford" };
+
+/**
+ * The town a driver would look for: the corridor hub when the exit is one of
+ * its own, otherwise the town on the sign, e.g. "Paxton, NE" from
+ * "NE Link 51C (Paxton)".
+ */
+export function exitTown(row: ExitRecord, nearest: NearestTown | null): string {
+  if (signTowns[row.exit]) return `${signTowns[row.exit]}, NE`;
+  if (nearest && nearest.distance < 1) return `${nearest.place.name}, NE`;
+  const sign = (/\(([^)]+)\)/.exec(row.road)?.[1] ?? / — (.+)$/.exec(row.road)?.[1] ?? "")
+    .split("/")[0]
+    .replace(/ (West|East)$/, "")
+    .trim();
+  if (sign && !/^rural|\d/.test(sign)) return /, [A-Z]{2}$/.test(sign) ? sign : `${sign}, NE`;
+  return nearest ? `near ${nearest.place.name}, NE` : "Nebraska";
 }

@@ -59,7 +59,9 @@ Priorities:
   dropdown. The old `/data` hub is gone; `/data` redirects to `/exits`.
 - **I-80 exit guide**: `/exits` lists every current interstate exit with mile
   marker, connecting road and nearest corridor town. The exit registry also
-  powers the fact-checker's unknown-exit guard.
+  powers the fact-checker's unknown-exit guard. Each exit page lists nearby gas,
+  truck stops, food and lodging from OpenStreetMap; refresh them with
+  `npm run exits:services`, then `npm run exits:check`.
 - **More local reporting per hub**: one story per town is a start; three to five
   original local stories per hub is a real footprint. Do not pad with generic
   copy.

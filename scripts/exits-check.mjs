@@ -29,6 +29,9 @@ const exits = JSON.parse(
 const notes = JSON.parse(
   fs.readFileSync(path.join(root, "data", "exit-notes.json"), "utf8"),
 ).notes ?? {};
+const services = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "exit-services.json"), "utf8"),
+).exits;
 function envSite() {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
   try {
@@ -76,6 +79,9 @@ for (const [key, note] of Object.entries(notes)) {
 for (const row of exits) {
   if (!Number.isInteger(row.exit)) fail("data", `bad exit number ${row.exit}`);
   if (!Number.isFinite(row.mile)) fail("data", `exit ${row.exit}: bad mile`);
+  for (const key of ["truckStops", "fuel", "food", "lodging"]) {
+    if (!Array.isArray(services[row.exit]?.[key]?.places)) fail("services", `exit ${row.exit}: no ${key} in data/exit-services.json`);
+  }
   if (!row.road || row.road.trim().length < 3) fail("data", `exit ${row.exit}: missing road`);
 }
 
@@ -119,6 +125,7 @@ if (base) {
     }
     if (!text.includes(row.mile.toFixed(1))) fail("mile", `exit ${row.exit}: mile not rendered`);
     if (!text.includes(row.road.slice(0, 24))) fail("road", `exit ${row.exit}: road not rendered`);
+    if (!text.includes("OpenStreetMap contributors")) fail("credit", `exit ${row.exit}: OpenStreetMap is not credited`);
     if (!sitemapUrls.has(`${site}/exits/${row.exit}`)) fail("sitemap", `exit ${row.exit}: missing from sitemap`);
     for (const bad of ["undefined", "NaN", "[object Object]"]) {
       if (text.includes(bad)) fail("placeholder", `exit ${row.exit}: found "${bad}"`);

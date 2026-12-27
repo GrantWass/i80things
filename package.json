@@ -36,6 +36,7 @@
     "stories:audit": "node scripts/story-audit.mjs",
     "links:audit": "node scripts/link-audit.mjs",
     "exits:check": "node scripts/exits-check.mjs",
+    "exits:services": "node scripts/exit-services.mjs",
     "town:services": "node scripts/town-services.mjs",
     "review": "bash scripts/review-story.sh",
     "reel": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/make-reel.mjs"

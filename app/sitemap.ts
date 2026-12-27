@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, lastModified: latest, changeFrequency: "hourly", priority: 1 },
     { url: `${site.url}/news`, lastModified: latest, changeFrequency: "hourly", priority: 0.9 },
     { url: `${site.url}/conditions`, lastModified: latest, changeFrequency: "hourly", priority: 0.9 },
-    { url: `${site.url}/exits`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/exits`, lastModified: exitPagesLastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/rest-areas`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/truck-parking`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/construction`, lastModified: "2026-11-06", changeFrequency: "hourly", priority: 0.8 },
