@@ -28,13 +28,13 @@
 
 | Item | Why | Where |
 | --- | --- | --- |
-| Buy/connect a domain | `i80things.com` does not resolve. A custom domain is strongly recommended before applying to AdSense. | Vercel → Domains, then update `NEXT_PUBLIC_SITE_URL` and redeploy. |
+| Set up email | The site shows `hello@i80things.com`, but the domain has no mail yet. | Squarespace → Domains → Email. |
 | Set `ADMIN_PASSWORD` | Enables `/admin`. Without it the page shows "Admin is locked". | Vercel → Settings → Environment Variables. |
 | Set `GITHUB_TOKEN` | Lets `/admin` commit stories, sources and images. Fine-grained token, Contents: Read and write. | Vercel env. Keep `GITHUB_REPO=GrantWass/i80things`, `GITHUB_BRANCH=main`. |
 | Apply for AdSense | Revenue. Needs the site live, 15–20 substantial stories (we have 22), legal pages and a custom domain. | https://www.google.com/adsense/ |
 | Set AdSense IDs | `NEXT_PUBLIC_ADSENSE_CLIENT`, `ADSENSE_PUB_ID`, three slot IDs. | Vercel env. `/ads.txt` updates automatically. |
 | Set up Google CMP | Required for personalized ads in EEA/UK. | AdSense → Privacy & messaging. |
-| Search Console + Publisher Center | Indexing and News/Discover eligibility. | Search Console, publishercenter.google.com. |
+| Publisher Center | News branding. Search Console is done. | publishercenter.google.com. |
 | Instagram Business + API | Optional. Manual kit works without it. Needs Business account, linked Facebook Page, `instagram_content_publish`, long-lived token. | Meta for Developers. |
 
 ## First post-launch checks
@@ -48,7 +48,6 @@ curl https://www.i80things.com/api/health
 curl -I https://www.i80things.com/api/social/how-to-read-nebraska-511
 ```
 
-- Submit `/sitemap.xml` and `/news-sitemap.xml` in Search Console.
 - Create the Publisher Center publication and verify ownership.
 - Test `/admin` after setting the password and GitHub token: publish a draft, confirm Vercel rebuilds, delete the test post.
 - Post the first Instagram story using the admin **Instagram kit**.

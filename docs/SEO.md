@@ -7,38 +7,18 @@ news sitemap, `robots.txt`, `llms.txt`, city/topic hubs, author pages and
 
 The remaining work is mostly **domain, verification, content depth and links**.
 
-## 1. Domain and canonical origin — highest priority
+## 1. Domain and canonical origin (done)
 
-The live canonical is `https://i80things.vercel.app`. That is a staging origin,
-not a brand domain.
-
-When the domain is ready:
-
-1. Add the apex domain in Vercel and redirect `www` to the apex.
-2. Set `NEXT_PUBLIC_SITE_URL=https://i80things.com` in Production.
-3. Redeploy. Every canonical, sitemap URL, RSS item and JSON-LD `@id` should
-   switch to the new origin together.
-4. Keep `i80things.vercel.app` as a 301 redirect, not a second canonical.
-5. Update the Instagram bio link, Google Search Console, Bing, AdSense and
-   Publisher Center.
-6. Submit the new sitemaps and use the Change of Address tool in Search Console.
-
-Do not build link equity on `vercel.app` and then migrate without a plan.
+The site is `https://www.i80things.com`. The bare domain and `i80things.vercel.app`
+redirect to it. DNS is at Squarespace.
 
 ## 2. Search Console, Bing and Publisher Center
 
-Add these environment variables and verify:
-
-```bash
-NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=...
-NEXT_PUBLIC_BING_SITE_VERIFICATION=...
-```
-
-The app emits the verification meta tags when they are present.
+The Google tag is in `app/layout.tsx`; set `NEXT_PUBLIC_BING_SITE_VERIFICATION` for Bing.
 
 Then:
 
-- Google Search Console: verify, submit `/sitemap.xml` and `/news-sitemap.xml`.
+- Google Search Console: done. `crosspost site report --to i80things` shows results.
 - Bing Webmaster Tools: verify, submit the same sitemaps, consider IndexNow.
 - Google Publisher Center: create the publication, verify ownership, add logo
   and sections. This is separate from Search Console.
@@ -155,8 +135,8 @@ npm run build
 Then check:
 
 ```bash
-curl -s https://i80things.vercel.app/robots.txt
-curl -s https://i80things.vercel.app/sitemap.xml | head
-curl -s https://i80things.vercel.app/news-sitemap.xml | head
-curl -s https://i80things.vercel.app/feed.xml | head
+curl -s https://www.i80things.com/robots.txt
+curl -s https://www.i80things.com/sitemap.xml | head
+curl -s https://www.i80things.com/news-sitemap.xml | head
+curl -s https://www.i80things.com/feed.xml | head
 ```

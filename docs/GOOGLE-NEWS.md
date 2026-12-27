@@ -12,7 +12,7 @@ actually accepted the publication.
 
 | # | Blocker | Where | Fix |
 | --- | --- | --- | --- |
-| 1 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is unset, so the verification `<meta>` tag is not emitted and Search Console (and therefore Publisher Center) cannot verify the site | `app/layout.tsx` reads the value; `.env.example` documents it; Vercel env still empty | Add the Search Console token in Vercel → Settings → Environment Variables, redeploy, verify the property |
+| 1 | Done 2026-12-26: Search Console is verified for `https://www.i80things.com/` and both sitemaps are submitted | `app/layout.tsx` | None |
 | 2 | Contact addresses use `i80things.com`, which has no MX records yet | `lib/site.ts` (`site.email` default `hello@i80things.com`), `/contact` | Set `NEXT_PUBLIC_CONTACT_EMAIL` to a mailbox that actually receives mail before submitting for review |
 | 3 | The desk has not published in the last 48 hours, so `/news-sitemap.xml` is empty **right now** | `content/posts/` — newest story is dated 2026-11-07 09:00 CT | Publish a story. The sitemap is generated, not hand-edited |
 
@@ -53,11 +53,7 @@ Search Console property. If `i80things.com` is live by then, do the domain
 migration first — see `docs/SEO.md` §1 — because you cannot cleanly move a
 verified property later.
 
-1. **Set the verification token** in Vercel: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
-   (and `NEXT_PUBLIC_BING_SITE_VERIFICATION` while you are there), redeploy.
-2. **Search Console** → Add property → Domain property for the live host →
-   verify (DNS TXT is the durable method; the meta tag is the fallback).
-3. **Search Console → Sitemaps** → submit `sitemap.xml`, then `news-sitemap.xml`.
+1. to 3. Verification and sitemaps: done.
 4. **Publisher Center** → add the publication (steps below).
 5. **Publisher Center → Publication settings → Verify in Search Console.**
 6. **Publisher Center → Review → Publish.**
@@ -95,8 +91,7 @@ domain is about to launch.
 1. **Publication settings → Primary website property → Verify in Search Console.**
    The button only appears after the URL is added.
 2. It succeeds only if the property is already verified in Search Console with
-   the same account. Verification depends on `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
-   (or the DNS TXT record); that env var is currently unset — see blocker 1.
+   the same account. The tag is in `app/layout.tsx`.
 3. Confirm the property reads **Verified** in Publication settings.
 
 Verification is per property. Moving to `i80things.com` means re-verifying and

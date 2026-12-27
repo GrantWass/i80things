@@ -1,9 +1,8 @@
 # Next steps
 
 Items that need an account, a purchase, or a decision. Code-only work is
-tracked in the repo and deployed through Vercel. Domain and email are
-deliberately deferred; they are first here because most other growth work
-depends on them.
+tracked in the repo and deployed through Vercel. The domain is live; email
+is next, because AdSense and Google News both need a working contact address.
 
 See [`SEO.md`](./SEO.md) for the technical search checklist.
 
@@ -14,31 +13,28 @@ agent. Work top to bottom.
 
 ### This week
 
-- [ ] Add the Search Console and Bing verification values to Vercel:
-  `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and
-  `NEXT_PUBLIC_BING_SITE_VERIFICATION`. Redeploy, then submit
-  `/sitemap.xml` and `/news-sitemap.xml` in both consoles.
+- [x] Search Console: `https://www.i80things.com/` is verified and both sitemaps are
+  submitted (2026-12-26). Manage it with `crosspost site` in `studio/posting`.
+- [ ] Bing: import the site from Search Console in Bing Webmaster Tools.
 - [ ] Create the Google Publisher Center publication and verify ownership.
 - [ ] Review the first scheduled GitHub Actions run. The cloud desk is enabled
   with `DAILY_ENABLED=true`; the Mac launchd job has been removed.
 - [ ] Review the Monday **Story review — weekly** issue and update any story
   whose facts changed. Run `npm run stories:audit -- --due` locally if needed.
-- [ ] Decide whether to keep `i80things.com` and set up mail forwarding for
-  `hello@`, `news@`, `tips@` and `grant@`.
+- [ ] Set up mail for `hello@`, `news@`, `tips@` and `grant@` at Squarespace. The site
+  shows `hello@i80things.com`, but the domain has no MX record yet, so mail bounces.
 - [ ] Add `ADMIN_PASSWORD`, `ADMIN_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO` and
   `GITHUB_BRANCH` to Vercel if you want `/admin` to work in production.
 
 ### When the domain is ready
 
-- [ ] Point the domain at Vercel, set the apex as primary and redirect `www`.
-- [ ] Set `NEXT_PUBLIC_SITE_URL=https://i80things.com` and redeploy.
-- [ ] Update Search Console, Bing, AdSense, Publisher Center and the Instagram
-  bio link.
-- [ ] **Update the Facebook Page:** About → website `https://i80things.com`,
+- [x] `www.i80things.com` is the site's address; `i80things.com` and
+  `i80things.vercel.app` redirect to it.
+- [ ] Use the new address in AdSense and Publisher Center when you apply.
+- [ ] **Update the Facebook Page:** About → website `https://www.i80things.com`,
   contact email `hello@i80things.com`.
-- [ ] **Update Instagram:** bio link → `https://i80things.com`, contact email →
+- [ ] **Update Instagram:** bio link → `https://www.i80things.com`, contact email →
   `hello@i80things.com` (Account type and tools → Contact info).
-- [ ] Keep `i80things.vercel.app` as a 301 redirect, not a second canonical.
 
 ### Facebook Page placeholders
 
@@ -46,7 +42,7 @@ Until the domain is live the Page carries temporary values. Replace both:
 
 | Field | Temporary now | Final |
 | --- | --- | --- |
-| Website | `https://i80things.vercel.app` | `https://i80things.com` |
+| Website | `https://i80things.vercel.app` | `https://www.i80things.com` |
 | Email | your personal contact address | `hello@i80things.com` |
 
 Step-by-step: [`META-SETUP.md`](./META-SETUP.md) §1 and its Progress block.
@@ -107,7 +103,7 @@ When ready:
    - full mailbox: Fastmail, Google Workspace, Microsoft 365.
    - At minimum: `hello@`, `news@`, `grant@`, `tips@`.
 4. Add SPF, DKIM and DMARC records.
-5. Update Vercel env `NEXT_PUBLIC_SITE_URL=https://i80things.com` and redeploy.
+5. Update Vercel env `NEXT_PUBLIC_SITE_URL=https://www.i80things.com` and redeploy.
 6. Update Google Search Console, Bing Webmaster Tools, AdSense and Instagram
    bio link to the new domain.
 7. Keep `i80things.vercel.app` as a redirect, not a second canonical.
