@@ -67,6 +67,7 @@ describe("photoCreator", () => {
       ["Photo: Carol M. Highsmith / Library of Congress via Openverse (CC0)", "Person", "Carol M. Highsmith"],
       ["Photo: U.S. Geological Survey / Flickr (Public Domain)", "Organization", "U.S. Geological Survey"],
       ["Photo: US Coast Guard Academy / Openverse (PDM)", "Organization", "US Coast Guard Academy"],
+      ["Photo: City of Greenville, NC / Flickr (PDM)", "Organization", "City of Greenville, NC"],
       ["National Museum of the U.S. Navy / Library of Congress (public domain)", "Organization", "National Museum of the U.S. Navy"],
     ];
     for (const [credit, type, name] of cases) {

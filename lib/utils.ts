@@ -214,7 +214,7 @@ export function pageJsonLd(path: string, name: string, description: string, pare
 }
 
 const ORG_CREDIT =
-  /^(NPS|USFWS|NDDOT|NDOT|US|U\.S\.)\b|\b(Museum|Archives?|Library|Collection|Catalog|Department|Survey|Service)\b/;
+  /^(NPS|USFWS|NDDOT|NDOT|US|U\.S\.|City of|County of|State of)\b|\b(Museum|Archives?|Library|Collection|Catalog|Department|Survey|Service)\b/;
 
 /**
  * schema.org `creator` for a photo, read from its credit line
