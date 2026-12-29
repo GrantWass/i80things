@@ -8,7 +8,7 @@ import {
   getRelatedPosts,
 } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
-import { absoluteUrl, clampDescription, formatDate, formatDateTime, postImagePath } from "@/lib/utils";
+import { absoluteUrl, clampDescription, formatDate, formatDateTime, photoCreator, postImagePath } from "@/lib/utils";
 import { authorInitials, getAuthor } from "@/data/authors";
 import { getPlace, placeName } from "@/data/places";
 import { getTopic, topicLabel } from "@/data/topics";
@@ -115,6 +115,7 @@ export default async function ArticlePage({
         width: 1600,
         height: 900,
         caption: item.caption ?? item.alt,
+        creator: photoCreator(item.credit),
         creditText: item.credit,
         copyrightNotice: item.license,
         license: item.licenseUrl,

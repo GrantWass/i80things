@@ -96,8 +96,10 @@ export default function DemographicsPage() {
         url: absoluteUrl("/demographics"),
         creator: {
           "@type": "Organization",
-          name: "I-80 Things",
+          name: site.name,
+          url: site.url,
         },
+        license: absoluteUrl("/terms"),
         isBasedOn: "https://www.census.gov/",
         temporalCoverage: "2010/2025",
         dateModified: meta.lastVerified,

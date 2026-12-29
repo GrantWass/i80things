@@ -112,6 +112,12 @@ export default function DistancesPage() {
         description:
           "Reference-mile distances between I-80 corridor hubs in Nebraska with estimated drive times at 65 and 70 mph. Estimates only.",
         url: absoluteUrl("/distances"),
+        creator: {
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+        },
+        license: absoluteUrl("/terms"),
         spatialCoverage: "Nebraska, USA",
         temporalCoverage: hubData.lastChecked,
       },

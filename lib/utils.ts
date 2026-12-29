@@ -212,3 +212,20 @@ export function pageJsonLd(path: string, name: string, description: string, pare
     ],
   };
 }
+
+const ORG_CREDIT =
+  /^(NPS|USFWS|NDDOT|NDOT|US|U\.S\.)\b|\b(Museum|Archives?|Library|Collection|Catalog|Department|Survey|Service)\b/;
+
+/**
+ * schema.org `creator` for a photo, read from its credit line
+ * ("Photo: Name / Source (License)"). Undefined when nobody is named.
+ */
+export function photoCreator(credit?: string) {
+  const name = credit
+    ?.replace(/^photo(?: by)?:?\s+/i, "")
+    .split(" / ")[0]
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
+  if (!name || /^unknown$/i.test(name)) return undefined;
+  return { "@type": ORG_CREDIT.test(name) ? "Organization" : "Person", name };
+}

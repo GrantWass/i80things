@@ -141,6 +141,12 @@ export default async function ConstructionPage() {
         description:
           "Snapshot of I-80 construction and closure events returned by the site's unofficial Nebraska 511 reader, grouped by approximate NDOT district mile ranges. Not an official NDOT dataset.",
         url: absoluteUrl("/construction"),
+        creator: {
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+        },
+        license: absoluteUrl("/terms"),
         isBasedOn: [
           "https://511.nebraska.gov/",
           "https://dot.nebraska.gov/about/divisions-districts/",

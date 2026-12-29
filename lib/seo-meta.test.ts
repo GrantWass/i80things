@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { clampDescription } from "./utils";
+import { clampDescription, photoCreator } from "./utils";
 import { exitSearchTitle, exitTown, exits, nearestTownFor } from "./exits";
 
 describe("clampDescription", () => {
@@ -57,5 +57,25 @@ describe("exitSearchTitle", () => {
     const town = exitTown(exit, nearestTownFor(exit.mile));
     const title = exitSearchTitle(exit, town);
     assert.match(title, /: nearest gas/);
+  });
+});
+
+describe("photoCreator", () => {
+  it("names the photographer or agency in a credit line", () => {
+    const cases: [string, string, string][] = [
+      ["Photo: Doug Kerr (Dougtone) / Wikimedia Commons (CC BY-SA 2.0)", "Person", "Doug Kerr"],
+      ["Photo: Carol M. Highsmith / Library of Congress via Openverse (CC0)", "Person", "Carol M. Highsmith"],
+      ["Photo: U.S. Geological Survey / Flickr (Public Domain)", "Organization", "U.S. Geological Survey"],
+      ["Photo: US Coast Guard Academy / Openverse (PDM)", "Organization", "US Coast Guard Academy"],
+      ["National Museum of the U.S. Navy / Library of Congress (public domain)", "Organization", "National Museum of the U.S. Navy"],
+    ];
+    for (const [credit, type, name] of cases) {
+      assert.deepEqual(photoCreator(credit), { "@type": type, name });
+    }
+  });
+
+  it("claims no creator when none is known", () => {
+    assert.equal(photoCreator(undefined), undefined);
+    assert.equal(photoCreator("Photo: Unknown / Openverse (CC0)"), undefined);
   });
 });
