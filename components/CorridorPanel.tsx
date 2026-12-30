@@ -91,10 +91,16 @@ export function CorridorPanel({ alerts }: { alerts: CorridorAlert[] }) {
         </div>
 
         <Link
-          href="/conditions"
+          href="/is-i-80-closed"
           className="mt-4 flex min-h-11 items-center justify-center bg-ink px-3 py-2 text-center text-[10px] font-bold tracking-[0.1em] text-paper uppercase transition hover:bg-highway"
         >
-          I-80 conditions &amp; closures
+          Is I-80 closed right now?
+        </Link>
+        <Link
+          href="/conditions"
+          className="mt-2 flex min-h-11 items-center justify-center border border-ink px-3 py-2 text-center text-[10px] font-bold tracking-[0.1em] text-ink uppercase transition hover:bg-ink hover:text-paper"
+        >
+          I-80 road conditions
         </Link>
         <Link
           href="/sources"

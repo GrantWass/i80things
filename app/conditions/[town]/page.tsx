@@ -46,7 +46,7 @@ export default async function TownConditionsPage({ params }: Props) {
 
   return (
     <DataPage
-      before={<AutoRefresh />}
+      before={<AutoRefresh checkedAt={roads.fetchedAt} />}
       jsonLd={pageJsonLd(`/conditions/${place.slug}`, title, description, ["Conditions", "/conditions"])}
       kicker={`Miles ${from} to ${to}`}
       title={`I-80 road conditions near ${place.name}`}

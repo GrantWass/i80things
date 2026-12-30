@@ -182,7 +182,7 @@ export default async function ConstructionPage() {
   return (
     <DataPage
       jsonLd={jsonLd}
-      before={<AutoRefresh />}
+      before={<AutoRefresh checkedAt={roads.fetchedAt} />}
       kicker="Work zones &amp; closures"
       title="I-80 construction tracker"
       introWidth="3xl"

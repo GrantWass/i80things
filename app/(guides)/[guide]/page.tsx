@@ -1,24 +1,44 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { NearbyStops } from "@/components/NearbyStops";
 import { Prose, proseLink } from "@/components/Prose";
 import { DataPage, RowSection } from "@/components/data-page";
+import { places as hubs } from "@/data/places";
 import {
   exits,
-  exitTown,
   hasFuel,
   milesBetween,
   milesLabel,
-  nearestTownFor,
   servicesAsOf,
-  servicesFor,
   type ExitRecord,
   type ServiceKey,
 } from "@/lib/exits";
+import { mapLabel, mapUrl } from "@/lib/nearby";
+import {
+  mapQueryFor,
+  placeLabel,
+  placesAt,
+  routePoints,
+  serviceStops,
+  totalAt,
+  townOf,
+} from "@/lib/nearby-data";
 import { formatDate, pageJsonLd, pageMeta } from "@/lib/utils";
 
 export const dynamicParams = false;
 
-type Guide = { keys: ServiceKey[]; heading: string; title: string; what: string; intro: string };
+type Guide = {
+  keys: ServiceKey[];
+  heading: string;
+  title: string;
+  description?: string;
+  what: string;
+  intro: string;
+  /** Heading of the "near me" box. */
+  finder: string;
+  /** What to search for on Google Maps. */
+  search: string;
+};
 
 const guides: Record<string, Guide> = {
   "truck-stops": {
@@ -27,13 +47,19 @@ const guides: Record<string, Guide> = {
     title: "I-80 Nebraska truck stops by exit",
     what: "truck stops",
     intro: "Love's, Pilot, Flying J, TA, Petro, Sapp Bros. and other travel centers near I-80, west to east, with the exit for each.",
+    finder: "Find the next truck stop",
+    search: "truck stops",
   },
   gas: {
     keys: ["truckStops", "fuel"],
     heading: "Gas stations on I-80 in Nebraska",
-    title: "I-80 Nebraska gas stations by exit",
+    title: "I-80 gas stations near you, by Nebraska exit",
+    description:
+      "Find the next I-80 exit with gas in Nebraska from your location, mile marker or town: station names, distance off the interstate and the longest gaps.",
     what: "gas stations",
-    intro: "Where to fill up between Omaha and the Wyoming line, and the longest stretches between exits with gas.",
+    intro: "The next exits with gas each way, from where you are, and the long stretches to fill up before.",
+    finder: "Find the next gas",
+    search: "gas stations",
   },
   hotels: {
     keys: ["lodging"],
@@ -41,6 +67,8 @@ const guides: Record<string, Guide> = {
     title: "Hotels along I-80 in Nebraska by exit",
     what: "hotels and motels",
     intro: "Hotels and motels close to an I-80 exit, west to east, for planning an overnight stop or finding a room when the road closes.",
+    finder: "Find the next hotels",
+    search: "hotels",
   },
   restaurants: {
     keys: ["food"],
@@ -48,6 +76,8 @@ const guides: Record<string, Guide> = {
     title: "Restaurants along I-80 in Nebraska by exit",
     what: "places to eat",
     intro: "Restaurants, cafes and fast food near each I-80 exit, west to east, so you can pick a meal stop before you reach it.",
+    finder: "Find the next place to eat",
+    search: "restaurants",
   },
 };
 
@@ -55,12 +85,8 @@ type Props = { params: Promise<{ guide: string }> };
 
 export const generateStaticParams = () => Object.keys(guides).map((guide) => ({ guide }));
 
-const placesAt = (row: ExitRecord, keys: ServiceKey[]) =>
-  keys.flatMap((key) => servicesFor(row.exit)[key].places).sort((a, b) => a.miles - b.miles);
-const totalAt = (row: ExitRecord, keys: ServiceKey[]) =>
-  keys.reduce((sum, key) => sum + servicesFor(row.exit)[key].total, 0);
-
-const describe = ({ keys, what }: Guide) => {
+const describe = ({ keys, what, description }: Guide) => {
+  if (description) return description;
   const at = exits.filter((row) => totalAt(row, keys)).length;
   return `${what[0].toUpperCase()}${what.slice(1)} near ${at} I-80 exits in Nebraska, from the Wyoming line to Omaha, with names and distance from the interchange.`;
 };
@@ -71,12 +97,18 @@ export async function generateMetadata({ params }: Props) {
   return page ? pageMeta(`/${guide}`, page.title, describe(page)) : {};
 }
 
+/** Miles without gas worth a warning in the list. */
+const LONG_GAP = 20;
+
 const withGas = exits.filter(hasFuel);
-const gaps = withGas
+const allGaps = withGas
   .slice(1)
-  .map((to, index) => ({ from: withGas[index], to, miles: milesBetween(withGas[index], to) }))
-  .sort((a, b) => b.miles - a.miles)
-  .slice(0, 5);
+  .map((to, index) => ({ from: withGas[index], to, miles: milesBetween(withGas[index], to) }));
+const gaps = allGaps.toSorted((a, b) => b.miles - a.miles).slice(0, 5);
+const gapEastOf = new Map(allGaps.filter(({ miles }) => miles >= LONG_GAP).map((gap) => [gap.from.exit, gap]));
+
+const chip =
+  "min-h-11 items-center border border-line bg-paper px-3 text-[13px] font-semibold text-ink-soft hover:border-ink";
 
 export default async function GuidePage({ params }: Props) {
   const { guide } = await params;
@@ -88,7 +120,7 @@ export default async function GuidePage({ params }: Props) {
     const more = totalAt(row, page.keys) - places.length;
     return (
       <>
-        {places.map((place) => `${place.name} (${place.miles} mi)`).join(", ")}
+        {places.map(placeLabel).join(", ")}
         {more > 0 ? ` and ${more} more` : ""}
       </>
     );
@@ -98,7 +130,28 @@ export default async function GuidePage({ params }: Props) {
       Exit {row.exit}
     </Link>
   );
-  const town = (row: ExitRecord) => exitTown(row, nearestTownFor(row.mile));
+  const mapLink = (row: ExitRecord) => (
+    <a
+      href={mapUrl(mapQueryFor(row, page.search))}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex min-h-11 items-center text-[13px] sm:min-h-0 ${proseLink}`}
+    >
+      {mapLabel(mapQueryFor(row, page.search))}
+    </a>
+  );
+  const gapNote = (row: ExitRecord) => {
+    const gap = guide === "gas" ? gapEastOf.get(row.exit) : undefined;
+    return gap ? (
+      <p className="mt-2 border-l-4 border-amber-dark bg-cream px-3 py-2 text-sm font-semibold text-ink">
+        Next gas east is {Math.round(gap.miles)} miles on, at Exit {gap.to.exit}.
+      </p>
+    ) : null;
+  };
+  const towns = hubs.flatMap((hub) => {
+    const row = rows.find((candidate) => townOf(candidate) === `${hub.name}, NE`);
+    return row ? [{ name: hub.name, exit: row.exit }] : [];
+  });
 
   return (
     <DataPage
@@ -108,41 +161,104 @@ export default async function GuidePage({ params }: Props) {
       intro={page.intro}
       current={`/${guide}`}
     >
+      <NearbyStops
+        guide={guide}
+        title={page.finder}
+        noun={`exits with ${page.what}`}
+        stops={serviceStops(page.keys, page.search)}
+        points={routePoints}
+        longGap={guide === "gas" ? LONG_GAP : undefined}
+        note={`Miles follow I-80's markers and are approximate. Distances in brackets are from the exit. Places were last checked ${formatDate(`${servicesAsOf}T12:00:00-06:00`)}, so call ahead if you are counting on one.`}
+      />
       {guide === "gas" ? (
         <Prose title="Longest stretches without gas we could confirm">
           <p>Between exits with an open station. Some stations are a mile or two off the interstate, and a small town may have a pump we missed.</p>
           <ul className="space-y-1">
             {gaps.map(({ from, to, miles }) => (
               <li key={from.exit}>
-                <strong className="text-ink">{milesLabel(miles)}</strong>: {exitLink(from)} ({town(from)}) to{" "}
-                {exitLink(to)} ({town(to)})
+                <strong className="text-ink">{milesLabel(miles)}</strong>: {exitLink(from)} ({townOf(from)}) to{" "}
+                {exitLink(to)} ({townOf(to)})
               </li>
             ))}
           </ul>
         </Prose>
       ) : null}
+      {towns.length > 1 ? (
+        <nav aria-label="Jump to a town" className="mt-10">
+          <p className="kicker text-slate">Jump to a town</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {towns.map(({ name, exit }) => (
+              <span key={name}>
+                <a href={`#exit-${exit}-m`} className={`inline-flex sm:hidden ${chip}`}>
+                  {name}
+                </a>
+                <a href={`#exit-${exit}`} className={`hidden sm:inline-flex ${chip}`}>
+                  {name}
+                </a>
+              </span>
+            ))}
+          </div>
+        </nav>
+      ) : null}
       <RowSection<ExitRecord>
+        className="mt-8"
         title={`${page.what[0].toUpperCase()}${page.what.slice(1)} by exit`}
         note="West to east"
         rows={rows}
         rowKey={(row) => String(row.exit)}
+        rowId={(row) => `exit-${row.exit}`}
         columns={[{ label: "Exit" }, { label: "Town" }, { label: "Nearby" }]}
         renderMobile={(row) => (
           <>
             <p className="font-serif text-lg font-semibold">
-              {exitLink(row)} · {town(row)}
+              {exitLink(row)} · {townOf(row)}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">{names(row)}</p>
+            {mapLink(row)}
+            {gapNote(row)}
           </>
         )}
         renderCells={(row) => (
           <>
             <td className="px-3 py-2 whitespace-nowrap">{exitLink(row)}</td>
-            <td className="px-3 py-2 whitespace-nowrap">{town(row)}</td>
-            <td className="px-3 py-2 leading-relaxed text-ink-soft">{names(row)}</td>
+            <td className="px-3 py-2 whitespace-nowrap">{townOf(row)}</td>
+            <td className="px-3 py-2 leading-relaxed text-ink-soft">
+              {names(row)}
+              <div>{mapLink(row)}</div>
+              {gapNote(row)}
+            </td>
           </>
         )}
       />
+      {guide === "gas" ? (
+        <Prose title="Prices, hours and diesel">
+          <p>
+            We don&apos;t have prices, or which stations sell diesel. &ldquo;Open 24 hours&rdquo; appears only where
+            OpenStreetMap says so; without it, we don&apos;t know the hours. Google Maps often has both. For
+            diesel, start with the{" "}
+            <Link href="/truck-stops" className={proseLink}>
+              truck stops by exit
+            </Link>
+            .
+          </p>
+        </Prose>
+      ) : null}
+      {guide === "hotels" ? (
+        <Prose title="Stopping because of the weather?">
+          <p>
+            Get a room early: they can fill up in the towns next to a closure. We don&apos;t have prices or
+            vacancies, so call the hotel. Check{" "}
+            <Link href="/is-i-80-closed" className={proseLink}>
+              whether I-80 is closed
+            </Link>{" "}
+            first, and if you only need a break, see{" "}
+            <Link href="/rest-areas" className={proseLink}>
+              rest areas
+            </Link>
+            .
+          </p>
+        </Prose>
+      ) : null}
       {guide === "truck-stops" ? (
         <Prose title="Need a place to park?">
           <p>

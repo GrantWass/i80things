@@ -65,8 +65,13 @@ Priorities:
   `brew install duckdb`), then `npm run exits:check`.
 - **Search pages**: `/is-i-80-closed`, `/conditions/[town]`, `/cameras`, `/gas`,
   `/truck-stops`, `/hotels`, `/restaurants`, `/things-to-do` and
-  `/driving-across-nebraska` each answer something people type into Google. The
-  first two read 511 at request time, never from the page cache. `npm run cameras`
+  `/driving-across-nebraska` each answer something people type into Google. `/is-i-80-closed`
+  owns "is it closed"; `/conditions` owns crashes, work zones and weather, and links
+  to it for closures. Both are cached for five minutes; if a visitor is handed an
+  older copy, `components/AutoRefresh.tsx` says so and fetches a new one.
+  `/gas`, `/truck-stops`, `/hotels`, `/restaurants` and `/rest-areas` share the "Use my
+  location" box (`components/NearbyStops.tsx`, `lib/nearby.ts`); the location stays in
+  the browser, so keep it out of analytics and don't prefetch its links. `npm run cameras`
   refreshes the camera list; check `/things-to-do` for closed stops each season.
 - **More local reporting per hub**: one story per town is a start; three to five
   original local stories per hub is a real footprint. Do not pad with generic

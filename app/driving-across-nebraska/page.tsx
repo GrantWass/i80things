@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Prose, proseLink } from "@/components/Prose";
-import { DataPage, DataSummary } from "@/components/data-page";
+import { DataPage, DataSummary, RowSection } from "@/components/data-page";
+import hubData from "@/data/hub-distances.json";
 import { pageJsonLd, pageMeta } from "@/lib/utils";
 
 const path = "/driving-across-nebraska";
@@ -14,13 +15,23 @@ export const metadata = {
   title: { absolute: title },
 };
 
+const LENGTH = 455;
+const hours = (miles: number) => {
+  const quarters = Math.round((miles / 70) * 4);
+  if (!quarters) return "a few minutes";
+  const [whole, part] = [Math.floor(quarters / 4), ["", "¼", "½", "¾"][quarters % 4]];
+  return `${whole || ""}${part} ${quarters > 4 ? "hours" : "hour"}`;
+};
+
+type Hub = (typeof hubData.hubs)[number];
+
 export default function DrivingAcrossPage() {
   return (
     <DataPage
       jsonLd={pageJsonLd(path, "Driving across Nebraska on I-80", description)}
       kicker="Trip planner"
       title="Driving across Nebraska on I-80"
-      intro="How far it is, how long it takes, and what to know before you start, from the Wyoming line to the Missouri River."
+      intro="Nebraska is about 455 miles across on I-80, from the Wyoming line to the Missouri River. That is about 6.5 hours at 70 mph without stops, or 8 with gas and a meal."
       current={path}
     >
       <DataSummary
@@ -30,6 +41,34 @@ export default function DrivingAcrossPage() {
           { value: "79", label: "exits" },
           { value: "2", label: "time zones" },
         ]}
+      />
+      <RowSection<Hub>
+        title="How far is each town?"
+        note="West to east"
+        rows={hubData.hubs}
+        rowKey={(hub) => hub.slug}
+        minWidth=""
+        columns={[{ label: "Town" }, { label: "From Wyoming" }, { label: "To Iowa" }]}
+        renderCells={(hub) => (
+          <>
+            <td className="px-3 py-2">
+              <Link href={`/exits/${hub.mainExit}`} className={proseLink}>
+                {hub.name}
+              </Link>
+            </td>
+            {[hub.referenceMile, LENGTH - hub.referenceMile].map((miles, index) => (
+              <td key={index} className="px-3 py-2 tabular-nums">
+                {miles} mi <span className="block text-[12px] text-slate sm:inline">{hours(miles)}</span>
+              </td>
+            ))}
+          </>
+        )}
+        footer={
+          <p className="text-[12px] leading-relaxed text-slate">
+            Estimates at a steady 70 mph, counted from each town&apos;s main exit. They leave out stops, traffic, weather
+            and the time zone change.
+          </p>
+        }
       />
       <Prose title="How long does it take to drive across Nebraska?">
         <p>
@@ -45,9 +84,9 @@ export default function DrivingAcrossPage() {
           .
         </p>
       </Prose>
-      <Prose title="How many miles is I-80 in Nebraska?">
+      <Prose title="How many miles is it across Nebraska?">
         <p>
-          About 455. Mile markers start at the Wyoming line and count up going east, and exit numbers
+          About 455 on I-80. Mile markers start at the Wyoming line and count up going east, and exit numbers
           match them, so the distance between two exits is one number minus the other. The halfway
           point is near mile 227, between{" "}
           <Link href="/exits/222" className={proseLink}>
@@ -97,7 +136,8 @@ export default function DrivingAcrossPage() {
           <Link href="/gas" className={proseLink}>
             gas stations by exit
           </Link>{" "}
-          for the longest gaps, and fill up in Ogallala or Sidney if you are heading for Wyoming.
+          for the longest gaps and the next gas from where you are. Fill up in Ogallala or Sidney if you are heading for
+          Wyoming.
         </p>
       </Prose>
       <Prose title="Can I sleep at a rest area?">

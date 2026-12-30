@@ -32,7 +32,8 @@ function MapCanvas({
       aria-label={`Schematic map of ${label} from Kimball to Omaha`}
       className="h-auto w-full"
     >
-      <title>{label} from Kimball to Omaha</title>
+      {/* One string each: React cannot hydrate a <title> with several children. */}
+      <title>{`${label} from Kimball to Omaha`}</title>
       <desc>
         Schematic Nebraska map with I-80 and a dot for each public stop.
         Positions are based on mile markers and are approximate.
@@ -103,9 +104,7 @@ function MapCanvas({
               }
               strokeWidth={2}
             >
-              <title>
-                {area.name} — mile {mile}
-              </title>
+              <title>{`${area.name} — mile ${mile}`}</title>
             </circle>
           </g>
         );

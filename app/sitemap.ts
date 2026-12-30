@@ -8,6 +8,11 @@ import { camerasAsOf, stretches } from "@/lib/stretches";
 import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
+/** When the "Use my location" box and the driving-distance table went in. */
+const TRAVEL_PAGES_EDITED = "2026-12-30";
+const travelPagesLastModified =
+  exitPagesLastModified > TRAVEL_PAGES_EDITED ? exitPagesLastModified : TRAVEL_PAGES_EDITED;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latest = posts[0]?.date ?? new Date().toISOString();
@@ -24,14 +29,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${site.url}/cameras`, lastModified: camerasAsOf, changeFrequency: "monthly", priority: 0.8 },
-    ...["driving-across-nebraska", "things-to-do", "gas", "truck-stops", "hotels", "restaurants"].map((page) => ({
+    { url: `${site.url}/things-to-do`, lastModified: exitPagesLastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...["driving-across-nebraska", "gas", "truck-stops", "hotels", "restaurants"].map((page) => ({
       url: `${site.url}/${page}`,
-      lastModified: exitPagesLastModified,
+      lastModified: travelPagesLastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     { url: `${site.url}/exits`, lastModified: exitPagesLastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${site.url}/rest-areas`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}/rest-areas`, lastModified: travelPagesLastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/truck-parking`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/construction`, lastModified: "2026-11-06", changeFrequency: "hourly", priority: 0.8 },
     { url: `${site.url}/demographics`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },

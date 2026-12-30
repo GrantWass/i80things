@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           <h1 className="mt-2 font-serif text-4xl leading-[1.05] font-semibold tracking-tight md:text-5xl">
             Privacy & cookies
           </h1>
-          <p className="mt-3 text-sm text-slate">Effective November 5, 2026</p>
+          <p className="mt-3 text-sm text-slate">Effective December 30, 2026</p>
         </div>
       </header>
 
@@ -45,6 +45,14 @@ export default function PrivacyPage() {
             URL, timestamp and approximate region — to deliver the site and
             protect it from abuse. We do not build individual profiles from these
             logs.
+          </p>
+          <p>
+            <strong>Location.</strong> Pages such as <Link href="/gas">gas</Link>{" "}
+            have a &ldquo;Use my location&rdquo; button. Your browser asks for
+            permission first. The position is used on your device to work out
+            the exits near you; it is not sent to us or saved. We count that the
+            button was used, not where. If you then open a page or a Google Maps
+            link for an exit, that request names the exit, like any other link.
           </p>
           <p>
             <strong>Cookies and local storage.</strong> We store a small

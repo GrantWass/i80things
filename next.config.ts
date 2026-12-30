@@ -36,7 +36,8 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            // Location is for "Use my location" on our own pages; embedded frames (ads) still get none.
+            value: "camera=(), microphone=(), geolocation=(self)",
           },
         ],
       },

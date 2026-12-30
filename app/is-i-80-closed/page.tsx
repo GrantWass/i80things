@@ -16,7 +16,7 @@ const title = "Is I-80 closed in Nebraska right now?";
 const description =
   "Live answer from Nebraska 511: whether I-80 is closed today, where, and in which direction, from Omaha to the Wyoming line, plus weather alerts and cameras.";
 
-export const metadata = pageMeta(path, title, description);
+export const metadata = pageMeta(path, "Is I-80 closed right now? Nebraska closures", description);
 
 export default async function ClosedPage() {
   const [roads, alerts] = await Promise.all([getLiveRoads(), getLiveAlerts()]);
@@ -32,16 +32,53 @@ export default async function ClosedPage() {
     );
   };
 
+  const whatToDo = (
+    <Prose title="What to do if I-80 is closed">
+      <p>
+        Stop early, while there are still rooms and parking. See{" "}
+        <Link href="/hotels" className={proseLink}>
+          hotels by exit
+        </Link>
+        ,{" "}
+        <Link href="/truck-stops" className={proseLink}>
+          truck stops
+        </Link>
+        ,{" "}
+        <Link href="/truck-parking" className={proseLink}>
+          truck parking
+        </Link>{" "}
+        and{" "}
+        <Link href="/cameras" className={proseLink}>
+          live cameras
+        </Link>
+        . Do not drive around a barricade: nearby highways are often closed for the same reason.
+      </p>
+    </Prose>
+  );
+
   return (
     <DataPage
-      before={<AutoRefresh />}
+      before={<AutoRefresh checkedAt={roads.fetchedAt} />}
       jsonLd={pageJsonLd(path, title, description)}
       kicker="Live from Nebraska 511"
       title={title}
-      intro="Closures of Interstate 80 from Omaha to the Wyoming line, read from the state's own road map when you open this page."
+      intro="Closures of Interstate 80 from Omaha to the Wyoming line, read from the state's own road map every few minutes."
       current={path}
     >
       <RoadStatus status={status} where="in Nebraska" checkedAt={roads.fetchedAt} />
+      <p className="mt-4 text-base leading-relaxed text-ink-soft">
+        For crashes, work zones and the map, see{" "}
+        <Link href="/conditions" className={proseLink}>
+          I-80 road conditions
+        </Link>
+        . To look at the road itself, open the{" "}
+        <Link href="/cameras" className={proseLink}>
+          live cameras
+        </Link>
+        .
+      </p>
+
+      {status.state === "open" ? null : whatToDo}
 
       <RowSection<Stretch>
         title="Closures by town"
@@ -102,6 +139,8 @@ export default async function ClosedPage() {
         </p>
       </Prose>
 
+      {status.state === "open" ? whatToDo : null}
+
       <Prose title="What about Wyoming, Iowa and Colorado?">
         <p>
           This page covers Nebraska only. Check{" "}
@@ -118,28 +157,6 @@ export default async function ClosedPage() {
           </a>{" "}
           if you are crossing a state line. A closure in Wyoming can stop westbound traffic in
           western Nebraska too.
-        </p>
-      </Prose>
-
-      <Prose title="What to do if I-80 is closed">
-        <p>
-          Stop early, while there are still rooms and parking. See{" "}
-          <Link href="/hotels" className={proseLink}>
-            hotels by exit
-          </Link>
-          ,{" "}
-          <Link href="/truck-stops" className={proseLink}>
-            truck stops
-          </Link>
-          ,{" "}
-          <Link href="/truck-parking" className={proseLink}>
-            truck parking
-          </Link>{" "}
-          and{" "}
-          <Link href="/cameras" className={proseLink}>
-            live cameras
-          </Link>
-          . Do not drive around a barricade: nearby highways are often closed for the same reason.
         </p>
       </Prose>
     </DataPage>

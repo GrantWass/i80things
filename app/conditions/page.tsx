@@ -4,10 +4,11 @@ import Link from "next/link";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { CorridorMap } from "@/components/CorridorMap";
 import { JsonLd } from "@/components/JsonLd";
+import { KeepI80 } from "@/components/KeepI80";
 import { AlertList, RoadEvents } from "@/components/RoadEvents";
 import { TrackedLink } from "@/components/TrackedLink";
 import { getLiveAlerts } from "@/lib/nws";
-import { getLiveRoads } from "@/lib/road-conditions";
+import { getLiveRoads, roadStatus } from "@/lib/road-conditions";
 import { stretches } from "@/lib/stretches";
 import { site } from "@/lib/site";
 import { formatDateTime } from "@/lib/utils";
@@ -15,18 +16,18 @@ import { formatDateTime } from "@/lib/utils";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "I-80 road conditions & closures in Nebraska",
+  title: "I-80 road conditions & closures in Nebraska right now",
   description:
-    "Current I-80 closures, construction, crashes and weather alerts in Nebraska, Omaha to Kimball. Checked every five minutes against Nebraska 511.",
+    "Crashes, work zones, closures and weather alerts on I-80 in Nebraska, on one map, from Omaha to the Wyoming line. From Nebraska 511 and the weather service.",
   alternates: { canonical: "/conditions" },
   openGraph: {
     url: `${site.url}/conditions`,
-    title: "I-80 road conditions & closures in Nebraska",
+    title: "I-80 road conditions & closures in Nebraska right now",
     description:
       "A corridor-wide check of Nebraska 511 events and National Weather Service alerts, Omaha to Kimball.",
     images: [
       {
-        url: "/api/og?title=I-80%20road%20conditions%20%26%20closures&kicker=I-80%20NEBRASKA",
+        url: "/api/og?title=I-80%20road%20conditions&kicker=I-80%20NEBRASKA",
         width: 1200,
         height: 675,
       },
@@ -41,17 +42,18 @@ export default async function ConditionsPage() {
   ]);
 
   const checked = roads.fetchedAt
-    ? formatDateTime(roads.fetchedAt)
-    : "Unavailable right now";
+    ? `Checked ${formatDateTime(roads.fetchedAt)} · refreshes every 5 minutes while open`
+    : "Nebraska 511 could not be reached";
+  const { state, closures, ramps } = roadStatus(roads);
 
   return (
     <main>
-      <AutoRefresh />
+      <AutoRefresh checkedAt={roads.fetchedAt} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "I-80 road conditions & closures in Nebraska",
+          name: "I-80 road conditions in Nebraska",
           url: `${site.url}/conditions`,
           description:
             "Current I-80 closures, construction, crashes and weather alerts in Nebraska, from Omaha to Kimball.",
@@ -72,12 +74,11 @@ export default async function ConditionsPage() {
         <div className="container-page py-10 md:py-14">
           <p className="kicker text-amber-dark">Corridor status</p>
           <h1 className="mt-2 max-w-4xl font-serif text-4xl leading-[1.04] font-semibold tracking-tight md:text-6xl">
-            I-80 road conditions &amp; closures
+            <KeepI80 text="I-80 road conditions in Nebraska" />
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate">
-            A single check of Nebraska 511 events and National Weather Service
-            alerts for the I-80 corridor, from Omaha to Kimball. Use this as a
-            starting point, then confirm with the official map before you drive.
+            Crashes, work zones and weather alerts on I-80. Confirm with the
+            official map before you drive.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <TrackedLink
@@ -90,7 +91,7 @@ export default async function ConditionsPage() {
               Open Nebraska 511
             </TrackedLink>
             <span className="text-[11px] text-slate">
-              Checked {checked} · refreshes every 5 minutes while open
+              {checked}
             </span>
           </div>
         </div>
@@ -99,15 +100,32 @@ export default async function ConditionsPage() {
       <div className="container-page py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0">
-            <p className="mb-4 text-sm">
-              <Link href="/is-i-80-closed" className="font-semibold text-highway underline decoration-amber underline-offset-2 hover:text-amber-dark">
-                Is I-80 closed right now? See the short answer
+            <p
+              className={`mb-6 border-l-8 bg-paper py-1 pl-4 text-base leading-relaxed text-ink ${
+                state === "closed" ? "border-alert" : state === "open" ? "border-highway" : "border-amber-dark"
+              }`}
+            >
+              <strong>
+                {state === "closed"
+                  ? `511 lists ${closures.length === 1 ? "a closure" : `${closures.length} closures`} of I-80 in Nebraska.`
+                  : state === "open"
+                    ? "No closure of I-80 is listed in Nebraska."
+                    : "We can't reach Nebraska 511 right now, so we don't know if I-80 is closed."}
+              </strong>{" "}
+              {state === "open" && ramps.length
+                ? `${ramps.length === 1 ? "One ramp is" : `${ramps.length} ramps are`} listed as closed, not the interstate itself. `
+                : null}
+              <Link
+                href="/is-i-80-closed"
+                className="inline-flex min-h-11 items-center font-semibold text-highway underline decoration-amber underline-offset-2 hover:text-amber-dark"
+              >
+                See I-80 closures by town
               </Link>
             </p>
             <DataSummary
               items={[
                 {
-                  value: roads.events.length,
+                  value: roads.error ? "?" : roads.events.length,
                   label: "I-80 events",
                   detail: "closures, work zones and incidents",
                 },
@@ -117,7 +135,7 @@ export default async function ConditionsPage() {
                   detail: "corridor counties",
                 },
                 {
-                  value: roads.totalStatewideEvents,
+                  value: roads.error ? "?" : roads.totalStatewideEvents,
                   label: "statewide 511 events",
                   detail: "includes events off I-80",
                 },
@@ -307,7 +325,8 @@ export default async function ConditionsPage() {
               <h2 className="kicker text-slate">How this page works</h2>
               <p className="mt-2 text-[11px] leading-relaxed text-slate">
                 Events are read from Nebraska 511&apos;s public map and the NWS
-                alerts API when you open the page, at most a minute old. The page is a
+                alerts API about every five minutes. The time of the last check is at
+                the top. The page is a
                 monitoring aid, not an official road report.
               </p>
               <Link

@@ -266,7 +266,14 @@ export function nearestFuel(row: ExitRecord): { exit: ExitRecord; direction: "we
 }
 
 /** Exits inside a hub's mile range that really serve a smaller town. */
-const signTowns: Record<number, string> = { 305: "Alda", 373: "Goehner", 382: "Milford" };
+const signTowns: Record<number, string> = {
+  29: "Dix",
+  190: "Maxwell",
+  305: "Alda",
+  373: "Goehner",
+  382: "Milford",
+  388: "Pleasant Dale",
+};
 
 /**
  * Search-result title for an exit page, kept within the snippet limit. It

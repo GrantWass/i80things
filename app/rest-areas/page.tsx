@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataPage, DataSummary, Explainer, RowSection } from "@/components/data-page";
+import { NearbyStops } from "@/components/NearbyStops";
 import { RestAreaMap } from "@/components/RestAreaMap";
 import { places } from "@/data/places";
 import { inventoryTotals } from "@/lib/inventory";
+import { restAreaStops, routePoints } from "@/lib/nearby-data";
 import { site } from "@/lib/site";
 import { absoluteUrl, ogImage } from "@/lib/utils";
 import restAreaData from "@/data/rest-areas.json";
 
 export const metadata: Metadata = {
-  title: "I-80 Nebraska rest areas & services",
+  title: "I-80 rest areas in Nebraska by mile marker",
   description:
     "Every rest area on Nebraska's I-80, with mileposts, directions, truck and car parking counts, and amenities — plus truck-only lots and 511 closure checks.",
   alternates: { canonical: "/rest-areas" },
   openGraph: {
     images: [ogImage("I-80 rest areas in Nebraska")],
-    title: "I-80 Nebraska rest areas & services",
+    title: "I-80 rest areas in Nebraska by mile marker",
     description:
       "Every rest area on Nebraska's I-80, with mileposts, truck and car parking counts, and amenities. Check 511 for current closures.",
     url: absoluteUrl("/rest-areas"),
@@ -157,18 +159,29 @@ export default function RestAreasPage() {
       }
       intro={
         <>
-          Every rest area and truck-parking-only lot on Nebraska&apos;s I-80,
-          transcribed from the NDOT rest area guide. Counts below are the
-          guide&apos;s figures — not a live count of open spaces — so check{" "}
+          The next rest stop each way from where you are, then every rest area
+          and trucks-only lot from the state&apos;s guide. This is not a live
+          list, so check{" "}
           <a href="https://511.nebraska.gov/" className="font-semibold text-highway underline decoration-amber underline-offset-2">
             Nebraska 511
           </a>{" "}
-          for current closures before you count on a stop.
+          for closures before you count on a stop.
         </>
       }
       current="/rest-areas"
     >
-      <RestAreaMap areas={areas} />
+      <NearbyStops
+        guide="rest-areas"
+        title="Find the next rest area"
+        noun="rest areas"
+        stops={restAreaStops()}
+        points={routePoints}
+        note="Miles follow I-80's markers and are approximate. The list comes from the state's October 2015 guide, so check Nebraska 511 or call 511 to be sure a rest area is open."
+      />
+
+      <div className="mt-8">
+        <RestAreaMap areas={areas} />
+      </div>
 
       <DataSummary
         className="mt-4"
