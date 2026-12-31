@@ -13,6 +13,13 @@ const TRAVEL_PAGES_EDITED = "2026-12-30";
 const travelPagesLastModified =
   exitPagesLastModified > TRAVEL_PAGES_EDITED ? exitPagesLastModified : TRAVEL_PAGES_EDITED;
 
+/**
+ * Every page's address changed when the site moved to www.i80things.com. A page dated earlier than
+ * that would tell Google nothing is new, and it would keep listing the old address.
+ */
+const MOVED_TO_DOMAIN = "2026-12-26";
+const sinceMove = (date: string) => (date > MOVED_TO_DOMAIN ? date : MOVED_TO_DOMAIN);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latest = posts[0]?.date ?? new Date().toISOString();
@@ -39,9 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/exits`, lastModified: exitPagesLastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/rest-areas`, lastModified: travelPagesLastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/truck-parking`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/construction`, lastModified: "2026-11-06", changeFrequency: "hourly", priority: 0.8 },
+    { url: `${site.url}/construction`, lastModified: TRAVEL_PAGES_EDITED, changeFrequency: "hourly", priority: 0.8 },
     { url: `${site.url}/demographics`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/distances`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}/distances`, lastModified: TRAVEL_PAGES_EDITED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/sources`, lastModified: "2026-11-05", changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.url}/cities`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.url}/topics`, lastModified: latest, changeFrequency: "weekly", priority: 0.7 },
@@ -55,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/terms`, lastModified: "2026-11-05", changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     ...staticPages,
     ...exits.map((row) => ({
       url: `${site.url}/exits/${row.exit}`,
@@ -91,4 +98,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     })),
   ];
+
+  return pages.map((page) => ({ ...page, lastModified: sinceMove(String(page.lastModified)) }));
 }

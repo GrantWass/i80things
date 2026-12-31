@@ -54,6 +54,13 @@ export default async function TownConditionsPage({ params }: Props) {
       current="/conditions"
     >
       <RoadStatus status={status} where={`near ${place.name}`} checkedAt={roads.fetchedAt} />
+      <p className="mt-4 text-base leading-relaxed text-ink-soft">
+        Going further? See{" "}
+        <Link href="/conditions" className={proseLink}>
+          I-80 road conditions across Nebraska
+        </Link>
+        .
+      </p>
 
       <section className="mt-10">
         <h2 className="border-b border-ink pb-2 font-serif text-2xl font-semibold">Weather alerts</h2>
