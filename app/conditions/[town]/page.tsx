@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AutoRefresh } from "@/components/AutoRefresh";
+import { PastClosures } from "@/components/PastClosures";
 import { Prose, proseLink } from "@/components/Prose";
 import { AlertList, RoadEvents } from "@/components/RoadEvents";
 import { RoadStatus } from "@/components/RoadStatus";
@@ -120,6 +121,8 @@ export default async function TownConditionsPage({ params }: Props) {
         </ul>
         <p className="mt-2 text-[11px] text-slate">Each link opens that camera on Nebraska 511.</p>
       </section>
+
+      <PastClosures from={from} to={to} near={place.name} />
 
       <Prose title="Next along I-80">
         <p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PhoneLink } from "@/components/PhoneLink";
 import {
   hasFuel,
   milesBetween,
@@ -50,11 +51,13 @@ export function ExitServices({ row }: { row: ExitRecord }) {
                   >
                     <span>
                       {place.name}
+                      {place.phone ? <PhoneLink phone={place.phone} name={place.name} /> : null}
                       {place.allDay ? (
                         <span className="ml-2 text-[11px] font-semibold text-slate">
                           Open 24 hours
                         </span>
                       ) : null}
+                      {place.diesel ? <span className="ml-2 text-[11px] font-semibold text-slate">Diesel</span> : null}
                     </span>
                     <span className="shrink-0 text-[12px] tabular-nums text-slate">
                       {place.miles} mi

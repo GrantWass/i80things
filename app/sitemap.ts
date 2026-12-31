@@ -8,8 +8,8 @@ import { camerasAsOf, stretches } from "@/lib/stretches";
 import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
-/** When the "Use my location" box and the driving-distance table went in. */
-const TRAVEL_PAGES_EDITED = "2026-12-30";
+/** When these pages last changed: phone numbers and diesel labels went in. */
+const TRAVEL_PAGES_EDITED = "2026-12-31";
 const travelPagesLastModified =
   exitPagesLastModified > TRAVEL_PAGES_EDITED ? exitPagesLastModified : TRAVEL_PAGES_EDITED;
 

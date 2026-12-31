@@ -38,6 +38,8 @@
     "factcheck": "node scripts/fact-check.mjs",
     "stories:audit": "node scripts/story-audit.mjs",
     "links:audit": "node scripts/link-audit.mjs",
+    "closures": "node scripts/closure-log.mjs",
+    "closures:install": "bash scripts/install-closure-log.sh",
     "exits:check": "node scripts/exits-check.mjs",
     "exits:services": "node scripts/exit-services.mjs",
     "cameras": "node scripts/cameras.mjs",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PhoneLink } from "@/components/PhoneLink";
 import { NearbyStops } from "@/components/NearbyStops";
 import { Prose, proseLink } from "@/components/Prose";
 import { DataPage, RowSection } from "@/components/data-page";
@@ -23,7 +24,7 @@ import {
   totalAt,
   townOf,
 } from "@/lib/nearby-data";
-import { formatDate, pageJsonLd, pageMeta } from "@/lib/utils";
+import { absoluteUrl, formatDate, pageJsonLd, pageMeta } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -65,6 +66,8 @@ const guides: Record<string, Guide> = {
     keys: ["lodging"],
     heading: "Hotels along I-80 in Nebraska",
     title: "Hotels along I-80 in Nebraska by exit",
+    description:
+      "Hotels and motels near I-80 exits in Nebraska, from the Wyoming line to Omaha, with phone numbers and distance from the interchange.",
     what: "hotels and motels",
     intro: "Hotels and motels close to an I-80 exit, west to east, for planning an overnight stop or finding a room when the road closes.",
     finder: "Find the next hotels",
@@ -118,6 +121,18 @@ export default async function GuidePage({ params }: Props) {
   const names = (row: ExitRecord) => {
     const places = placesAt(row, page.keys).slice(0, 8);
     const more = totalAt(row, page.keys) - places.length;
+    if (guide === "hotels" || guide === "truck-stops")
+      return (
+        <>
+          {places.map((place, index) => (
+            <span key={index} className="block py-0.5">
+              {placeLabel(place)}
+              {place.phone ? <PhoneLink phone={place.phone} name={place.name} /> : null}
+            </span>
+          ))}
+          {more > 0 ? <span className="block">and {more} more</span> : null}
+        </>
+      );
     return (
       <>
         {places.map(placeLabel).join(", ")}
@@ -148,6 +163,24 @@ export default async function GuidePage({ params }: Props) {
       </p>
     ) : null;
   };
+  const base = pageJsonLd(`/${guide}`, page.heading, describe(page));
+  const jsonLd = {
+    ...base,
+    "@graph": [
+      ...base["@graph"],
+      {
+        "@type": "ItemList",
+        name: page.heading,
+        numberOfItems: rows.length,
+        itemListElement: rows.map((row, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: `Exit ${row.exit}, ${townOf(row)}`,
+          url: absoluteUrl(`/exits/${row.exit}`),
+        })),
+      },
+    ],
+  };
   const towns = hubs.flatMap((hub) => {
     const row = rows.find((candidate) => townOf(candidate) === `${hub.name}, NE`);
     return row ? [{ name: hub.name, exit: row.exit }] : [];
@@ -155,7 +188,7 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <DataPage
-      jsonLd={pageJsonLd(`/${guide}`, page.heading, describe(page))}
+      jsonLd={jsonLd}
       kicker={`${rows.length} of ${exits.length} exits`}
       title={page.heading}
       intro={page.intro}
@@ -213,7 +246,7 @@ export default async function GuidePage({ params }: Props) {
             <p className="font-serif text-lg font-semibold">
               {exitLink(row)} · {townOf(row)}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{names(row)}</p>
+            <div className="mt-1 text-sm leading-relaxed text-ink-soft">{names(row)}</div>
             {mapLink(row)}
             {gapNote(row)}
           </>
@@ -233,8 +266,8 @@ export default async function GuidePage({ params }: Props) {
       {guide === "gas" ? (
         <Prose title="Prices, hours and diesel">
           <p>
-            We don&apos;t have prices, or which stations sell diesel. &ldquo;Open 24 hours&rdquo; appears only where
-            OpenStreetMap says so; without it, we don&apos;t know the hours. Google Maps often has both. For
+            We don&apos;t have prices. &ldquo;Open 24 hours&rdquo; and &ldquo;diesel&rdquo; appear only where
+            OpenStreetMap says so; without them, we don&apos;t know. Google Maps often has both. For
             diesel, start with the{" "}
             <Link href="/truck-stops" className={proseLink}>
               truck stops by exit
@@ -247,7 +280,7 @@ export default async function GuidePage({ params }: Props) {
         <Prose title="Stopping because of the weather?">
           <p>
             Get a room early: they can fill up in the towns next to a closure. We don&apos;t have prices or
-            vacancies, so call the hotel. Check{" "}
+            vacancies, so call the hotel: most of those listed have a phone number. Check{" "}
             <Link href="/is-i-80-closed" className={proseLink}>
               whether I-80 is closed
             </Link>{" "}

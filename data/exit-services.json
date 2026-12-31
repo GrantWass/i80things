@@ -1,7 +1,7 @@
 {
  "source": "OpenStreetMap contributors, checked against Overture Maps Foundation places",
  "license": "ODbL 1.0, https://www.openstreetmap.org/copyright; Overture: https://docs.overturemaps.org/attribution/",
- "asOf": "2026-12-27",
+ "asOf": "2026-12-31",
  "method": "Straight-line miles from the middle of the interchange. Within 1 mile, or within 2.5 miles when no other exit is closer. Up to 8 nearest per group.",
  "exits": {
   "1": {
@@ -48,7 +48,8 @@
     "places": [
      {
       "name": "Cobblestone Inn & Suites",
-      "miles": 1.6
+      "miles": 1.6,
+      "website": "https://www.staycobblestone.com/wy/pine-bluffs/"
      }
     ]
    }
@@ -81,15 +82,18 @@
     "places": [
      {
       "name": "Conoco",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-235-2016"
      },
      {
       "name": "Vince's Corner",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "308-235-4411"
      },
      {
       "name": "Kwik Stop",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "308-235-4668"
      }
     ]
    },
@@ -98,15 +102,18 @@
     "places": [
      {
       "name": "The Diner",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-235-4330"
      },
      {
       "name": "Pizza Hut",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "308-235-3604"
      },
      {
       "name": "Kimball Bakery",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "308-631-4659"
      }
     ]
    },
@@ -115,15 +122,19 @@
     "places": [
      {
       "name": "1st Interstate Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-235-4601"
      },
      {
       "name": "Super 8 by Wyndham Kimball",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-235-4888",
+      "website": "https://www.super8.com/"
      },
      {
       "name": "Days Inn by Wyndham Kimball",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "308-235-4671"
      }
     ]
    }
@@ -178,7 +189,8 @@
     "places": [
      {
       "name": "Potter Sundry",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "308-225-0740"
      }
     ]
    },
@@ -233,7 +245,8 @@
      },
      {
       "name": "Sapp Bros. Travel Center",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-254-3096"
      }
     ]
    },
@@ -242,19 +255,24 @@
     "places": [
      {
       "name": "Fat Dogs Sidney",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-532-3090"
      },
      {
       "name": "Maverik",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-337-4662",
+      "diesel": true
      },
      {
       "name": "Cenex",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "308-254-4155"
      },
      {
       "name": "Phillips 66",
-      "miles": 2.5
+      "miles": 2.5,
+      "phone": "308-337-9148"
      }
     ]
    },
@@ -263,35 +281,43 @@
     "places": [
      {
       "name": "Aster Foods & Smokehouse",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-524-5870"
      },
      {
       "name": "Three Margaritas",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-6213"
      },
      {
       "name": "Applebee's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-4686"
      },
      {
       "name": "Arby's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-5010"
      },
      {
       "name": "Taco John's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-4832"
      },
      {
       "name": "Runza",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-254-5302"
      },
      {
       "name": "McDonald's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-254-3184"
      },
      {
       "name": "Subway",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-254-2228"
      }
     ]
    },
@@ -300,35 +326,48 @@
     "places": [
      {
       "name": "Hampton Inn & Suites",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-2111",
+      "website": "https://www.hilton.com/en/locations/usa/"
      },
      {
       "name": "Best Western Plus",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-0100",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28072.html"
      },
      {
       "name": "Country Inn & Suites",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-254-2000"
      },
      {
       "name": "Days Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-210-9543",
+      "website": "https://www.daysinn.com/"
      },
      {
       "name": "Motel 6",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-337-1539",
+      "website": "https://www.motel6.com/"
      },
      {
       "name": "Comfort Inn & Suites Sidney I-80",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-830-7691"
      },
      {
       "name": "Fairfield Inn & Suites",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-254-9000",
+      "website": "https://www.marriott.com/en-us/hotels/bffsn-fairfield-inn-and-suites-sidney/overview/"
      },
      {
       "name": "Quality Inn",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-203-4157"
      }
     ]
    }
@@ -379,11 +418,13 @@
     "places": [
      {
       "name": "Sinclair",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "308-874-2733"
      },
      {
       "name": "Shell",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "308-874-2733"
      }
     ]
    },
@@ -392,7 +433,8 @@
     "places": [
      {
       "name": "Buffalo Creek Coffee",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "308-874-2409"
      }
     ]
    },
@@ -461,7 +503,8 @@
     "places": [
      {
       "name": "Flying J Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-889-3686"
      }
     ]
    },
@@ -471,7 +514,9 @@
      {
       "name": "Sinclair",
       "miles": 0.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "308-889-3608",
+      "diesel": true
      }
     ]
    },
@@ -484,7 +529,9 @@
     "places": [
      {
       "name": "Motel 6",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-337-1536",
+      "website": "https://www.motel6.com/property/motel-big-springs-nebraska-us-293945"
      }
     ]
    }
@@ -499,7 +546,8 @@
     "places": [
      {
       "name": "Conoco",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-287-2300"
      }
     ]
    },
@@ -518,11 +566,13 @@
     "places": [
      {
       "name": "TA Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-3667"
      },
      {
       "name": "Sapp Bros. Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-3329"
      }
     ]
    },
@@ -531,15 +581,18 @@
     "places": [
      {
       "name": "C-D's Petro Mart",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-284-6118"
      },
      {
       "name": "Fat Dogs",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-532-3090"
      },
      {
       "name": "Walmart",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-0143"
      }
     ]
    },
@@ -548,23 +601,28 @@
     "places": [
      {
       "name": "Wendy's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-2980"
      },
      {
       "name": "The Golden Spur Steakhouse",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-2300"
      },
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-2274"
      },
      {
       "name": "Mi Ranchito Restaurant - Mexican Cantina & Southwestern",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-284-2066"
      },
      {
       "name": "Taco John's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-284-8226"
      },
      {
       "name": "Scooter's Coffee",
@@ -572,11 +630,13 @@
      },
      {
       "name": "Runza Restaurant",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-284-3800"
      },
      {
       "name": "Arby's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-284-3917"
      }
     ]
    },
@@ -585,27 +645,35 @@
     "places": [
      {
       "name": "Quality Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-3623"
      },
      {
       "name": "Travelodge",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-225-4777"
      },
      {
       "name": "Best Western Plus Ogallala Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-284-7011",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28077.html"
      },
      {
       "name": "Super 8",
-      "miles": 0.3
+      "miles": 0.3,
+      "website": "https://www.wyndhamhotelgroup.com/"
      },
      {
       "name": "Holiday Inn Express & Suites Ogallala",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-284-6080",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/ogallala/ogaog/hoteldetail"
      },
      {
       "name": "Comfort Inn & Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-465-1297"
      },
      {
       "name": "Days Inn",
@@ -613,7 +681,9 @@
      },
      {
       "name": "Lazy K Motel",
-      "miles": 1.1
+      "miles": 1.1,
+      "phone": "308-284-4056",
+      "website": "https://www.lazykmotel.com/contact"
      }
     ]
    }
@@ -646,7 +716,8 @@
     "places": [
      {
       "name": "Shell",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-239-4510"
      }
     ]
    },
@@ -655,7 +726,8 @@
     "places": [
      {
       "name": "Ole's Big Game Steakhouse & Lounge",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "308-239-4500"
      }
     ]
    },
@@ -664,7 +736,8 @@
     "places": [
      {
       "name": "Days Inn by Wyndham Paxton",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-239-4510"
      }
     ]
    }
@@ -679,11 +752,13 @@
     "places": [
      {
       "name": "Sinclair",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-386-2288"
      },
      {
       "name": "Phillips 66",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "308-386-4528"
      }
     ]
    },
@@ -692,7 +767,8 @@
     "places": [
      {
       "name": "Sno White",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "308-386-6147"
      }
     ]
    },
@@ -701,7 +777,8 @@
     "places": [
      {
       "name": "Sutherland Motel",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "308-386-4528"
      }
     ]
    }
@@ -717,12 +794,15 @@
      {
       "name": "Fast Stop",
       "miles": 0.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "308-368-7368"
      },
      {
       "name": "Kwik Stop",
       "miles": 1.4,
-      "allDay": true
+      "allDay": true,
+      "phone": "308-368-5415",
+      "diesel": true
      }
     ]
    },
@@ -731,7 +811,8 @@
     "places": [
      {
       "name": "Smokin' Double D's at Butch's",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "308-368-7231"
      }
     ]
    },
@@ -754,27 +835,33 @@
      },
      {
       "name": "Cenex",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-534-0287"
      },
      {
       "name": "Sinclair",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-532-8310"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-535-9142"
      },
      {
       "name": "Sinclair Gas Station",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "308-534-7570"
      },
      {
       "name": "Fat Dogs North Platte (North)",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "308-532-3090"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "308-534-3655"
      },
      {
       "name": "Mentzer Oil",
@@ -787,36 +874,44 @@
     "places": [
      {
       "name": "Ruby Tuesday",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-534-7829"
      },
      {
       "name": "Perkins",
       "miles": 0.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "308-534-7375"
      },
      {
       "name": "Locora Grill",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-252-2179"
      },
      {
       "name": "Village Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-534-7944"
      },
      {
       "name": "Applebee's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-532-5292"
      },
      {
       "name": "Penny's Diner",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-535-9900"
      },
      {
       "name": "Starbucks",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-534-1228"
      },
      {
       "name": "Chick-fil-A",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-218-5600"
      }
     ]
    },
@@ -825,15 +920,20 @@
     "places": [
      {
       "name": "Holiday Inn Express North Platte",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-532-9500",
+      "website": "https://www.ihg.com/"
      },
      {
       "name": "Fairfield Inn & Suites North Platte",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-532-9900",
+      "website": "https://www.marriott.com/en-us/hotels/lbffi-fairfield-inn-and-suites-north-platte/overview/"
      },
      {
       "name": "Super 8 North Platte",
-      "miles": 0.3
+      "miles": 0.3,
+      "website": "https://www.wyndhamhotelgroup.com/"
      },
      {
       "name": "Ramada",
@@ -841,11 +941,15 @@
      },
      {
       "name": "Hampton Inn North Platte",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-534-6000",
+      "website": "https://www.hilton.com/en/locations/usa/"
      },
      {
       "name": "Oak Tree Inn North Platte",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-535-9900",
+      "website": "https://www.oaktreeinn.com/"
      },
      {
       "name": "Days Inn North Platte",
@@ -853,7 +957,8 @@
      },
      {
       "name": "Rodeway Inn",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-532-6650"
      }
     ]
    }
@@ -877,7 +982,8 @@
     "places": [
      {
       "name": "Pump & Pantry",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-534-1031"
      }
     ]
    },
@@ -886,11 +992,13 @@
     "places": [
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-534-1733"
      },
      {
       "name": "Subway",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-534-4610"
      }
     ]
    },
@@ -899,7 +1007,8 @@
     "places": [
      {
       "name": "La Quinta Inn & Suites North Platte",
-      "miles": 0.2
+      "miles": 0.2,
+      "website": "https://www.laquintanorthplatte.com/"
      }
     ]
    }
@@ -914,7 +1023,8 @@
     "places": [
      {
       "name": "Ranchland",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-582-4622"
      }
     ]
    },
@@ -937,7 +1047,8 @@
     "places": [
      {
       "name": "Brady Get-N-Go",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "308-584-3456"
      }
     ]
    },
@@ -960,19 +1071,24 @@
     "places": [
      {
       "name": "Cubby's Express",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-537-4444",
+      "diesel": true
      },
      {
       "name": "Blue Heron",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-537-7387"
      },
      {
       "name": "Sinclair",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "308-537-4312"
      },
      {
       "name": "Cenex",
-      "miles": 1
+      "miles": 1,
+      "phone": "308-537-3405"
      }
     ]
    },
@@ -981,35 +1097,43 @@
     "places": [
      {
       "name": "Pizza Hut",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-537-3697"
      },
      {
       "name": "Lasso Espresso",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-537-2525"
      },
      {
       "name": "Nebraska Barn & Grill",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-537-7463"
      },
      {
       "name": "Runza",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-537-3417"
      },
      {
       "name": "Mí Ranchito | Mexican",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-537-2491"
      },
      {
       "name": "Good Life Gothenburg",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-537-9900"
      },
      {
       "name": "McDonald's",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "308-537-2111"
      },
      {
       "name": "China Cafe",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "308-537-3289"
      }
     ]
    },
@@ -1018,15 +1142,19 @@
     "places": [
      {
       "name": "Travel Inn",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "308-537-3200",
+      "website": "https://travel-inn-gothenburg.poi.place/"
      },
      {
       "name": "Howard Johnson",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-537-2684"
      },
      {
       "name": "Comfort Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-537-7378"
      }
     ]
    }
@@ -1041,7 +1169,8 @@
     "places": [
      {
       "name": "Cenex",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-784-4963"
      },
      {
       "name": "Casey's General Store",
@@ -1055,27 +1184,33 @@
     "places": [
      {
       "name": "Burger King",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-784-4111"
      },
      {
       "name": "El Paraiso",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-784-2225"
      },
      {
       "name": "Dairy Queen Grill & Chill",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-784-3837"
      },
      {
       "name": "Pizza Hut",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-784-2200"
      },
      {
       "name": "Runza",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "308-784-3417"
      },
      {
       "name": "Subway",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "308-784-3737"
      }
     ]
    },
@@ -1084,11 +1219,15 @@
     "places": [
      {
       "name": "Cobblestone Hotel & Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-784-3700",
+      "website": "https://www.staycobblestone.com/ne/cozad/"
      },
      {
       "name": "Knights Inn",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-784-2290",
+      "website": "https://www.redlion.com/knights-inn/ne/cozad/knights-inn-cozad"
      }
     ]
    }
@@ -1121,19 +1260,23 @@
     "places": [
      {
       "name": "Sinclair",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-324-6641"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-324-6070"
      },
      {
       "name": "Cenex",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-324-8003"
      },
      {
       "name": "Gulf",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-324-0250"
      }
     ]
    },
@@ -1142,7 +1285,8 @@
     "places": [
      {
       "name": "Kirk's Nebraskaland Restaurant",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-324-6641"
      },
      {
       "name": "Scooter's",
@@ -1150,15 +1294,18 @@
      },
      {
       "name": "Sonic",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-324-8881"
      },
      {
       "name": "McDonald's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-324-2922"
      },
      {
       "name": "Coffee Cottage",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-324-0400"
      },
      {
       "name": "Taco Bell",
@@ -1166,11 +1313,13 @@
      },
      {
       "name": "Burger King",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "308-324-3679"
      },
      {
       "name": "Dairy Queen Grill & Chill",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "308-324-3214"
      }
     ]
    },
@@ -1179,15 +1328,19 @@
     "places": [
      {
       "name": "Super 8 by Wyndham Lexington",
-      "miles": 0.2
+      "miles": 0.2,
+      "website": "https://www.super8.com/"
      },
      {
       "name": "Comfort Inn",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-217-4328"
      },
      {
       "name": "Holiday Inn Express & Suites",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-324-9900",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/lexington/lxine/hoteldetail"
      }
     ]
    }
@@ -1198,7 +1351,8 @@
     "places": [
      {
       "name": "Jay Bros Truck stop",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-987-2111"
      }
     ]
    },
@@ -1230,11 +1384,13 @@
     "places": [
      {
       "name": "Casey's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-266-1670"
      },
      {
       "name": "Pump & Pantry",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "308-856-4464"
      }
     ]
    },
@@ -1247,7 +1403,9 @@
     "places": [
      {
       "name": "America's Best Value Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-856-4652",
+      "website": "https://www.sonesta.com/americas-best-value-inn/ne/elm-creek/americas-best-value-inn-elm-creek"
      }
     ]
    }
@@ -1258,7 +1416,8 @@
     "places": [
      {
       "name": "Sapp Bros. Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-234-1662"
      }
     ]
    },
@@ -1285,35 +1444,43 @@
     "places": [
      {
       "name": "Casey's General Store",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-234-2666"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-234-3409"
      },
      {
       "name": "Conoco",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-238-5092"
      },
      {
       "name": "Cenex",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "308-237-7349"
      },
      {
       "name": "Casey's General Store",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "308-236-9273"
      },
      {
       "name": "Pump & Pantry",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "308-234-1942"
      },
      {
       "name": "Casey's General Store",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "308-236-8806"
      },
      {
       "name": "Sinclair",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "308-338-8762"
      }
     ]
    },
@@ -1322,35 +1489,43 @@
     "places": [
      {
       "name": "Subway",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-237-7824"
      },
      {
       "name": "Nebraska Ale Works",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-337-4306"
      },
      {
       "name": "Red Lobster",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-237-5805"
      },
      {
       "name": "Pizza Ranch",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-371-1110"
      },
      {
       "name": "Skeeter Barnes",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-236-6400"
      },
      {
       "name": "Kyoto",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "308-224-2636"
      },
      {
       "name": "Perkins",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "308-234-7375"
      },
      {
       "name": "McDonald's",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "308-237-9383"
      }
     ]
    },
@@ -1359,31 +1534,42 @@
     "places": [
      {
       "name": "Holiday Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-237-5971",
+      "website": "https://www.ihg.com/holidayinn/hotels/us/en/kearney/earnk/hoteldetail"
      },
      {
       "name": "Best Western",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-234-2541",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28070.html"
      },
      {
       "name": "La Quinta Inn & Suites Kearney",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-237-4400"
      },
      {
       "name": "Comfort Inn",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-251-2722"
      },
      {
       "name": "Microtel",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-224-2815",
+      "website": "https://www.microtelinn.com/hotels/nebraska/kearney/microtel-inn-and-suites-kearney/hotel-overview"
      },
      {
       "name": "AmericInn by Wyndham Kearney",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-234-7800"
      },
      {
       "name": "Fairfield Inn & Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "308-236-4200",
+      "website": "https://www.marriott.com/"
      },
      {
       "name": "Days Inn",
@@ -1420,7 +1606,8 @@
     "places": [
      {
       "name": "Ft Kearney Trading Post",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-234-1513"
      }
     ]
    },
@@ -1443,7 +1630,8 @@
     "places": [
      {
       "name": "Sinclair (Foote Oasis)",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-468-5364"
      }
     ]
    },
@@ -1480,7 +1668,8 @@
     "places": [
      {
       "name": "Pilot Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-583-2493"
      }
     ]
    },
@@ -1503,7 +1692,8 @@
     "places": [
      {
       "name": "TA Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-382-5902"
      }
     ]
    },
@@ -1512,7 +1702,8 @@
     "places": [
      {
       "name": "Git'n Split",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-382-5320"
      }
     ]
    },
@@ -1531,7 +1722,8 @@
     "places": [
      {
       "name": "Bosselman Travel Center (Pilot)",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-382-2300"
      }
     ]
    },
@@ -1540,36 +1732,70 @@
     "places": [
      {
       "name": "Fat Dogs",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-532-3090"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "308-382-9829"
      }
     ]
    },
    "food": {
-    "total": 0,
-    "places": []
+    "total": 5,
+    "places": [
+     {
+      "name": "Arby's",
+      "miles": 0.7,
+      "phone": "308-675-3892"
+     },
+     {
+      "name": "Subway",
+      "miles": 0.7,
+      "phone": "308-384-2322"
+     },
+     {
+      "name": "Cinnabon",
+      "miles": 0.7,
+      "phone": "308-382-2288"
+     },
+     {
+      "name": "Little Caesars",
+      "miles": 0.7,
+      "phone": "308-384-2322"
+     },
+     {
+      "name": "Thunder Road Grill",
+      "miles": 0.7,
+      "phone": "308-382-6986"
+     }
+    ]
    },
    "lodging": {
     "total": 4,
     "places": [
      {
       "name": "USA Inns of America",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-381-0111",
+      "website": "https://usainnsofamerica.com/"
      },
      {
       "name": "Days Inn Grand Island I-80",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-594-1099"
      },
      {
       "name": "Quality Inn and Conference Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "308-210-2124"
      },
      {
       "name": "Park Inn by Radisson",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "308-384-6666",
+      "website": "https://www.motel6.com/en/home/motels.ne.grand-island.4265.html"
      }
     ]
    }
@@ -1647,7 +1873,8 @@
     "places": [
      {
       "name": "Arby's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-694-2862"
      }
     ]
    },
@@ -1684,7 +1911,8 @@
     "places": [
      {
       "name": "Fuel Mart",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-723-4821"
      }
     ]
    },
@@ -1693,7 +1921,8 @@
     "places": [
      {
       "name": "Subway",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-723-5470"
      }
     ]
    },
@@ -1743,15 +1972,18 @@
      },
      {
       "name": "Pump & Pantry",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-362-1331"
      },
      {
       "name": "Shell",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-362-3711"
      },
      {
       "name": "Shell",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-362-3530"
      }
     ]
    },
@@ -1760,23 +1992,28 @@
     "places": [
      {
       "name": "Arby's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-2325"
      },
      {
       "name": "Wendy's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-3262"
      },
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-2363"
      },
      {
       "name": "Iron Skillet Restaurant",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-1776"
      },
      {
       "name": "Applebee's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-3700"
      },
      {
       "name": "Pizza Hut",
@@ -1784,11 +2021,13 @@
      },
      {
       "name": "Starbucks",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-1320"
      },
      {
       "name": "KFC",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-362-6845"
      }
     ]
    },
@@ -1797,35 +2036,48 @@
     "places": [
      {
       "name": "Super Motel 8",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-204-0058",
+      "website": "https://www.super8.com/"
      },
      {
       "name": "Best Western Plus",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-362-6661",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28073.html"
      },
      {
       "name": "Comfort Inn",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-362-6555"
      },
      {
       "name": "Victorian Inn & Suites York",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-362-1686",
+      "website": "https://www.eventseeker.com/venue/420204-new-victorian-inn-suites-york-york-ne"
      },
      {
       "name": "Days Inn by Wyndham York",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-834-1308",
+      "website": "https://www.daysinn.com/"
      },
      {
       "name": "Motel 6",
-      "miles": 0.4
+      "miles": 0.4,
+      "website": "https://www.motel6.com/"
      },
      {
       "name": "Hampton Inn York",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-362-0222",
+      "website": "https://hamptoninn3.hilton.com/en/hotels/nebraska/hampton-inn-york-YORNEHX/index.html"
      },
      {
       "name": "Yorkshire Inn & Suites",
-      "miles": 0.6
+      "miles": 0.6,
+      "website": "https://www.yorkshiremotel.com/"
      }
     ]
    }
@@ -1840,7 +2092,8 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-728-5672"
      }
     ]
    },
@@ -1903,7 +2156,8 @@
     "places": [
      {
       "name": "Anniebel's",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-523-4012"
      }
     ]
    },
@@ -1922,7 +2176,8 @@
     "places": [
      {
       "name": "Speedee Mart",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-643-4531"
      }
     ]
    },
@@ -1945,7 +2200,8 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-761-2183"
      }
     ]
    },
@@ -1982,7 +2238,8 @@
     "places": [
      {
       "name": "Shoemaker's Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-438-4800"
      }
     ]
    },
@@ -1991,11 +2248,13 @@
     "places": [
      {
       "name": "Shell",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-474-1771"
      },
      {
       "name": "Casey's",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-356-6074"
      }
     ]
    },
@@ -2004,23 +2263,28 @@
     "places": [
      {
       "name": "Shoemaker's Restaurant",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-474-1775"
      },
      {
       "name": "Subway",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-477-5856"
      },
      {
       "name": "Sonic",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "531-278-4740"
      },
      {
       "name": "Amigos/Kings Classic",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-470-2250"
      },
      {
       "name": "Little Chopstix",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-470-3939"
      }
     ]
    },
@@ -2035,7 +2299,8 @@
     "places": [
      {
       "name": "Shoemaker's Travel Center",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-438-4800"
      }
     ]
    },
@@ -2044,7 +2309,8 @@
     "places": [
      {
       "name": "Shell",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-474-1771"
      }
     ]
    },
@@ -2053,11 +2319,13 @@
     "places": [
      {
       "name": "Shoemaker's Restaurant",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-474-1775"
      },
      {
       "name": "Subway",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-477-5856"
      }
     ]
    },
@@ -2066,11 +2334,15 @@
     "places": [
      {
       "name": "Rodeway Inn",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-475-4921",
+      "website": "https://www.rodewayinn.com/hotel-lincoln-nebraska-NE135"
      },
      {
       "name": "Super 8 Lincoln West",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-817-6442",
+      "website": "https://www.super8.com/"
      }
     ]
    }
@@ -2085,32 +2357,39 @@
     "places": [
      {
       "name": "Casey's General Store",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-395-4792"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-438-7171"
      },
      {
       "name": "Sinclair",
       "miles": 1.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-474-5884"
      },
      {
       "name": "Phillips 66",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-435-5007"
      },
      {
       "name": "Pump & Pantry",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-435-2022"
      },
      {
       "name": "Phillips 66",
-      "miles": 2
+      "miles": 2,
+      "phone": "402-438-7878"
      },
      {
       "name": "Casey's General Store",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-742-4457"
      }
     ]
    },
@@ -2120,35 +2399,43 @@
      {
       "name": "D'Leon's Mexican Food",
       "miles": 0.5,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-438-7100"
      },
      {
       "name": "Taco Bell",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-477-5775"
      },
      {
       "name": "Valentino's",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-435-4500"
      },
      {
       "name": "Dairy Queen Grill and Chill",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "402-814-8132"
      },
      {
       "name": "Popeyes",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "402-475-1394"
      },
      {
       "name": "Sonic",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-261-0164"
      },
      {
       "name": "Amigos/Kings Classic",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-476-5090"
      },
      {
       "name": "Subway",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-477-1551"
      }
     ]
    },
@@ -2157,15 +2444,21 @@
     "places": [
      {
       "name": "Super 8 Lincoln West",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-817-6442",
+      "website": "https://www.super8.com/"
      },
      {
       "name": "Rodeway Inn",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-475-4921",
+      "website": "https://www.rodewayinn.com/hotel-lincoln-nebraska-NE135"
      },
      {
       "name": "Stay Inn",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-477-4488",
+      "website": "https://www.bestwestern.com/"
      }
     ]
    }
@@ -2180,31 +2473,38 @@
     "places": [
      {
       "name": "Fat Dogs",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-475-8504"
      },
      {
       "name": "U-Stop Convenience Shop",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-475-1888"
      },
      {
       "name": "Casey's General Store",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-356-6399"
      },
      {
       "name": "Casey's General Store",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-356-6485"
      },
      {
       "name": "Kwik Shop",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-475-2801"
      },
      {
       "name": "Amoco",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-435-7656"
      },
      {
       "name": "Casey's General Store",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-477-9870"
      }
     ]
    },
@@ -2213,35 +2513,43 @@
     "places": [
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-475-5238"
      },
      {
       "name": "Abelardo's Mexican Fresh",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "531-249-5200"
      },
      {
       "name": "Mulberry BBQ",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-937-7114"
      },
      {
       "name": "Egg Roll King",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-435-3737"
      },
      {
       "name": "Taco Inn",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-476-6064"
      },
      {
       "name": "Rita's Pizza and Chicken Fusion",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-476-2677"
      },
      {
       "name": "Runza",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-435-7070"
      },
      {
       "name": "McDonald's",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-476-2538"
      }
     ]
    },
@@ -2250,35 +2558,48 @@
     "places": [
      {
       "name": "Hampton Inn & Suites",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-474-6465",
+      "website": "https://www.hilton.com/en/hotels/lnkaphx-hampton-lincoln-airport/"
      },
      {
       "name": "Sunset Inn & Suites - Lincoln Airport",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-475-3616",
+      "website": "https://www.sunsetinnlincoln.com/"
      },
      {
       "name": "Luxury Inn & Suites Lincoln",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-475-2200"
      },
      {
       "name": "Motel 6",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-908-5620",
+      "website": "https://www.motel6.com/"
      },
      {
       "name": "Americas Best Value Inn - Lincoln Airport",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-475-3211",
+      "website": "https://www.redlion.com/americas-best-value-inn/ne/lincoln/americas-best-value-inn-lincoln-airport"
      },
      {
       "name": "Comfort Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-858-0610"
      },
      {
       "name": "Horizon Inn Motel",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-474-5252",
+      "website": "https://horizoninnmotel.com/"
      },
      {
       "name": "Country Inn & Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "website": "https://www.radissonhotelsamericas.com/en-us/hotels/country-inn-lincoln-airport-ne"
      }
     ]
    }
@@ -2293,27 +2614,34 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-477-9892"
      },
      {
       "name": "Kwik Shop",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-435-1083"
      },
      {
       "name": "Super C",
-      "miles": 1.6
+      "miles": 1.6,
+      "phone": "402-435-6630"
      },
      {
       "name": "Casey's General Store",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-435-0247",
+      "diesel": true
      },
      {
       "name": "Kwik Shop",
-      "miles": 2
+      "miles": 2,
+      "phone": "402-477-6020"
      },
      {
       "name": "Amoco",
-      "miles": 2
+      "miles": 2,
+      "phone": "402-438-3384"
      }
     ]
    },
@@ -2322,19 +2650,23 @@
     "places": [
      {
       "name": "D'Leon's",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-477-2963"
      },
      {
       "name": "Hacienda Real",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-476-0654"
      },
      {
       "name": "Subway",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-477-2550"
      },
      {
       "name": "Pizza Hut",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-467-0509"
      },
      {
       "name": "Highlands Great Wall",
@@ -2346,11 +2678,13 @@
      },
      {
       "name": "Scooter's Coffee",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "402-438-7160"
      },
      {
       "name": "Abelardo's",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "531-500-5678"
      }
     ]
    },
@@ -2359,31 +2693,42 @@
     "places": [
      {
       "name": "La Quinta Inn Lincoln",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-476-2222",
+      "website": "https://www.laquintalincoln.com/"
      },
      {
       "name": "Sharon Motel",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-475-2691",
+      "website": "https://kingsinnmotel.com/"
      },
      {
       "name": "Baymont Inn & Suites",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-261-1530"
      },
      {
       "name": "Microtel Inn & Suites by Wyndham Lincoln",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-413-0618",
+      "website": "https://www.wyndhamhotelgroup.com/"
      },
      {
       "name": "Comfort Suites University",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-476-8080"
      },
      {
       "name": "Super 8 Lincoln North",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-413-0629"
      },
      {
       "name": "The Scarlet, Lincoln, a Tribute Portfolio Hotel",
-      "miles": 2.3
+      "miles": 2.3,
+      "phone": "531-300-6300",
+      "website": "https://www.scarlethotelnebraska.com/"
      }
     ]
    }
@@ -2398,15 +2743,18 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-742-7417"
      },
      {
       "name": "Casey's",
-      "miles": 1.1
+      "miles": 1.1,
+      "phone": "402-356-0493"
      },
      {
       "name": "Phillips 66",
-      "miles": 2
+      "miles": 2,
+      "phone": "402-438-3371"
      }
     ]
    },
@@ -2415,23 +2763,28 @@
     "places": [
      {
       "name": "Perkins",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-937-7042"
      },
      {
       "name": "Arby's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-476-1007"
      },
      {
       "name": "King Kong",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-435-1001"
      },
      {
       "name": "Wendy's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-435-2260"
      },
      {
       "name": "Cracker Barrel",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-476-4901"
      },
      {
       "name": "Dairy Queen Grill & Chill",
@@ -2439,7 +2792,8 @@
      },
      {
       "name": "Amigos/Kings Classic",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "531-218-0432"
      },
      {
       "name": "A Taste of Louisiana",
@@ -2456,31 +2810,45 @@
      },
      {
       "name": "TownePlace Suites",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-323-2000",
+      "website": "https://www.marriott.com/en-us/hotels/lnkts-towneplace-suites-lincoln-north/overview/"
      },
      {
       "name": "Hampton Inn & Suites",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-435-4600",
+      "website": "https://www.hilton.com/en/hotels/lnknhhx-hampton-suites-lincoln-northeast-i-80/"
      },
      {
       "name": "Countryside Suites",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-742-7575",
+      "website": "https://www.countrysidelincoln.com/"
      },
      {
       "name": "Holiday Inn Express & Suites",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-975-8330",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/lincoln/lnkwc/hoteldetail"
      },
      {
       "name": "American Lodge & Suites",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-435-1600",
+      "website": "https://www.americinn.com/"
      },
      {
       "name": "Best Western Plus",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-438-0088",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28075.html"
      },
      {
       "name": "Garner Hotel Lincoln North",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-438-4700",
+      "website": "https://www.ihg.com/garner-hotels/hotels/us/en/lincoln/lnkln/hoteldetail"
      }
     ]
    }
@@ -2491,7 +2859,8 @@
     "places": [
      {
       "name": "Sapp Bros. Travel Center",
-      "miles": 2.4
+      "miles": 2.4,
+      "phone": "402-464-0110"
      }
     ]
    },
@@ -2500,11 +2869,13 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-483-0009"
      },
      {
       "name": "Phillips 66",
-      "miles": 2.5
+      "miles": 2.5,
+      "phone": "402-466-5593"
      }
     ]
    },
@@ -2527,7 +2898,8 @@
     "places": [
      {
       "name": "Cubby's",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-786-5551"
      },
      {
       "name": "Casey's General Store",
@@ -2535,7 +2907,8 @@
      },
      {
       "name": "Phillips 66",
-      "miles": 2.3
+      "miles": 2.3,
+      "phone": "402-786-2442"
      }
     ]
    },
@@ -2544,27 +2917,33 @@
     "places": [
      {
       "name": "Subway",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-786-7336"
      },
      {
       "name": "Runza",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-786-0491"
      },
      {
       "name": "McDonald's",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-786-2200"
      },
      {
       "name": "Great Wall",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-786-3888"
      },
      {
       "name": "Waverly Keno",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-786-2114"
      },
      {
       "name": "Vike's Corner",
-      "miles": 2
+      "miles": 2,
+      "phone": "402-786-2025"
      }
     ]
    },
@@ -2583,11 +2962,13 @@
     "places": [
      {
       "name": "Cenex",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-944-7055"
      },
      {
       "name": "Shell",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-944-3552"
      }
     ]
    },
@@ -2596,7 +2977,8 @@
     "places": [
      {
       "name": "Godfather's Pizza",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-944-2677"
      }
     ]
    },
@@ -2619,7 +3001,8 @@
     "places": [
      {
       "name": "Round The Bend Steakhouse",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-944-9974"
      }
     ]
    },
@@ -2634,7 +3017,8 @@
     "places": [
      {
       "name": "Flying J Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-332-4483"
      }
     ]
    },
@@ -2647,36 +3031,44 @@
     "places": [
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-332-5150"
      },
      {
       "name": "Denny's",
       "miles": 0.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-332-0400"
      },
      {
       "name": "Paradise Bakery and Cafe Gretna",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-934-5757"
      },
      {
       "name": "Scooter's Coffee",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-332-3667"
      },
      {
       "name": "Papi's Mexican Grill",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-915-7274"
      },
      {
       "name": "Kong Dog",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-408-3696"
      },
      {
       "name": "Auntie Anne's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-332-5133"
      },
      {
       "name": "Dragon Wok Express",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-507-5575"
      }
     ]
    },
@@ -2685,7 +3077,8 @@
     "places": [
      {
       "name": "Super 8",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-332-5188"
      }
     ]
    }
@@ -2700,15 +3093,19 @@
     "places": [
      {
       "name": "Kum & Go",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-891-0900"
      },
      {
       "name": "QuikTrip",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-895-6488",
+      "diesel": true
      },
      {
       "name": "Kum & Go",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "531-354-2362"
      }
     ]
    },
@@ -2717,31 +3114,38 @@
     "places": [
      {
       "name": "Taco Bell",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-509-3210"
      },
      {
       "name": "Arby's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-916-9551"
      },
      {
       "name": "Hawaiian Bros Island Grill",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-282-8582"
      },
      {
       "name": "Subway",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-895-8889"
      },
      {
       "name": "Starbucks",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-282-4972"
      },
      {
       "name": "Abelardo's Mexican Food",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "531-466-4989"
      },
      {
       "name": "Mama's Pizza To Go",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "531-999-3847"
      }
     ]
    },
@@ -2750,11 +3154,15 @@
     "places": [
      {
       "name": "Holiday Inn Express & Suites",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-504-3716",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/gretna/omagr/hoteldetail"
      },
      {
       "name": "Motel 6 Omaha- IAT West",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-908-5618",
+      "website": "https://www.motel6.com/"
      }
     ]
    }
@@ -2765,7 +3173,8 @@
     "places": [
      {
       "name": "Sapp Bros. Travel Center",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-895-2121"
      },
      {
       "name": "Love's Travel Stop",
@@ -2778,19 +3187,23 @@
     "places": [
      {
       "name": "Phillips 66",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-895-6856"
      },
      {
       "name": "BP",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-932-1171"
      },
      {
       "name": "BP",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-895-2647"
      },
      {
       "name": "Mega Saver",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-895-1055"
      }
     ]
    },
@@ -2799,31 +3212,38 @@
     "places": [
      {
       "name": "Azteca",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-896-6766"
      },
      {
       "name": "Pepperjax Grill",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-999-7383"
      },
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-896-5225"
      },
      {
       "name": "Cracker Barrel",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-891-8665"
      },
      {
       "name": "Hardee's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-896-2068"
      },
      {
       "name": "Wendy's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "531-213-2726"
      },
      {
       "name": "Hardy Coffee",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-983-8001"
      },
      {
       "name": "Hot Dog Nation1",
@@ -2836,23 +3256,30 @@
     "places": [
      {
       "name": "Baymont",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-896-6300"
      },
      {
       "name": "Quality Inn & Suites",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-764-9006"
      },
      {
       "name": "Countryside Suites Omaha",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-884-2644",
+      "website": "https://www.countryside-suites.com/"
      },
      {
       "name": "Home-Towne Lodge Omaha",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-895-2200"
      },
      {
       "name": "Motel 6 Omaha- IAT West",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-908-5618",
+      "website": "https://www.motel6.com/"
      }
     ]
    }
@@ -2867,35 +3294,43 @@
     "places": [
      {
       "name": "Casey's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-331-3812"
      },
      {
       "name": "Shell",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-597-6800"
      },
      {
       "name": "QuikTrip",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-339-0157"
      },
      {
       "name": "Kwik Shop",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-593-9286"
      },
      {
       "name": "QuikTrip",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-861-6870"
      },
      {
       "name": "Kum and Go",
-      "miles": 1.5
+      "miles": 1.5,
+      "phone": "402-331-0228"
      },
      {
       "name": "Casey's General Store",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-356-0761"
      },
      {
       "name": "Cenex",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-896-9330"
      }
     ]
    },
@@ -2904,35 +3339,43 @@
     "places": [
      {
       "name": "Starbucks",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-322-2564"
      },
      {
       "name": "PizzaWest",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-933-7499"
      },
      {
       "name": "Jimmy John's",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-932-7020"
      },
      {
       "name": "Chipotle Mexican Grill",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "531-366-5438"
      },
      {
       "name": "Panda Express",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-281-0798"
      },
      {
       "name": "Burger King",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-896-1128"
      },
      {
       "name": "Sonic",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-763-8330"
      },
      {
       "name": "Runza",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-896-4158"
      }
     ]
    },
@@ -2941,23 +3384,31 @@
     "places": [
      {
       "name": "My Place Hotel",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-614-8747"
      },
      {
       "name": "Embassy Suites",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-331-7400",
+      "website": "https://www.embassysuitesomahalavista.com/"
      },
      {
       "name": "Courtyard",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-339-4900",
+      "website": "https://www.marriott.com/en-us/hotels/omalv-courtyard-omaha-la-vista/overview/"
      },
      {
       "name": "Hampton Inn & Suites Omaha Southwest/La Vista",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-895-2900",
+      "website": "https://www.hilton.com/en/locations/usa/"
      },
      {
       "name": "Comfort Suites",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-505-7333"
      }
     ]
    }
@@ -2972,27 +3423,33 @@
     "places": [
      {
       "name": "Casey's General Store",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-356-5320"
      },
      {
       "name": "QuikTrip",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-592-9131"
      },
      {
       "name": "Mega Saver",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-934-0798"
      },
      {
       "name": "Shell Express",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-916-5273"
      },
      {
       "name": "Casey's General Store",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-356-0301"
      },
      {
       "name": "Hy-Vee Fast & Fresh",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-537-5075"
      },
      {
       "name": "Kwik Shop",
@@ -3000,7 +3457,9 @@
      },
      {
       "name": "Sam's Club",
-      "miles": 1.7
+      "miles": 1.7,
+      "phone": "402-334-1526",
+      "diesel": true
      }
     ]
    },
@@ -3009,19 +3468,23 @@
     "places": [
      {
       "name": "Village Inn",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-339-7870"
      },
      {
       "name": "Subway",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-593-6777"
      },
      {
       "name": "Hog Wild Pit Bar-B-Q",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-991-4227"
      },
      {
       "name": "Scooters Coffee",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-934-1681"
      },
      {
       "name": "Astoria Biryani House",
@@ -3029,15 +3492,18 @@
      },
      {
       "name": "Long John Silver's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-592-2600"
      },
      {
       "name": "Arby's",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-339-4626"
      },
      {
       "name": "Burger King",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-339-6830"
      }
     ]
    },
@@ -3046,27 +3512,36 @@
     "places": [
      {
       "name": "Motel 6 Omaha",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-908-5616",
+      "website": "https://www.motel6.com/"
      },
      {
       "name": "Super 8 by Wyndham Omaha I-80 West",
-      "miles": 0.1
+      "miles": 0.1,
+      "website": "https://www.wyndhamhotelgroup.com/"
      },
      {
       "name": "Best Western Plus",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-339-7400",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28067.html"
      },
      {
       "name": "Comfort Inn Sw Omaha I-80",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "531-213-4088"
      },
      {
       "name": "La Quinta Inn Omaha Southwest",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-592-5200",
+      "website": "https://www.laquintaomahasouthwest.com/"
      },
      {
       "name": "Travel Inn By OYO Omaha",
-      "miles": 0.3
+      "miles": 0.3,
+      "website": "https://www.omahatravelinn.com/"
      }
     ]
    }
@@ -3081,35 +3556,43 @@
     "places": [
      {
       "name": "Casey's General Store",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-356-5320"
      },
      {
       "name": "QuikTrip",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-592-9131"
      },
      {
       "name": "Cenex",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-397-2414"
      },
      {
       "name": "Phillips 66",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-333-4041"
      },
      {
       "name": "Shell",
-      "miles": 1.1
+      "miles": 1.1,
+      "phone": "402-334-7587"
      },
      {
       "name": "Murphy USA",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-334-0151"
      },
      {
       "name": "Shell",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-333-2139"
      },
      {
       "name": "Amoco",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-333-0890"
      }
     ]
    },
@@ -3118,19 +3601,23 @@
     "places": [
      {
       "name": "Village Inn",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-339-7870"
      },
      {
       "name": "Subway",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-593-6777"
      },
      {
       "name": "Hog Wild Pit Bar-B-Q",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-991-4227"
      },
      {
       "name": "Scooters Coffee",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-934-1681"
      },
      {
       "name": "Astoria Biryani House",
@@ -3138,15 +3625,18 @@
      },
      {
       "name": "Long John Silver's",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-592-2600"
      },
      {
       "name": "Arby's",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-339-4626"
      },
      {
       "name": "Rizin Ramen",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-502-3189"
      }
     ]
    },
@@ -3155,35 +3645,48 @@
     "places": [
      {
       "name": "Motel 6 Omaha",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-908-5616",
+      "website": "https://www.motel6.com/"
      },
      {
       "name": "Comfort Inn Sw Omaha I-80",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "531-213-4088"
      },
      {
       "name": "Best Western Plus",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-339-7400",
+      "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.28067.html"
      },
      {
       "name": "Super 8 by Wyndham Omaha I-80 West",
-      "miles": 0.7
+      "miles": 0.7,
+      "website": "https://www.wyndhamhotelgroup.com/"
      },
      {
       "name": "La Quinta Inn Omaha Southwest",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-592-5200",
+      "website": "https://www.laquintaomahasouthwest.com/"
      },
      {
       "name": "Travel Inn By OYO Omaha",
-      "miles": 0.7
+      "miles": 0.7,
+      "website": "https://www.omahatravelinn.com/"
      },
      {
       "name": "Candlewood Suites Omaha",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-973-9220",
+      "website": "https://www.ihg.com/"
      },
      {
       "name": "Holiday Inn Express & Suites",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-999-4800",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/omaha/omaov/hoteldetail"
      }
     ]
    }
@@ -3198,23 +3701,28 @@
     "places": [
      {
       "name": "QuikTrip",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-935-7959"
      },
      {
       "name": "Casey's General Store",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-255-0007"
      },
      {
       "name": "Kum & Go",
-      "miles": 0.5
+      "miles": 0.5,
+      "phone": "402-898-8912"
      },
      {
       "name": "Amoco",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-502-5116"
      },
      {
       "name": "Shell",
-      "miles": 2.5
+      "miles": 2.5,
+      "phone": "402-331-4145"
      }
     ]
    },
@@ -3223,35 +3731,43 @@
     "places": [
      {
       "name": "Denny's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-393-7343"
      },
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-399-8700"
      },
      {
       "name": "Kolache Factory",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-218-1698"
      },
      {
       "name": "La Casa",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-391-6300"
      },
      {
       "name": "FarmHouse Cafe & Bakery",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-393-0640"
      },
      {
       "name": "Pizza Ranch",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-934-4888"
      },
      {
       "name": "Taco Bell",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-391-4101"
      },
      {
       "name": "China Garden",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-397-1995"
      }
     ]
    },
@@ -3260,7 +3776,9 @@
     "places": [
      {
       "name": "DoubleTree by Hilton Omaha Southwest",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-905-9414",
+      "website": "https://doubletree3.hilton.com/en/hotels/nebraska/doubletree-by-hilton-omaha-southwest-OMASTDT/index.html"
      }
     ]
    }
@@ -3276,15 +3794,19 @@
      {
       "name": "Shell",
       "miles": 0.2,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-401-6275",
+      "diesel": true
      },
      {
       "name": "Amoco",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-502-5116"
      },
      {
       "name": "Kwik Shop",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-339-4351"
      },
      {
       "name": "Maverik",
@@ -3293,11 +3815,13 @@
      },
      {
       "name": "Phillips 66",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-397-1490"
      },
      {
       "name": "Mega",
-      "miles": 2.2
+      "miles": 2.2,
+      "phone": "402-331-5897"
      }
     ]
    },
@@ -3306,11 +3830,13 @@
     "places": [
      {
       "name": "Vida",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-905-9414"
      },
      {
       "name": "Casey's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-315-1065"
      },
      {
       "name": "Burger King",
@@ -3318,11 +3844,13 @@
      },
      {
       "name": "Anthonys Restaurant & Lounge",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-331-7575"
      },
      {
       "name": "Wienerschnitzel",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-249-3060"
      },
      {
       "name": "Scooter's Coffee",
@@ -3330,11 +3858,13 @@
      },
      {
       "name": "Spezia Omaha",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-391-2950"
      },
      {
       "name": "La Casa",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-391-6300"
      }
     ]
    },
@@ -3343,35 +3873,47 @@
     "places": [
      {
       "name": "DoubleTree by Hilton Omaha Southwest",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-905-9414",
+      "website": "https://doubletree3.hilton.com/en/hotels/nebraska/doubletree-by-hilton-omaha-southwest-OMASTDT/index.html"
      },
      {
       "name": "Comfort Inn & Suites Omaha Central",
-      "miles": 0.2
+      "miles": 0.2,
+      "website": "https://redlion.com/"
      },
      {
       "name": "Fairfield Inn & Suites",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-991-6001",
+      "website": "https://www.marriott.com/hotels/travel/OMASW"
      },
      {
       "name": "Tru by Hilton Omaha I-80 at 72nd Street",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-934-4300",
+      "website": "https://www.hilton.com/en/hotels/omassru-tru-omaha-i-80-at-72nd-street/"
      },
      {
       "name": "Suburban Extended Stay Hotel",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-397-7500"
      },
      {
       "name": "Super 8 Omaha NE",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-819-0349"
      },
      {
       "name": "Aksarben Suites",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-281-2408"
      },
      {
       "name": "Holiday Inn Express & Suites",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-991-0084",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/ralston/omara/hoteldetail"
      }
     ]
    }
@@ -3386,24 +3928,29 @@
     "places": [
      {
       "name": "Mega Saver",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-554-1930"
      },
      {
       "name": "QuikTrip",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-731-0110"
      },
      {
       "name": "BP",
       "miles": 1,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-551-4018"
      },
      {
       "name": "Mega Saver",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-932-8333"
      },
      {
       "name": "Phillips 66",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-301-9353"
      }
     ]
    },
@@ -3412,31 +3959,38 @@
     "places": [
      {
       "name": "Billy's Cafe",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-551-4454"
      },
      {
       "name": "El Pollo Tote Mexican Grill",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-913-8146"
      },
      {
       "name": "Blondies Pub & Pizza",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "531-999-2606"
      },
      {
       "name": "Village Inn",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-734-5700"
      },
      {
       "name": "Taco John's",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-731-8250"
      },
      {
       "name": "Popeyes",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-513-6080"
      },
      {
       "name": "Papa John's",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-733-1500"
      },
      {
       "name": "Scooter's Coffee",
@@ -3449,15 +4003,21 @@
     "places": [
      {
       "name": "Relax Inn Motel & Suites",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-731-7300",
+      "website": "https://www.relax-innsuites.com/"
      },
      {
       "name": "Satellite Motel",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-733-7373",
+      "website": "https://www.satellitemotelomaha.com/"
      },
      {
       "name": "Aloft",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-819-2500",
+      "website": "https://www.marriott.com/en-us/hotels/omaai-aloft-omaha-aksarben-village/overview/"
      }
     ]
    }
@@ -3472,24 +4032,29 @@
     "places": [
      {
       "name": "BP",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-558-0500"
      },
      {
       "name": "Ted's Sinclair",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-558-4935"
      },
      {
       "name": "Phillips 66",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-346-5772"
      },
      {
       "name": "QuikTrip",
       "miles": 2,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-561-0694"
      },
      {
       "name": "Casey's General Store",
-      "miles": 2.4
+      "miles": 2.4,
+      "phone": "402-553-2618"
      }
     ]
    },
@@ -3498,35 +4063,43 @@
     "places": [
      {
       "name": "McDonald's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-731-2700"
      },
      {
       "name": "The Food Court",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-964-2999"
      },
      {
       "name": "Taco Bell",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-733-1757"
      },
      {
       "name": "Blondies Pub & Pizza",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "531-999-2606"
      },
      {
       "name": "El Pollo Tote Mexican Grill",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-913-8146"
      },
      {
       "name": "Billy's Cafe",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-551-4454"
      },
      {
       "name": "Hardee's",
-      "miles": 1.1
+      "miles": 1.1,
+      "phone": "402-731-6434"
      },
      {
       "name": "Greek Islands",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-346-1528"
      }
     ]
    },
@@ -3535,7 +4108,9 @@
     "places": [
      {
       "name": "Home2 Suites",
-      "miles": 2.4
+      "miles": 2.4,
+      "phone": "402-504-4848",
+      "website": "https://www.hilton.com/en/hotels/omamcht-home2-suites-omaha-un-medical-ctr-area/"
      }
     ]
    }
@@ -3550,23 +4125,28 @@
     "places": [
      {
       "name": "Mega Saver",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-932-7868"
      },
      {
       "name": "Casey's",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-356-0458"
      },
      {
       "name": "Midtown Gas & Groceries",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-346-6457"
      },
      {
       "name": "Kwik Shop",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-341-1308"
      },
      {
       "name": "Phillips 66",
-      "miles": 2.3
+      "miles": 2.3,
+      "phone": "402-341-2713"
      }
     ]
    },
@@ -3575,35 +4155,43 @@
     "places": [
      {
       "name": "Burger King",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-731-2024"
      },
      {
       "name": "Laos Thai",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-733-0579"
      },
      {
       "name": "King Kong",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-934-8988"
      },
      {
       "name": "Sunnyside",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "531-444-5135"
      },
      {
       "name": "Abelardo's",
-      "miles": 1.2
+      "miles": 1.2,
+      "phone": "402-999-8039"
      },
      {
       "name": "Ethiopian Restaurant",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-345-0265"
      },
      {
       "name": "The Mill",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-252-5588"
      },
      {
       "name": "Domino's",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-345-3030"
      }
     ]
    },
@@ -3612,15 +4200,21 @@
     "places": [
      {
       "name": "Kimpton Cottonwood Hotel",
-      "miles": 2.2
+      "miles": 2.2,
+      "phone": "402-810-9500",
+      "website": "https://www.thecottonwoodhotel.com/"
      },
      {
       "name": "Element Omaha Midtown Crossing",
-      "miles": 2.3
+      "miles": 2.3,
+      "phone": "402-614-8080",
+      "website": "https://www.marriott.com/en-us/hotels/omael-element-omaha-midtown-crossing/overview/"
      },
      {
       "name": "Four Points by Sheraton",
-      "miles": 2.5
+      "miles": 2.5,
+      "phone": "402-916-5129",
+      "website": "https://www.marriott.com/hotels/travel/omafp-four-points-omaha-midtown/"
      }
     ]
    }
@@ -3635,20 +4229,24 @@
     "places": [
      {
       "name": "Mega Saver",
-      "miles": 0.8
+      "miles": 0.8,
+      "phone": "402-932-7868"
      },
      {
       "name": "Casey's",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-356-0458"
      },
      {
       "name": "QuikTrip",
       "miles": 1.1,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-731-2046"
      },
      {
       "name": "Tikal Market 3",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "402-502-0780"
      }
     ]
    },
@@ -3657,19 +4255,23 @@
     "places": [
      {
       "name": "Burger King",
-      "miles": 0.7
+      "miles": 0.7,
+      "phone": "402-731-2024"
      },
      {
       "name": "Laos Thai",
-      "miles": 0.9
+      "miles": 0.9,
+      "phone": "402-733-0579"
      },
      {
       "name": "King Kong",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-934-8988"
      },
      {
       "name": "Taqueria Tijuana",
-      "miles": 1.4
+      "miles": 1.4,
+      "phone": "402-731-1281"
      }
     ]
    },
@@ -3688,27 +4290,33 @@
     "places": [
      {
       "name": "Bucky's Convenience Stores",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-346-0807"
      },
      {
       "name": "Valero",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-341-7371"
      },
      {
       "name": "Midtown Gas & Grocery",
-      "miles": 0.6
+      "miles": 0.6,
+      "phone": "402-345-0327"
      },
      {
       "name": "Casey's",
-      "miles": 1
+      "miles": 1,
+      "phone": "402-356-0458"
      },
      {
       "name": "Amoco",
-      "miles": 1.3
+      "miles": 1.3,
+      "phone": "402-345-0256"
      },
      {
       "name": "Conoco",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-991-7404"
      }
     ]
    },
@@ -3717,35 +4325,43 @@
     "places": [
      {
       "name": "King Kong",
-      "miles": 0.1
+      "miles": 0.1,
+      "phone": "402-934-8988"
      },
      {
       "name": "Scooter's Coffee",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "531-213-2801"
      },
      {
       "name": "Jimmy John's",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-933-4280"
      },
      {
       "name": "Glacier Bay Landing",
-      "miles": 0.2
+      "miles": 0.2,
+      "phone": "402-733-8400"
      },
      {
       "name": "McDonald's",
-      "miles": 0.3
+      "miles": 0.3,
+      "phone": "402-341-0411"
      },
      {
       "name": "Los Portales",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-991-1190"
      },
      {
       "name": "Durham TreeTops Restaurant",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-733-8401"
      },
      {
       "name": "Omaha Steaks Grill",
-      "miles": 0.4
+      "miles": 0.4,
+      "phone": "402-733-8400"
      }
     ]
    },
@@ -3754,36 +4370,51 @@
     "places": [
      {
       "name": "Hyatt Place",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-513-5500",
+      "website": "https://www.hyatt.com/hyatt-place/en-US/omazo-hyatt-place-omaha-downtown-old-market"
      },
      {
       "name": "Embassy Suites by Hilton",
       "miles": 1.8,
-      "allDay": true
+      "allDay": true,
+      "phone": "402-346-9000",
+      "website": "https://omaha.embassysuites.com/"
      },
      {
       "name": "Magnolia",
-      "miles": 1.8
+      "miles": 1.8,
+      "phone": "402-341-2500"
      },
      {
       "name": "Hotel Deco Omaha, Tapestry Collection by Hilton",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-991-4981",
+      "website": "https://www.hoteldecoomaha.com/"
      },
      {
       "name": "The Farnam, Autograph Collection",
-      "miles": 1.9
+      "miles": 1.9,
+      "phone": "402-915-4900",
+      "website": "https://www.marriott.com/en-us/hotels/omaak-the-farnam-autograph-collection/overview/"
      },
      {
       "name": "The Peregrine Omaha Downtown Curio Collection by Hilton",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-509-7901",
+      "website": "https://www.hilton.com/en/hotels/omaneqq-the-peregrine-omaha-downtown/"
      },
      {
       "name": "Holiday Inn Express and Suites Omaha Downtown - Old Market",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-509-3451",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/omaha/omaom/hoteldetail"
      },
      {
       "name": "Hilton Garden Inn Omaha Downtown / Old Market Area",
-      "miles": 2.1
+      "miles": 2.1,
+      "phone": "402-341-4400",
+      "website": "https://hiltongardeninn3.hilton.com/en/hotels/nebraska/hilton-garden-inn-omaha-downtown-old-market-area-OMADMGI/index.html"
      }
     ]
    }

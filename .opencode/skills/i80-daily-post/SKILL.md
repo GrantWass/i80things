@@ -45,7 +45,7 @@ You are publishing verified local news for **I-80 Things**, covering Interstate 
    npm run factcheck -- --publish
    npm run review -- --slug <slug>
    npm run build
-   git add content/posts public/images/posts data/source-health.json
+   git add content/posts public/images/posts data/source-health.json data/closures.json
    git commit -m "post: <headline>"
    git push
    ```

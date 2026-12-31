@@ -16,7 +16,7 @@
  * Distances are straight lines from the middle of the interchange.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,11 +56,12 @@ async function overture() {
   const file = join(mkdtempSync(join(tmpdir(), "overture-")), "places.json");
   const sql = `INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';
     COPY (SELECT names."primary" AS name, taxonomy."primary" AS cat, operating_status AS status, confidence,
-      addresses[1].region AS region, (bbox.xmin + bbox.xmax) / 2 AS lon, (bbox.ymin + bbox.ymax) / 2 AS lat
+      phones[1] AS phone, websites[1] AS website, addresses[1].region AS region, (bbox.xmin + bbox.xmax) / 2 AS lon, (bbox.ymin + bbox.ymax) / 2 AS lat
     FROM read_parquet('s3://overturemaps-us-west-2/release/${release}/theme=places/type=place/*')
     WHERE bbox.xmin BETWEEN -104.15 AND -95.85 AND bbox.ymin BETWEEN 40.6 AND 41.35)
     TO '${file}' (FORMAT json, ARRAY true)`;
   execFileSync("duckdb", ["-c", sql], { stdio: "ignore" });
+  if (option("--save")) copyFileSync(file, option("--save"));
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
@@ -228,15 +229,43 @@ const pumps = (place) => ["fuel", "truckStops"].includes(place.group);
 const found = CHECKED.map(([exit, name, group = "truckStops"]) => {
   const here = located.get(exit);
   const [first] = tokens(name);
-  const at = [...listed, ...things.map((t) => ({ name: nameOf(t), lat: t.lat, lon: t.lon }))]
+  const at = [...listed, ...things.map((t) => ({ tags: t.tags, name: nameOf(t), lat: t.lat, lon: t.lon }))]
     .filter((p) => p.name && tokens(p.name).has(first) && !/petroleum|scale|transfer/i.test(p.name) && miles(here, p) < FAR)
     .sort((a, b) => miles(here, a) - miles(here, b))[0];
   if (!at) throw new Error(`${name} at Exit ${exit} is in neither source any more; look it up and edit CHECKED`);
-  return { name, group, lat: at.lat, lon: at.lon, tags: {} };
+  return { name, group, lat: at.lat, lon: at.lon, tags: at.tags ?? {}, match: at.tags ? undefined : at };
 });
 const shares = (a, b) => [...tokens(a)].some((word) => tokens(b).has(word));
 const already = (place) => found.some((stop) => miles(stop, place) < (shares(stop.name, place.name) ? 0.5 : 0.1));
 const everything = [...unique.filter((place) => !pumps(place) || !already(place)), ...found];
+
+/* ------------------------------------------------------------ details -- */
+
+/** "402-555-0123" for a local Nebraska number; call centers and foreign numbers are left out. */
+function phoneOf(raw) {
+  const digits = (raw ?? "").split(";")[0].replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  return /^(308|402|531)[2-9]\d{6}$/.test(digits) ? digits.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3") : null;
+}
+
+/** The business's own page over https, without tracking codes. Social pages and booking sites do not count. */
+function websiteOf(raw) {
+  try {
+    const url = new URL((raw ?? "").split(";")[0].trim().replace(/^http:/, "https:"));
+    if (url.protocol !== "https:" || /facebook|instagram|twitter|booking|expedia|hotels\.com|tripadvisor|yelp|google|business\.site/.test(url.hostname)) return null;
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return null;
+  }
+}
+
+/** One source is enough for a phone number, but if both have one they must agree. */
+function detailsOf({ tags, match, group }) {
+  const [ours, theirs] = [phoneOf(tags.phone ?? tags["contact:phone"]), phoneOf(match?.phone)];
+  const phone = ours && theirs && ours !== theirs ? null : (theirs ?? ours);
+  const website = group === "lodging" ? (websiteOf(match?.website) ?? websiteOf(tags.website ?? tags["contact:website"])) : null;
+  const diesel = group === "fuel" && (tags["fuel:diesel"] === "yes" || tags["fuel:HGV_diesel"] === "yes");
+  return { ...(phone ? { phone } : {}), ...(website ? { website } : {}), ...(diesel ? { diesel } : {}) };
+}
 
 /* ------------------------------------------------------------- output -- */
 
@@ -259,6 +288,7 @@ for (const { exit } of exits) {
         name: place.name,
         miles: Math.max(0.1, Number(place.miles.toFixed(1))),
         ...(place.tags.opening_hours === "24/7" ? { allDay: true } : {}),
+        ...detailsOf(place),
       })),
     };
   };

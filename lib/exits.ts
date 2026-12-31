@@ -227,7 +227,7 @@ export function noteFor(exit: number): ExitNote | undefined {
   return exitNotes[String(exit)];
 }
 
-export type NearbyPlace = { name: string; miles: number; allDay?: boolean };
+export type NearbyPlace = { name: string; miles: number; allDay?: boolean; phone?: string; diesel?: boolean };
 export type ServiceKey = "truckStops" | "fuel" | "food" | "lodging";
 export type ExitServices = Record<ServiceKey, { total: number; places: NearbyPlace[] }>;
 

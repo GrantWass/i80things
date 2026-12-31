@@ -33,7 +33,7 @@ export const totalAt = (row: ExitRecord, keys: ServiceKey[]) =>
   keys.reduce((sum, key) => sum + servicesFor(row.exit)[key].total, 0);
 
 export const placeLabel = (place: NearbyPlace) =>
-  `${place.name} (${place.miles} mi${place.allDay ? ", open 24 hours" : ""})`;
+  `${place.name} (${place.miles} mi${place.allDay ? ", open 24 hours" : ""}${place.diesel ? ", diesel" : ""})`;
 
 /**
  * "gas stations in Sidney, NE". Google finds a town every time; asked for an
