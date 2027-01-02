@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T11:33:27.928Z",
+  "generatedAt": "2027-01-02T11:33:31.734Z",
   "feeds": {
     "1011now": {
       "id": "1011now",
@@ -7,8 +7,8 @@
       "url": "https://www.1011now.com/arc/outboundfeeds/rss/?output=1",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:09.387Z",
-      "lastItemAt": "2027-01-01T08:48:35.000Z",
+      "checkedAt": "2027-01-02T11:30:11.752Z",
+      "lastItemAt": "2027-01-02T11:09:54.000Z",
       "error": null
     },
     "3newsnow": {
@@ -17,8 +17,8 @@
       "url": "https://www.3newsnow.com/index.rss",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:12.814Z",
-      "lastItemAt": "2027-01-01T11:01:03.000Z",
+      "checkedAt": "2027-01-02T11:30:15.163Z",
+      "lastItemAt": "2027-01-02T02:44:03.000Z",
       "error": null
     },
     "beatrice-daily-sun": {
@@ -27,8 +27,8 @@
       "url": "https://beatricedailysun.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:22.451Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:30:24.671Z",
+      "lastItemAt": "2027-01-02T10:30:00.000Z",
       "error": null
     },
     "columbus-telegram": {
@@ -37,8 +37,8 @@
       "url": "https://columbustelegram.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:31.947Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:30:34.203Z",
+      "lastItemAt": "2027-01-02T11:15:00.000Z",
       "error": null
     },
     "daily-nonpareil": {
@@ -47,8 +47,8 @@
       "url": "https://nonpareilonline.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:41.427Z",
-      "lastItemAt": "2027-01-01T08:26:17.000Z",
+      "checkedAt": "2027-01-02T11:30:43.731Z",
+      "lastItemAt": "2027-01-02T11:30:00.000Z",
       "error": null
     },
     "flatwater-free-press": {
@@ -57,7 +57,7 @@
       "url": "https://flatwaterfreepress.org/feed/",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:44.789Z",
+      "checkedAt": "2027-01-02T11:30:47.082Z",
       "lastItemAt": "2026-12-28T11:00:00.000Z",
       "error": null
     },
@@ -67,8 +67,8 @@
       "url": "https://fremonttribune.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:30:54.437Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:30:56.605Z",
+      "lastItemAt": "2027-01-02T11:10:39.000Z",
       "error": null
     },
     "grand-island-independent": {
@@ -77,8 +77,8 @@
       "url": "https://theindependent.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:03.920Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:31:06.090Z",
+      "lastItemAt": "2027-01-02T10:30:00.000Z",
       "error": null
     },
     "grant-tribune": {
@@ -87,7 +87,7 @@
       "url": "https://www.granttribune.com/rss",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:07.495Z",
+      "checkedAt": "2027-01-02T11:31:09.948Z",
       "lastItemAt": "2026-12-24T17:10:00.000Z",
       "error": null
     },
@@ -97,8 +97,8 @@
       "url": "https://hastingstribune.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:17.555Z",
-      "lastItemAt": "2027-01-01T11:17:52.000Z",
+      "checkedAt": "2027-01-02T11:31:20.240Z",
+      "lastItemAt": "2027-01-02T11:17:53.000Z",
       "error": null
     },
     "kearney-hub": {
@@ -107,8 +107,8 @@
       "url": "https://kearneyhub.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:27.061Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:31:29.742Z",
+      "lastItemAt": "2027-01-02T11:00:00.000Z",
       "error": null
     },
     "ketv": {
@@ -117,8 +117,8 @@
       "url": "https://www.ketv.com/topstories-rss",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:30.407Z",
-      "lastItemAt": "2027-01-01T11:05:00.000Z",
+      "checkedAt": "2027-01-02T11:31:33.208Z",
+      "lastItemAt": "2027-01-02T11:25:00.000Z",
       "error": null
     },
     "kfor": {
@@ -127,8 +127,8 @@
       "url": "https://news.google.com/rss/search?q=site%3Akfornow.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:34.152Z",
-      "lastItemAt": "2026-12-23T21:20:06.000Z",
+      "checkedAt": "2027-01-02T11:31:37.047Z",
+      "lastItemAt": "2027-01-01T15:20:44.000Z",
       "error": "Direct feed blocked; using Google News discovery"
     },
     "klkn": {
@@ -137,8 +137,8 @@
       "url": "https://www.klkntv.com/feed/",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:37.501Z",
-      "lastItemAt": "2027-01-01T03:20:01.000Z",
+      "checkedAt": "2027-01-02T11:31:40.414Z",
+      "lastItemAt": "2027-01-02T04:23:33.000Z",
       "error": null
     },
     "lexington-clipper": {
@@ -147,8 +147,8 @@
       "url": "https://lexch.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:46.921Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:31:49.949Z",
+      "lastItemAt": "2027-01-02T10:30:00.000Z",
       "error": null
     },
     "lincoln-journal-star": {
@@ -157,8 +157,8 @@
       "url": "https://journalstar.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:31:56.619Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:31:53.462Z",
+      "lastItemAt": "2027-01-02T11:30:00.000Z",
       "error": null
     },
     "mccook-gazette": {
@@ -167,7 +167,7 @@
       "url": "https://www.mccookgazette.com/rss.xml",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:00.162Z",
+      "checkedAt": "2027-01-02T11:31:56.954Z",
       "lastItemAt": "2026-12-31T16:00:53.000Z",
       "error": null
     },
@@ -177,8 +177,8 @@
       "url": "https://nebraskaexaminer.com/feed/",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:03.485Z",
-      "lastItemAt": "2026-12-31T18:47:48.000Z",
+      "checkedAt": "2027-01-02T11:32:00.316Z",
+      "lastItemAt": "2027-01-01T23:00:24.000Z",
       "error": null
     },
     "nebraska-public-media": {
@@ -187,8 +187,8 @@
       "url": "https://news.google.com/rss/search?q=site%3Anebraskapublicmedia.org%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:07.108Z",
-      "lastItemAt": "2026-12-30T12:13:28.000Z",
+      "checkedAt": "2027-01-02T11:32:10.459Z",
+      "lastItemAt": "2027-01-01T00:21:55.000Z",
       "error": null
     },
     "rural-radio": {
@@ -197,8 +197,8 @@
       "url": "https://news.google.com/rss/search?q=site%3Aruralradio.com%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:10.665Z",
-      "lastItemAt": "2026-12-31T17:32:23.000Z",
+      "checkedAt": "2027-01-02T11:32:14.116Z",
+      "lastItemAt": "2027-01-01T14:05:08.000Z",
       "error": null
     },
     "nebraska-trucking": {
@@ -207,7 +207,7 @@
       "url": "https://nebtrucking.com/feed/",
       "status": "stale",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:14.187Z",
+      "checkedAt": "2027-01-02T11:32:17.417Z",
       "lastItemAt": "2026-07-20T16:51:12.000Z",
       "error": "No new items since 2026-07-20; feed may be inactive."
     },
@@ -217,8 +217,8 @@
       "url": "https://news.google.com/rss/search?q=site%3Anebraska.tv%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:17.655Z",
-      "lastItemAt": "2026-12-30T20:55:01.000Z",
+      "checkedAt": "2027-01-02T11:32:21.077Z",
+      "lastItemAt": "2027-01-01T22:36:07.000Z",
       "error": null
     },
     "north-platte-telegraph": {
@@ -227,8 +227,8 @@
       "url": "https://nptelegraph.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:27.299Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:32:30.685Z",
+      "lastItemAt": "2027-01-02T11:00:00.000Z",
       "error": null
     },
     "omaha-daily-record": {
@@ -237,7 +237,7 @@
       "url": "https://omahadailyrecord.com/rss.xml",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:30.697Z",
+      "checkedAt": "2027-01-02T11:32:34.047Z",
       "lastItemAt": "2027-01-01T07:00:00.000Z",
       "error": null
     },
@@ -247,8 +247,8 @@
       "url": "https://omaha.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:40.490Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:32:43.834Z",
+      "lastItemAt": "2027-01-02T11:30:00.000Z",
       "error": null
     },
     "star-herald": {
@@ -257,8 +257,8 @@
       "url": "https://starherald.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:49.954Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:32:53.455Z",
+      "lastItemAt": "2027-01-02T10:30:00.000Z",
       "error": null
     },
     "seward-independent": {
@@ -267,7 +267,7 @@
       "url": "https://news.google.com/rss/search?q=site%3Asewardindependent.com%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:53.301Z",
+      "checkedAt": "2027-01-02T11:32:56.896Z",
       "lastItemAt": "2026-12-30T12:05:00.000Z",
       "error": null
     },
@@ -277,7 +277,7 @@
       "url": "https://www.suntelegraph.com/rss/articles",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:32:57.091Z",
+      "checkedAt": "2027-01-02T11:33:00.777Z",
       "lastItemAt": "2026-12-31T13:00:00.000Z",
       "error": null
     },
@@ -287,8 +287,8 @@
       "url": "https://www.wowt.com/arc/outboundfeeds/rss/?output=1",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:00.711Z",
-      "lastItemAt": "2027-01-01T10:28:11.000Z",
+      "checkedAt": "2027-01-02T11:33:04.406Z",
+      "lastItemAt": "2027-01-02T11:09:54.000Z",
       "error": null
     },
     "york-news-times": {
@@ -297,8 +297,8 @@
       "url": "https://yorknewstimes.com/search/?f=rss&t=article&l=10&s=start_time&sd=desc",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:10.361Z",
-      "lastItemAt": "2027-01-01T11:30:00.000Z",
+      "checkedAt": "2027-01-02T11:33:13.909Z",
+      "lastItemAt": "2027-01-02T11:16:17.000Z",
       "error": null
     },
     "western-nebraska-observer": {
@@ -307,7 +307,7 @@
       "url": "https://www.westernnebraskaobserver.com/rss/articles",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:14.006Z",
+      "checkedAt": "2027-01-02T11:33:17.554Z",
       "lastItemAt": "2026-12-31T12:00:16.000Z",
       "error": null
     },
@@ -317,7 +317,7 @@
       "url": "https://cozadlocal.com/rss.xml",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:17.655Z",
+      "checkedAt": "2027-01-02T11:33:21.226Z",
       "lastItemAt": "2026-12-31T10:53:36.000Z",
       "error": null
     },
@@ -327,7 +327,7 @@
       "url": "https://phelpscountyfocus.com/feed/",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:21.068Z",
+      "checkedAt": "2027-01-02T11:33:24.555Z",
       "lastItemAt": "2026-12-28T23:40:43.000Z",
       "error": null
     },
@@ -337,7 +337,7 @@
       "url": "https://www.auroranewsregister.com/rss.xml",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:24.387Z",
+      "checkedAt": "2027-01-02T11:33:28.121Z",
       "lastItemAt": "2026-12-29T20:12:02.000Z",
       "error": null
     },
@@ -347,7 +347,7 @@
       "url": "https://news.google.com/rss/search?q=site%3Apanhandlepost.com%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
       "httpStatus": 200,
-      "checkedAt": "2027-01-01T11:33:27.877Z",
+      "checkedAt": "2027-01-02T11:33:31.672Z",
       "lastItemAt": "2026-12-31T21:11:59.000Z",
       "error": null
     }
